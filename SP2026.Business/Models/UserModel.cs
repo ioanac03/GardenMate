@@ -1,6 +1,6 @@
 ﻿namespace SP2026.Business.Models
 {
-    public class TestModel
+    public class UserModel
     {
         public Guid? Id { get; set; }
 

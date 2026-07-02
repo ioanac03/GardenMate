@@ -6,39 +6,39 @@ using SP2026.Infrastructure.Repositories.Interfaces;
 
 namespace SP2026.Business.Services;
 
-public class TestService : ITestService
+public class UserService : IUserService
 {
-    private readonly IRepository<TestEntity> _repository;
+    private readonly IRepository<UserEntity> _repository;
 
-    public TestService(IRepository<TestEntity> repository)
+    public UserService(IRepository<UserEntity> repository)
     {
         _repository = repository;
     }
 
-    public async Task<IEnumerable<TestModel>> GetAll()
+    public async Task<IEnumerable<UserModel>> GetAll()
     {
         var models = await _repository.GetAllAsync();
 
-        return models.Adapt<IEnumerable<TestModel>>();
+        return models.Adapt<IEnumerable<UserModel>>();
     }
 
-    public async Task<TestModel> GetById(Guid id)
+    public async Task<UserModel> GetById(Guid id)
     {
         var model = await _repository.GetByIdAsync(id);
 
         if (model == null) throw new KeyNotFoundException("Entity not found");
 
-        return model.Adapt<TestModel>();
+        return model.Adapt<UserModel>();
     }
 
-    public async Task Create(TestModel model)
+    public async Task Create(UserModel model)
     {
-        var entity = model.Adapt<TestEntity>();
+        var entity = model.Adapt<UserEntity>();
         _repository.Add(entity);
         await _repository.SaveChangesAsync();
     }
 
-    public async Task Update(Guid id, TestModel model)
+    public async Task Update(Guid id, UserModel model)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null) throw new KeyNotFoundException("Entity not found");

@@ -16,7 +16,7 @@ public class Program
         builder.Services.AddSwaggerGen();
 
         builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
-        builder.Services.AddScoped<ITestService, TestService>();
+        builder.Services.AddScoped<IUserService, UserService>();
 
         builder.Services.AddDbContext<MyDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

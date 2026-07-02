@@ -9,7 +9,7 @@ public class MyDbContext : DbContext
     {
     }
 
-    public DbSet<TestEntity> TestModels { get; set; }
+    public DbSet<UserEntity> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

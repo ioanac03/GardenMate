@@ -8,8 +8,8 @@ namespace SP2026.WebApi.Controllers
     [ApiController]
     public class TestModelController : ControllerBase
     {
-        private readonly ITestService _testService;
-        public TestModelController(ITestService testService)
+        private readonly IUserService _testService;
+        public TestModelController(IUserService testService)
         {
             _testService = testService;
         }
@@ -31,14 +31,14 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] TestModel model)
+        public async Task<IActionResult> Post([FromBody] UserModel model)
         {
             await _testService.Create(model);
             return CreatedAtAction(nameof(Get), model);
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(Guid id, [FromBody] TestModel model)
+        public async Task<IActionResult> Put(Guid id, [FromBody] UserModel model)
         {
             if (id != model.Id)
                 return BadRequest();
