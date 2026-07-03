@@ -12,8 +12,8 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260702074038_Adaugare coloanea pentru tabela Users")]
-    partial class AdaugarecoloaneapentrutabelaUsers
+    [Migration("20260703121723_ID for User is now generated automatically")]
+    partial class IDforUserisnowgeneratedautomatically
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

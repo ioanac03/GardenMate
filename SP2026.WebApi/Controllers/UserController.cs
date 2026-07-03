@@ -6,10 +6,10 @@ namespace SP2026.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class TestModelController : ControllerBase
+    public class UserController : ControllerBase
     {
         private readonly IUserService _testService;
-        public TestModelController(IUserService testService)
+        public UserController(IUserService testService)
         {
             _testService = testService;
         }
@@ -24,10 +24,16 @@ namespace SP2026.WebApi.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(Guid id)
         {
-            var model = await _testService.GetById(id);
-            if (model == null)
+            try
+            {
+                var model = await _testService.GetById(id);
+                return Ok(model);
+            }
+            catch (KeyNotFoundException)
+            {
                 return NotFound();
-            return Ok(model);
+
+            }
         }
 
         [HttpPost]
@@ -40,18 +46,31 @@ namespace SP2026.WebApi.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Put(Guid id, [FromBody] UserModel model)
         {
-            if (id != model.Id)
-                return BadRequest();
+            try
+            {
+                await _testService.Update(id, model);
+                return NoContent();
+            }
+            catch (Exception ex)
+            {
+                return NotFound();
+            }
 
-            await _testService.Update(id, model);
-            return NoContent();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
-            await _testService.Delete(id);
-            return NoContent();
+            try
+            {
+                await _testService.Delete(id);
+                return NoContent();
+            }
+            catch(Exception ex)
+            {
+                return NotFound();
+            }
+            
         }
     }
 }
