@@ -11,8 +11,8 @@ namespace SP2026.Infrastructure.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "TestModels");
+            //migrationBuilder.DropTable(
+                //name: "TestModels");
 
             migrationBuilder.CreateTable(
                 name: "Users",
