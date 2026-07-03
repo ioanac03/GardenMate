@@ -38,6 +38,14 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Comments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("cd99c6f3-e16f-47ae-a8b1-8756568b2d68"),
+                            Date = new DateOnly(2026, 7, 3),
+                            Description = "This is a test comment."
+                        });
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
