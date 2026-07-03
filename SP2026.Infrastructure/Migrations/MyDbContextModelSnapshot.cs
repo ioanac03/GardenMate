@@ -22,6 +22,32 @@ namespace SP2026.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.CommentEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Comments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("cd99c6f3-e16f-47ae-a8b1-8756568b2d68"),
+                            Date = new DateOnly(2026, 7, 3),
+                            Description = "This is a test comment."
+                        });
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
                 {
                     b.Property<Guid>("Id")
