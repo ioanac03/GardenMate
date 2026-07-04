@@ -48,6 +48,52 @@ namespace SP2026.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("IdImage")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("IdPlant")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Tips");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
+                            Category = 0,
+                            Date = new DateOnly(2026, 7, 4),
+                            Description = "This is a test tip about watering.",
+                            IdPlant = new Guid("22222222-2222-2222-2222-222222222222"),
+                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Title = "How to water your tomatoes"
+                        });
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
                 {
                     b.Property<Guid>("Id")
