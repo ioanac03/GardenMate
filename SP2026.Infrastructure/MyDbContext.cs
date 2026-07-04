@@ -12,6 +12,7 @@ public class MyDbContext : DbContext
 
     public DbSet<UserEntity> Users { get; set; }
     public DbSet<CommentEntity> Comments { get; set; }
+    public DbSet<PlantEntity> Plants { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
