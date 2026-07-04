@@ -12,6 +12,7 @@ public class MyDbContext : DbContext
 
     public DbSet<UserEntity> Users { get; set; }
     public DbSet<CommentEntity> Comments { get; set; }
+    public DbSet<TipEntity> Tips { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -22,7 +23,20 @@ public class MyDbContext : DbContext
             Date = new DateOnly(2026, 7, 3), 
             Description = "This is a test comment."
         });
-        
+
+        builder.Entity<TipEntity>().HasData(new TipEntity
+        {
+            Id = Guid.Parse("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
+            IdUser = Guid.Parse("11111111-1111-1111-1111-111111111111"),
+            IdImage = null,
+            IdPlant = Guid.Parse("22222222-2222-2222-2222-222222222222"),
+            Title = "How to water your tomatoes",
+            Description = "This is a test tip about watering.",
+            Category = TipEntity.CategoryType.Watering,
+            Date = new DateOnly(2026, 7, 4)
+        });
+
     }
+
 
 }
