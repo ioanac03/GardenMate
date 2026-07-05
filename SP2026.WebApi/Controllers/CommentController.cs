@@ -35,8 +35,16 @@ namespace SP2026.WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] CommentModel model)
         {
-            await _testService.Create(model);
-            return CreatedAtAction(nameof(Get), model);
+            try
+            {
+                await _testService.Create(model);
+                return CreatedAtAction(nameof(Get), model);
+            }
+
+            catch (Exception ex)
+            {
+                return NotFound();
+            }
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> Put(Guid id, [FromBody] CommentModel model)

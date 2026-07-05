@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using Microsoft.AspNetCore.Http.HttpResults;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
@@ -13,9 +14,13 @@ namespace SP2026.Business.Services
     public class CommentService : ICommentService
     {
         private readonly IRepository<CommentEntity> _repository;
-        public CommentService(IRepository<CommentEntity> repository)
+        private readonly IRepository<UserEntity> _userRepository;
+        private readonly IRepository<TipEntity> _tipRepository;
+        public CommentService(IRepository<CommentEntity> repository, IRepository<UserEntity> userRepository, IRepository<TipEntity> tipRepository)
         {
             _repository = repository;
+            _userRepository = userRepository;
+            _tipRepository = tipRepository;
         }
         public async Task<IEnumerable<CommentModel>> GetAll()
         {
@@ -26,7 +31,7 @@ namespace SP2026.Business.Services
         public async Task<CommentModel> GetById(Guid id)
         {
             var model= await _repository.GetByIdAsync(id);
-            if (model == null) throw new KeyNotFoundException("Entity not found");
+            if (model == null) throw new KeyNotFoundException("Comment not found");
             return model.Adapt<CommentModel>();
         }
 
@@ -34,6 +39,10 @@ namespace SP2026.Business.Services
         {
             var entity = model.Adapt<CommentEntity>();
             entity.Id = Guid.NewGuid();
+            var user = await _userRepository.GetByIdAsync(entity.IdUser);
+            var tip = await  _tipRepository.GetByIdAsync(entity.IdTip);
+            if (user == null) throw new KeyNotFoundException("User not found");
+            if (tip == null) throw new KeyNotFoundException("Tip not found");
             _repository.Add(entity);
             await _repository.SaveChangesAsync();
 
@@ -42,7 +51,7 @@ namespace SP2026.Business.Services
         public async Task Update(Guid id, CommentModel model)
         {
             var entity = await _repository.GetByIdAsync(id);
-            if (entity == null) throw new KeyNotFoundException("Entity not found");
+            if (entity == null) throw new KeyNotFoundException("Comment not found");
             entity.Description = model.Description;
             entity.Date = model.Date;
             await _repository.SaveChangesAsync();
@@ -51,7 +60,7 @@ namespace SP2026.Business.Services
         public async Task Delete(Guid id)
         {
             var entity = await _repository.GetByIdAsync(id);
-            if (entity == null) throw new KeyNotFoundException("Entity not found");
+            if (entity == null) throw new KeyNotFoundException("Comment not found");
             _repository.Remove(entity);
             await _repository.SaveChangesAsync();
         }
