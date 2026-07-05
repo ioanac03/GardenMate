@@ -21,6 +21,7 @@ public class Program
         builder.Services.AddScoped<ITipService, TipService>();
         builder.Services.AddScoped<IFileService, FileService>();
         builder.Services.AddScoped<IImageService, ImageService>();
+        builder.Services.AddScoped<IPlantService, PlantService>();
 
         builder.Services.AddDbContext<MyDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

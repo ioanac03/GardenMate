@@ -14,6 +14,7 @@ public class MyDbContext : DbContext
     public DbSet<CommentEntity> Comments { get; set; }
     public DbSet<TipEntity> Tips { get; set; }
     public DbSet<ImageEntity> Images { get; set; }
+    public DbSet<PlantEntity> Plants { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
