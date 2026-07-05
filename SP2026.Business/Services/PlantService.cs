@@ -12,10 +12,12 @@ namespace SP2026.Business.Services
     public class PlantService : IPlantService
     {
         private readonly IRepository<PlantEntity> _repository;
+        private readonly IRepository<UserEntity> _userRepository;
 
-        public PlantService(IRepository<PlantEntity> repository)
+        public PlantService(IRepository<PlantEntity> repository, IRepository<UserEntity> userRepository)
         {
             _repository = repository;
+            _userRepository = userRepository;
         }
 
         public async Task<IEnumerable<PlantModel>> GetAll()
@@ -33,6 +35,8 @@ namespace SP2026.Business.Services
 
         public async Task Create(PlantModel model)
         {
+            var user = await _userRepository.GetByIdAsync(model.IdUser);
+            if(user == null) throw new KeyNotFoundException("User not found");
             var entity = new PlantEntity
             {
                 Id = Guid.NewGuid(),
@@ -52,16 +56,17 @@ namespace SP2026.Business.Services
         {
             var entity = await _repository.GetByIdAsync(id);
             if (entity == null) throw new KeyNotFoundException("Entity not found");
+
+            var user = await _userRepository.GetByIdAsync(model.IdUser);
+            if (user == null) throw new KeyNotFoundException("User not found");
+
             entity.Name = model.Name;
             entity.SoilType = model.SoilType;
             entity.PlantingDate = model.PlantingDate;
             entity.TempMax = model.TempMax;
             entity.WaterQuantity = model.WaterQuantity;
             entity.Location = model.Location;
-
-
-
-
+            entity.IdUser = model.IdUser;
 
             _repository.Update(entity);
             await _repository.SaveChangesAsync();

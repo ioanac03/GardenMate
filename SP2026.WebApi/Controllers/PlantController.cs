@@ -8,16 +8,16 @@ namespace SP2026.WebApi.Controllers
     [ApiController]
     public class PlantController : Controller
     {
-        private readonly IPlantService _testService;
+        private readonly IPlantService _plantService;
 
-       public PlantController(IPlantService testService)
+       public PlantController(IPlantService plantService)
         {
-            _testService = testService;
+            _plantService = plantService;
         }
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            var models = await _testService.GetAll();
+            var models = await _plantService.GetAll();
             return Ok(models);
         }
         [HttpGet("{id}")]
@@ -25,7 +25,7 @@ namespace SP2026.WebApi.Controllers
         {
             try
             {
-                var model = await _testService.GetById(id);
+                var model = await _plantService.GetById(id);
                 return Ok(model);
             }
             catch (KeyNotFoundException)
@@ -36,15 +36,23 @@ namespace SP2026.WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] PlantModel model)
         {
-            await _testService.Create(model);
-            return CreatedAtAction(nameof(Get), model);
+            try
+            {
+                await _plantService.Create(model);
+                return CreatedAtAction(nameof(Get), model);
+            }
+            catch(Exception ex)
+            {
+                return NotFound();
+            }
+
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> Put(Guid id, [FromBody] PlantModel model)
         {
             try
             {
-                await _testService.Update(id, model);
+                await _plantService.Update(id, model);
                 return NoContent();
             }
             catch (Exception ex)
@@ -53,11 +61,12 @@ namespace SP2026.WebApi.Controllers
             }
         }
         [HttpDelete("{id}")]
+        // Putem sterge plantele individual de la User, dar daca stergem User-ul, se vor sterge si plantele asociate lui.
         public async Task<IActionResult> Delete(Guid id)
         {
             try
             {
-                await _testService.Delete(id);
+                await _plantService.Delete(id);
                 return NoContent();
             }
             catch (KeyNotFoundException)
