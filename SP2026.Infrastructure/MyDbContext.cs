@@ -54,6 +54,11 @@ public class MyDbContext : DbContext
         //    .WithMany(u => u.Images)
         //    .HasForeignKey(i => i.UserId);
 
+        builder.Entity<PlantEntity>()
+        .HasOne<UserEntity>()                 
+        .WithMany(u => u.Plants)
+        .HasForeignKey(p => p.IdUser);
+
     }
 
 
