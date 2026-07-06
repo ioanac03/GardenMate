@@ -17,6 +17,11 @@ namespace SP2026.Infrastructure.Entities
         public Guid? IdImage { get; set; }
         public required Guid IdPlant { get; set; }
 
+        //Navigation properties 
+        public UserEntity? User { get; set; }
+        public ImageEntity? Image { get; set; }
+        public PlantEntity? Plant { get; set; }
+
         //Atributes
         public required string Title { get; set; }
         public required string Description { get; set; }

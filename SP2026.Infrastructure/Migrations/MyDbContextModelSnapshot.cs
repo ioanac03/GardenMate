@@ -48,6 +48,83 @@ namespace SP2026.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Images");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333333"),
+                            ContentType = "image/jpeg",
+                            FileName = "cactus1.jpg",
+                            FilePath = "/uploads/images/cactus1.jpg",
+                            UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = new Guid("11111111-1111-1111-1111-111111111111")
+                        });
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.PlantEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Location")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("PlantingDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("SoilType")
+                        .HasColumnType("int");
+
+                    b.Property<double>("TempMax")
+                        .HasColumnType("float");
+
+                    b.Property<double>("WaterQuantity")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUser");
+
+                    b.ToTable("Plants");
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -78,6 +155,12 @@ namespace SP2026.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IdImage");
+
+                    b.HasIndex("IdPlant");
+
+                    b.HasIndex("IdUser");
 
                     b.ToTable("Tips");
 
@@ -119,6 +202,57 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.PlantEntity", b =>
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                        .WithMany("Plants")
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.ImageEntity", "Image")
+                        .WithMany()
+                        .HasForeignKey("IdImage")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("SP2026.Infrastructure.Entities.PlantEntity", "Plant")
+                        .WithMany()
+                        .HasForeignKey("IdPlant")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
+                        .WithMany()
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Image");
+
+                    b.Navigation("Plant");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
+                {
+                    b.Navigation("Plants");
                 });
 #pragma warning restore 612, 618
         }

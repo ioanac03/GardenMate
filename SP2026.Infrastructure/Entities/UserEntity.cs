@@ -20,11 +20,11 @@ public class UserEntity : BaseEntity
 
     public string LastName { get; set; }
 
-    //public List<PlantEntity> Plants { get; set; }
+    public List<PlantEntity> Plants { get; set; }
 
-    //public List<ImageEntity> Plants { get; set; }
+    //public List<ImageEntity> Images { get; set; }
 
-    //public List<TipEntity> Plants { get; set; }
+    //public List<TipEntity> Tips { get; set; }
 
 
 
