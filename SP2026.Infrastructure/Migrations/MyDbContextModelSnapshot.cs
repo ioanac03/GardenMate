@@ -202,21 +202,17 @@ namespace SP2026.Infrastructure.Migrations
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.CommentEntity", b =>
                 {
-                    b.HasOne("SP2026.Infrastructure.Entities.TipEntity", "Tip")
+                    b.HasOne("SP2026.Infrastructure.Entities.TipEntity", null)
                         .WithMany("Comments")
                         .HasForeignKey("IdTip")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
                         .WithMany("Comments")
                         .HasForeignKey("IdUser")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Tip");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>

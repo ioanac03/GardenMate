@@ -14,8 +14,8 @@ namespace SP2026.Infrastructure.Entities
         public required Guid IdTip { get; set; }
 
         
-        public UserEntity? User { get; set; }
-        public TipEntity? Tip { get; set; }
+        //public UserEntity? User { get; set; }
+       // public TipEntity? Tip { get; set; }
 
 
     }

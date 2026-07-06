@@ -60,13 +60,13 @@ public class MyDbContext : DbContext
         .HasForeignKey(p => p.IdUser);
 
          builder.Entity<CommentEntity>()
-            .HasOne(i => i.User)
+            .HasOne<UserEntity>()
             .WithMany(u => u.Comments)
             .HasForeignKey(i => i.IdUser);
 
         builder.Entity<CommentEntity>()
-             .HasOne(i=>i.Tip)
-            .WithMany(u => u.Comments)
+             .HasOne<TipEntity>()
+            .WithMany(t => t.Comments)
             .HasForeignKey(i => i.IdTip);
 
     }
