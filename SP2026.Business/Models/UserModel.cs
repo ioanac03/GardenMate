@@ -1,4 +1,5 @@
-﻿using static SP2026.Infrastructure.Entities.UserEntity;
+﻿using SP2026.Infrastructure.Entities;
+using static SP2026.Infrastructure.Entities.UserEntity;
 
 namespace SP2026.Business.Models
 {
@@ -13,5 +14,11 @@ namespace SP2026.Business.Models
         public string FirstName { get; set; }
 
         public string LastName { get; set; }
+
+        public List<PlantEntity> Plants { get; set; }
+
+        //public List<ImageEntity> Images { get; set; }
+
+        //public List<TipEntity> Tips { get; set; }
     }
 }
