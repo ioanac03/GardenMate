@@ -15,12 +15,13 @@ namespace SP2026.Infrastructure.Entities
         //FK
         public required Guid IdUser { get; set; }
         public Guid? IdImage { get; set; }
-        public required Guid IdPlant { get; set; }
 
         //Navigation properties 
         public UserEntity? User { get; set; }
         public ImageEntity? Image { get; set; }
-        public PlantEntity? Plant { get; set; }
+
+        //many to many
+        public List<PlantEntity> Plants { get; set; }
 
         //Atributes
         public required string Title { get; set; }
