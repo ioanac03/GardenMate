@@ -35,17 +35,19 @@ namespace SP2026.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid>("IdTip")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
-                    b.ToTable("Comments");
+                    b.HasIndex("IdTip");
 
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("cd99c6f3-e16f-47ae-a8b1-8756568b2d68"),
-                            Date = new DateOnly(2026, 7, 3),
-                            Description = "This is a test comment."
-                        });
+                    b.HasIndex("IdUser");
+
+                    b.ToTable("Comments");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.PlantEntity", b =>
@@ -231,6 +233,21 @@ namespace SP2026.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.CommentEntity", b =>
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.TipEntity", null)
+                        .WithMany("Comments")
+                        .HasForeignKey("IdTip")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                        .WithMany("Comments")
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>
                 {
                     b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
@@ -251,8 +268,15 @@ namespace SP2026.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
+                {
+                    b.Navigation("Comments");
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
                 {
+                    b.Navigation("Comments");
+
                     b.Navigation("Plants");
                 });
 #pragma warning restore 612, 618

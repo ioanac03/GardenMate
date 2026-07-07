@@ -9,16 +9,26 @@ namespace SP2026.Business.Services;
 public class TipService : ITipService
 {
     private readonly IRepository<TipEntity> _repository;
+    private readonly IRepository<CommentEntity> _commentRepository;
 
-    public TipService(IRepository<TipEntity> repository)
+    public TipService(IRepository<TipEntity> repository, IRepository<CommentEntity> commentRepository)
     {
         _repository = repository;
+
+        _commentRepository= commentRepository;
     }
 
     public async Task<IEnumerable<TipModel>> GetAll()
     {
+
         var models = await _repository.GetAllAsync();
-        
+        foreach (var model in models)
+        {
+            model.Comments = _commentRepository.Find(p => p.IdTip == model.Id).ToList();
+       
+        }
+
+
         return models.Adapt<IEnumerable<TipModel>>();
     }
 
@@ -30,6 +40,7 @@ public class TipService : ITipService
         {
             throw new KeyNotFoundException("Entity not found");
         }
+        model.Comments = _commentRepository.Find(p => p.IdTip == model.Id).ToList();
         return model.Adapt<TipModel>();
     }
 
@@ -39,7 +50,8 @@ public class TipService : ITipService
         
         entity.Id = Guid.NewGuid();
         _repository.Add(entity);
-        
+        entity.Comments = new List<CommentEntity>();
+
         await _repository.SaveChangesAsync();
     }
 
@@ -56,7 +68,7 @@ public class TipService : ITipService
         entity.Description = model.Description;
         entity.Category = model.Category;
         entity.Date = model.Date;
-
+        entity.Comments = _commentRepository.Find(p => p.IdTip == entity.Id).ToList();
         _repository.Update(entity);
         await _repository.SaveChangesAsync();
     }

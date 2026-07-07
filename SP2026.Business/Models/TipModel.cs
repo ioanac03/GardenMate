@@ -1,3 +1,4 @@
+using SP2026.Infrastructure.Entities;
 using static SP2026.Infrastructure.Entities.TipEntity;
 
 namespace SP2026.Business.Models
@@ -14,6 +15,8 @@ namespace SP2026.Business.Models
         public string Description { get; set; }
         public CategoryType Category { get; set; }
         public DateOnly Date { get; set; }
+
+        public List<CommentEntity> Comments { get; set; }
 
     }
 }
