@@ -8,7 +8,7 @@ namespace SP2026.Business.Models
 
         public Guid IdUser { get; set; }
         public Guid? IdImage { get; set; }
-        public List<Guid> IdsPlant { get; set; }
+        public Guid IdPlant { get; set; }
 
         public string Title { get; set; }
         public string Description { get; set; }

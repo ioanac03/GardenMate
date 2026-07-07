@@ -22,21 +22,6 @@ namespace SP2026.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("PlantEntityTipEntity", b =>
-                {
-                    b.Property<Guid>("PlantsId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("TipEntityId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("PlantsId", "TipEntityId");
-
-                    b.HasIndex("TipEntityId");
-
-                    b.ToTable("TipPlants", (string)null);
-                });
-
             modelBuilder.Entity("SP2026.Infrastructure.Entities.CommentEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -159,6 +144,9 @@ namespace SP2026.Infrastructure.Migrations
                     b.Property<Guid?>("IdImage")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("IdPlant")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("IdUser")
                         .HasColumnType("uniqueidentifier");
 
@@ -170,9 +158,23 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdImage");
 
+                    b.HasIndex("IdPlant");
+
                     b.HasIndex("IdUser");
 
                     b.ToTable("Tips");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
+                            Category = 0,
+                            Date = new DateOnly(2026, 7, 4),
+                            Description = "This is a test tip about watering.",
+                            IdPlant = new Guid("22222222-2222-2222-2222-222222222222"),
+                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Title = "How to water your tomatoes"
+                        });
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
@@ -202,21 +204,6 @@ namespace SP2026.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("PlantEntityTipEntity", b =>
-                {
-                    b.HasOne("SP2026.Infrastructure.Entities.PlantEntity", null)
-                        .WithMany()
-                        .HasForeignKey("PlantsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("SP2026.Infrastructure.Entities.TipEntity", null)
-                        .WithMany()
-                        .HasForeignKey("TipEntityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>
                 {
                     b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
@@ -244,6 +231,12 @@ namespace SP2026.Infrastructure.Migrations
                         .HasForeignKey("IdImage")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("SP2026.Infrastructure.Entities.PlantEntity", "Plant")
+                        .WithMany()
+                        .HasForeignKey("IdPlant")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
                         .WithMany()
                         .HasForeignKey("IdUser")
@@ -251,6 +244,8 @@ namespace SP2026.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Image");
+
+                    b.Navigation("Plant");
 
                     b.Navigation("User");
                 });

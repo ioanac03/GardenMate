@@ -27,6 +27,18 @@ public class MyDbContext : DbContext
             Description = "This is a test comment."
         });
 
+        builder.Entity<TipEntity>().HasData(new TipEntity
+        {
+            Id = Guid.Parse("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
+            IdUser = Guid.Parse("11111111-1111-1111-1111-111111111111"),
+            IdImage = null,
+            IdPlant = Guid.Parse("22222222-2222-2222-2222-222222222222"),
+            Title = "How to water your tomatoes",
+            Description = "This is a test tip about watering.",
+            Category = TipEntity.CategoryType.Watering,
+            Date = new DateOnly(2026, 7, 4)
+        });
+
         builder.Entity<ImageEntity>().HasData(new ImageEntity
         {
             Id = Guid.Parse("33333333-3333-3333-3333-333333333333"),
@@ -62,9 +74,10 @@ public class MyDbContext : DbContext
             .OnDelete(DeleteBehavior.SetNull);
 
         builder.Entity<TipEntity>()
-            .HasMany(t => t.Plants)
+            .HasOne(t => t.Plant)
             .WithMany()
-            .UsingEntity(j => j.ToTable("TipPlants"));
+            .HasForeignKey(t => t.IdPlant)
+            .OnDelete(DeleteBehavior.Restrict);
 
     }
 
