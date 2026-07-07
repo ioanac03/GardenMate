@@ -23,5 +23,7 @@ namespace SP2026.Infrastructure.Entities
         public required CategoryType Category { get; set; }
         public required DateOnly Date { get; set; }
 
+        public List<CommentEntity> Comments { get; set; }
+
     }
 }

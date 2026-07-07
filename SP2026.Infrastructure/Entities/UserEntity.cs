@@ -21,6 +21,7 @@ public class UserEntity : BaseEntity
     public string LastName { get; set; }
 
     public List<PlantEntity> Plants { get; set; }
+    public List<CommentEntity> Comments { get; set; }
 
     //public List<ImageEntity> Images { get; set; }
 

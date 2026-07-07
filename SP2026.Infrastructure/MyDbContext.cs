@@ -19,12 +19,12 @@ public class MyDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
-        builder.Entity<CommentEntity>().HasData(new CommentEntity
-        {
-            Id = Guid.Parse("cd99c6f3-e16f-47ae-a8b1-8756568b2d68"), 
-            Date = new DateOnly(2026, 7, 3), 
-            Description = "This is a test comment."
-        });
+       // builder.Entity<CommentEntity>().HasData(new CommentEntity
+       // {
+       //     Id = Guid.Parse("cd99c6f3-e16f-47ae-a8b1-8756568b2d68"), 
+       //     Date = new DateOnly(2026, 7, 3), 
+       //     Description = "This is a test comment."
+       // });
 
         builder.Entity<TipEntity>().HasData(new TipEntity
         {
@@ -58,6 +58,16 @@ public class MyDbContext : DbContext
         .HasOne<UserEntity>()                 
         .WithMany(u => u.Plants)
         .HasForeignKey(p => p.IdUser);
+
+         builder.Entity<CommentEntity>()
+            .HasOne<UserEntity>()
+            .WithMany(u => u.Comments)
+            .HasForeignKey(i => i.IdUser);
+
+        builder.Entity<CommentEntity>()
+             .HasOne<TipEntity>()
+            .WithMany(t => t.Comments)
+            .HasForeignKey(i => i.IdTip);
 
     }
 

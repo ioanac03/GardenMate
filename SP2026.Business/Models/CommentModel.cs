@@ -12,5 +12,7 @@ namespace SP2026.Business.Models
         public string Description { get; set; }
     
         public DateOnly Date { get; set; }
+        public Guid IdUser { get; set; }
+        public Guid IdTip { get; set; }
     }
 }
