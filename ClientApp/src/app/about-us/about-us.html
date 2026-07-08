@@ -1,0 +1,80 @@
+<div class="page">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" (click)="toggleSidebar()">&#9776;</button>
+      <span class="logo-circle"><img src="floareicon.ico" alt="logo" /></span>
+      <span class="brand">
+        <span class="brand-garden">Garden</span>
+        <span class="brand-mate">Mate</span>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <a href="#" class="login-btn">
+        <span class="login-arrow">&#8594;]</span> Login
+      </a>
+      <div class="user-chip">
+        <span class="user-icon">&#128100;</span> Username
+        <span class="chevron">&#9662;</span>
+      </div>
+    </div>
+  </header>
+
+  <div
+    class="sidebar-overlay"
+    [class.open]="sidebarOpen"
+    (click)="toggleSidebar()"
+  ></div>
+
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar-head">
+      <p class="nav-title">Navigation</p>
+      <button class="close-btn" (click)="toggleSidebar()">&times;</button>
+    </div>
+    <a class="nav-item nav-home" routerLink="/">&#8962; Home</a>
+    <a class="nav-item" [class.disabled]="!isAuthenticated" href="#">Dashboard</a>
+   <a class="nav-item" routerLink="/about">About us</a>
+    <a class="nav-item" href="#contact">Contact us</a>
+  </aside>
+
+  <main class="main">
+    <section class="intro">
+      <h1 class="page-title">Meet the Team</h1>
+      <p class="page-sub">
+        The people behind Garden Mate, working together to help your garden thrive.
+      </p>
+    </section>
+
+    <section class="team">
+      <div class="team-member" *ngFor="let member of team">
+        <div
+          class="member-photo"
+          [style.backgroundImage]="'url(' + member.image + ')'"
+        ></div>
+        <h3 class="member-name">{{ member.name }}</h3>
+        <p class="member-role">{{ member.role }}</p>
+        <p class="member-desc">{{ member.description }}</p>
+      </div>
+    </section>
+
+    <section class="tech-card">
+      <h2 class="tech-title">About the Application</h2>
+      <p class="tech-version">Version 1.0.0</p>
+      <p class="tech-desc">
+        Garden Mate is a web application built with a modern frontend stack.
+        The interface is developed using Angular and TypeScript, with SCSS for
+        styling and a component-based architecture. The application communicates
+        with a REST API backend for authentication and data management, using a
+        relational database to store user and garden information. The design
+        follows responsive and accessible principles to ensure a smooth
+        experience across devices.
+      </p>
+      <div class="tech-stack">
+        <span class="stack-item">Angular</span>
+        <span class="stack-item">TypeScript</span>
+        <span class="stack-item">SCSS</span>
+        <span class="stack-item">REST API</span>
+        <span class="stack-item">Relational DB</span>
+      </div>
+    </section>
+  </main>
+</div>
