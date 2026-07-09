@@ -72,5 +72,9 @@ export class TipsComponent  {
   toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
   }
+   addTip(): void {
+   
+    this.router.navigate(['/create-tip']);
+  }
   
 }
