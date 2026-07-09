@@ -9,17 +9,16 @@
       </span>
     </div>
     <div class="topbar-right">
-      <div class="user-menu">
-        <button class="user-chip" (click)="toggleUserMenu()">
-          <span class="user-avatar"></span> {{ username }}
-          <span class="chevron">&#9662;</span>
+      <button class="user-chip" [matMenuTriggerFor]="userMenu">
+        <span class="user-avatar"></span> Username
+        <span class="chevron">&#9662;</span>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
         </button>
-        <div class="user-dropdown" *ngIf="userMenuOpen">
-          <button class="dropdown-item" (click)="logout()">
-            <span class="logout-icon">&#8617;</span> Logout
-          </button>
-        </div>
-      </div>
+      </mat-menu>
     </div>
   </header>
 
@@ -52,20 +51,26 @@
       </div>
     </section>
 
-    <section class="premade">
-      <h2 class="section-title">Relevant Pre-made Tips</h2>
-      <div class="cards-row">
-        <div class="flip-card" *ngFor="let tip of premadeTips" (click)="flipCard(tip)">
-          <div class="flip-inner" [class.flipped]="tip.flipped">
-            <div class="flip-front">
-              <div
-                class="card-image"
-                [style.backgroundImage]="'url(' + tip.image + ')'"
-              ></div>
-              <div class="card-theme">{{ tip.theme }}</div>
-            </div>
-            <div class="flip-back">
-              <p class="back-text">{{ tip.tip }}</p>
+   <section class="premade">
+      <h2 class="section-title">Relevant Tips</h2>
+      <div class="carousel-viewport">
+        <div class="cards-track" [class.paused]="isPaused">
+          <div
+            class="flip-card"
+            *ngFor="let tip of loopedTips"
+            (click)="flipCard(tip)"
+          >
+            <div class="flip-inner" [class.flipped]="tip.flipped">
+              <div class="flip-front">
+                <div
+                  class="card-image"
+                  [style.backgroundImage]="'url(' + tip.image + ')'"
+                ></div>
+                <div class="card-theme">{{ tip.theme }}</div>
+              </div>
+              <div class="flip-back">
+                <p class="back-text">{{ tip.tip }}</p>
+              </div>
             </div>
           </div>
         </div>

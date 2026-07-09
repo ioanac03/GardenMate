@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-
+// de implemmentat logout dupa ce vedem cum verificam starea utilizatorului (logat/nelogat)
 interface TeamMember {
   name: string;
   role: string;
