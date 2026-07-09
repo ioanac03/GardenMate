@@ -75,68 +75,27 @@ $ink: #2f3a2c;
 .brand-mate {
   color: $rose;
 }
-
-.user-menu {
-  position: relative;
-}
-
 .user-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border: 1px solid #d5d9cd;
-  padding: 6px 16px 6px 6px;
-  border-radius: 22px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #555;
-  background: #fff;
-  cursor: pointer;
-  transition: border 0.2s ease;
-
-  &:hover {
-    border-color: $sage;
-  }
-}
-
-.user-dropdown {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  padding: 6px;
-  min-width: 160px;
-  z-index: 60;
-}
-
-.dropdown-item {
-  display: flex;
-  align-items: center;
   gap: 10px;
-  width: 100%;
-  background: none;
-  border: none;
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 500;
+  border: 1.5px solid $sage;
+  padding: 7px 18px 7px 7px;
+  border-radius: 24px;
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 600;
   color: $ink;
+  background: #fff;
   cursor: pointer;
-  text-align: left;
-  transition: background 0.2s ease;
+  box-shadow: 0 3px 10px rgba(107, 125, 87, 0.18);
+  transition: all 0.2s ease;
 
   &:hover {
-    background: #f2ede1;
-    color: $rose-dark;
+    border-color: $sage-dark;
+    box-shadow: 0 4px 14px rgba(107, 125, 87, 0.28);
   }
 }
-
-.logout-icon {
-  font-size: 16px;
-}
-
 .user-avatar,
 .credit-avatar {
   width: 30px;
@@ -397,3 +356,23 @@ $ink: #2f3a2c;
   width: 26px;
   border-radius: 6px;
 }
+::ng-deep .mat-mdc-menu-panel {
+  background: #f7f2e8 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .mat-mdc-menu-item {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  color: $ink !important;
+
+  .mat-icon {
+    color: $sage-dark !important;
+  }
+
+  &:hover {
+    background: #efe6d8 !important;
+  }
+}
+// !important suprascrie stilurile implicite de Angular Material
