@@ -39,25 +39,51 @@
     <section class="hero-card">
       <div class="carousel">
         <div
+        class="slides"
+        [style.transform]="'translateX(-' + currentIndex * 100 + '%)'"
+      >
+        <div
           class="slide"
-          *ngFor="let slide of slides; let i = index"
-          [class.active]="i === currentIndex"
+          *ngFor="let slide of slides"
           [style.backgroundImage]="'url(' + slide.image + ')'"
         ></div>
+      </div>
+
         <div class="hero-overlay">
-          <span class="hero-badge"><img src="floareicon.ico" alt="logo" /></span>
+        <span class="hero-badge">
+          <img src="floareicon.ico" alt="logo" />
+        </span>
+
           <h1 class="hero-title">
             <span class="brand-garden">Garden</span>
             <span class="brand-mate">Mate</span>
           </h1>
+
           <p class="hero-sub">
-            Discover,track and learn everything you need for a thriving garden. 
-            From planting to problem solving &mdash; we`re here to help your plants grow their best. 
+          Discover, track and learn everything you need for a thriving garden.
+          From planting to problem solving &mdash; we're here to help your plants
+          grow their best.
           </p>
-          <a href="#login-form" class="cta-btn">Get started <span>&#8250;</span></a>
+
+        <a href="#login-form" class="cta-btn">
+          Get started <span>&#8250;</span>
+        </a>
         </div>
-        <button class="arrow arrow-left" (click)="prev()">&#8249;</button>
-        <button class="arrow arrow-right" (click)="next()">&#8250;</button>
+
+      <button
+        class="arrow arrow-left"
+        (click)="prev()"
+      >
+        &#8249;
+      </button>
+
+      <button
+        class="arrow arrow-right"
+        (click)="next()"
+      >
+        &#8250;
+      </button>
+
         <div class="dots">
           <span
             class="dot"
