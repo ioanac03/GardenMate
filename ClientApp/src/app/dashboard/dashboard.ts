@@ -1,6 +1,9 @@
-import { Component, OnInit, OnDestroy ,HostListener, ElementRef} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink,Router  } from '@angular/router';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 
 
@@ -17,16 +20,15 @@ interface ActionCard {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.scss'],
 })
 export class DashboardComponent implements OnInit, OnDestroy {
   sidebarOpen = false;
-  userMenuOpen = false;
   isAuthenticated = true;
   username = 'Username';
-  constructor(private router: Router,private elementRef: ElementRef) {}
+  constructor(private router: Router) {}
 
   actions: ActionCard[] = [
     { title: 'See tips', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80' },
@@ -68,23 +70,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
   toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
   }
-  toggleUserMenu(): void {
-    this.userMenuOpen = !this.userMenuOpen;
-  }
+  
  
 
   logout(): void {
-    this.userMenuOpen = false;
+   
    
     this.router.navigate(['/']);
   }
-   @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    const target = event.target as HTMLElement;
-    if (this.userMenuOpen && !this.elementRef.nativeElement.querySelector('.user-menu').contains(target)) {
-      this.userMenuOpen = false;
-    }
-  }
+  
 
   onAddPhoto(event: Event): void {
     const input = event.target as HTMLInputElement;

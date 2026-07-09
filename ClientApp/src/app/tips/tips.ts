@@ -1,6 +1,10 @@
-import { Component, HostListener, ElementRef } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink,Router  } from '@angular/router';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+
 
 
 interface PremadeTip {
@@ -20,16 +24,21 @@ interface UserTip {
 @Component({
   selector: 'app-tips',
   standalone: true,
-  imports: [CommonModule, RouterLink ], 
+  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule ], 
   templateUrl: './tips.html',
   styleUrls: ['./tips.scss'],
 })
 export class TipsComponent  {
   sidebarOpen = false;
-  userMenuOpen = false;
   isAuthenticated = true;
   username = 'Username';
-  constructor(private router: Router,private elementRef: ElementRef) {}
+  constructor(private router: Router) {}
+  
+
+  logout(): void {
+    this.router.navigate(['/']);
+  }
+  
   
 
   premadeTips: PremadeTip[] = [
@@ -49,34 +58,19 @@ export class TipsComponent  {
     { username: 'Ana Popescu', title: 'How I saved my tomatoes', category: 'Vegetables', image: 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=800&q=80' },
     { username: 'Mihai Ionescu', title: 'Rose care in summer', category: 'Flowers', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80' },
   ];
-
-   currentIndex = 0;
-  private intervalId?: ReturnType<typeof setInterval>;
+  isPaused = false;
 
   flipCard(tip: PremadeTip): void {
     tip.flipped = !tip.flipped;
+    this.isPaused = this.premadeTips.some(t => t.flipped);
   }
- 
- 
+  get loopedTips(): PremadeTip[] {
+    return [...this.premadeTips, ...this.premadeTips];
+  }
+
 
   toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
   }
-   toggleUserMenu(): void {
-    this.userMenuOpen = !this.userMenuOpen;
-  }
-  logout(): void {
-    this.userMenuOpen = false;
-   
-    this.router.navigate(['/']);
-  }
-
-   @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    const target = event.target as HTMLElement;
-    if (this.userMenuOpen && !this.elementRef.nativeElement.querySelector('.user-menu').contains(target)) {
-      this.userMenuOpen = false;
-    }
-  }
-   
+  
 }
