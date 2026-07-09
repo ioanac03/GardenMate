@@ -64,11 +64,15 @@
     <section class="gallery">
       <div class="carousel">
         <div
+        class="slides"
+        [style.transform]="'translateX(-' + currentIndex * 100 + '%)'"
+      >
+        <div
           class="slide"
-          *ngFor="let photo of photos; let i = index"
-          [class.active]="i === currentIndex"
-          [style.backgroundImage]="'url(' + photo.image + ')'"
+          *ngFor="let slide of photos"
+          [style.backgroundImage]="'url(' + slide.image + ')'"
         ></div>
+      </div>
 
         <button class="arrow arrow-left" (click)="prev()">&#8249;</button>
         <button class="arrow arrow-right" (click)="next()">&#8250;</button>
