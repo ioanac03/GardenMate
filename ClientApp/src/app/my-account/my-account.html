@@ -1,0 +1,217 @@
+<div class="page">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" (click)="toggleSidebar()">&#9776;</button>
+      <span class="logo-circle"><img src="floareicon.ico" alt="logo" /></span>
+      <span class="brand">
+        <span class="brand-garden">Garden</span>
+        <span class="brand-mate">Mate</span>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <button class="user-chip" [matMenuTriggerFor]="userMenu">
+        <span class="user-avatar"></span> {{ username }}
+        <span class="chevron">&#9662;</span>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" [class.open]="sidebarOpen" (click)="toggleSidebar()"></div>
+
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar-head">
+      <p class="nav-title">Navigation</p>
+      <button class="close-btn" (click)="toggleSidebar()">&times;</button>
+    </div>
+    <a class="nav-item nav-home" routerLink="/">&#8962; Home</a>
+    <a class="nav-item" routerLink="/dashboard">Dashboard</a>
+    <a class="nav-item" routerLink="/tips">Tips</a>
+    <a class="nav-item" routerLink="/about">About us</a>
+    <a class="nav-item" href="#contact">Contact us</a>
+  </aside>
+
+  <main class="main">
+    <section class="profile-card">
+      <div class="banner"></div>
+      <div class="profile-body">
+        <div class="avatar-row">
+          <div class="avatar-wrap">
+            <div class="avatar" [style.backgroundImage]="'url(' + profileImage + ')'"></div>
+            <label class="avatar-btn">
+              <input type="file" accept="image/*" (change)="onChangePhoto($event)" hidden />
+              &#128247;
+            </label>
+          </div>
+          <div class="garden-chip">&#127807; {{ gardenName }}</div>
+        </div>
+
+        <div class="name-block">
+          <div class="name-row" *ngIf="!editName">
+            <h1 class="profile-name">{{ username }}</h1>
+            <button class="edit-btn" (click)="startEditName()">&#9998;</button>
+          </div>
+          <div class="name-row" *ngIf="editName">
+            <input class="name-input" [(ngModel)]="draftName" />
+            <button class="icon-btn save" (click)="saveName()">&#10003;</button>
+            <button class="icon-btn cancel" (click)="cancelEditName()">&times;</button>
+          </div>
+          <p class="profile-email">{{ email }}</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <p class="stat-value">{{ flowers.length }}</p>
+            <p class="stat-label">Saved Flowers</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">{{ tips.length }}</p>
+            <p class="stat-label">Posted Tips</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">{{ memberSince }}</p>
+            <p class="stat-label">Member Since</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab" [class.active]="activeTab === 'garden'" (click)="activeTab = 'garden'">
+        &#127807; My Garden
+      </button>
+      <button class="tab" [class.active]="activeTab === 'tips'" (click)="activeTab = 'tips'">
+        &#128214; My Tips
+      </button>
+    </div>
+
+    <section *ngIf="activeTab === 'garden'">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">My Garden</h2>
+          <p class="section-sub">{{ flowers.length }} flowers saved in collection</p>
+        </div>
+        <button class="link-action" (click)="openAddModal()">Add flower &#8250;</button>
+      </div>
+
+      <div class="grid">
+        <div class="flower-card" *ngFor="let flower of flowers">
+          <div class="flower-image" [style.backgroundImage]="'url(' + flower.image + ')'">
+            <span class="color-dot" [style.background]="flower.color"></span>
+            <button class="heart-btn">&#10084;</button>
+          </div>
+          <div class="flower-body">
+            <h3 class="flower-name">{{ flower.name }}</h3>
+            <p class="flower-latin">{{ flower.latin }}</p>
+            <div class="care-row">
+              <span class="care">&#128167; {{ flower.water }}</span>
+              <span class="care">&#9728; {{ flower.sun }}</span>
+            </div>
+            <div class="flower-foot">
+              <span class="date">&#128197; {{ flower.savedAt }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="activeTab === 'tips'">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">My Tips</h2>
+          <p class="section-sub">{{ tips.length }} tips published</p>
+        </div>
+        <button class="link-action" (click)="writeTip()">Write a Tip &#8250;</button>
+      </div>
+
+      <div class="grid">
+        <article class="tip-card" *ngFor="let tip of tips">
+          <div class="tip-image" [style.backgroundImage]="'url(' + tip.image + ')'">
+            <div class="tip-tags">
+              <span class="tag" *ngFor="let tag of tip.tags">#{{ tag }}</span>
+            </div>
+          </div>
+          <div class="tip-body">
+            <h3 class="tip-title">{{ tip.title }}</h3>
+            <p class="tip-text">{{ tip.body }}</p>
+            <div class="tip-foot">
+              <span class="date">&#128197; {{ tip.date }}</span>
+              <span class="likes">&#10084; {{ tip.likes }}</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-head">
+          <h2 class="modal-title">Add a plant</h2>
+          <button class="modal-close" (click)="closeAddModal()">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <label class="field">
+            <span class="field-label">Name</span>
+            <input class="field-input" [(ngModel)]="newFlower.name" placeholder="ex: Lavandă" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Soil type</span>
+            <select class="field-input" [(ngModel)]="newFlower.soilType">
+              <option value="" disabled selected>Select soil type</option>
+              <option *ngFor="let soil of soilTypes" [value]="soil">{{ soil }}</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Planting Date</span>
+            <input type="date" class="field-input" [(ngModel)]="newFlower.plantingDate" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Maximum Temperature (°C)</span>
+            <input type="number" class="field-input" [(ngModel)]="newFlower.tempMax" placeholder="ex: 30" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Water Quantity</span>
+            <input class="field-input" [(ngModel)]="newFlower.waterQuantity" placeholder="ex: Low, Medium, High" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Location</span>
+            <select class="field-input" [(ngModel)]="newFlower.location">
+              <option value="" disabled selected>Select location</option>
+              <option *ngFor="let loc of plantLocations" [value]="loc">{{ loc }}</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Photo</span>
+            <div class="image-upload">
+              <div
+                class="image-preview"
+                *ngIf="newFlower.image"
+                [style.backgroundImage]="'url(' + newFlower.image + ')'"
+              ></div>
+              <label class="upload-btn">
+                <input type="file" accept="image/*" (change)="onFlowerImage($event)" hidden />
+                {{ newFlower.image ? 'Change photo' : 'Upload photo' }}
+              </label>
+            </div>
+          </label>
+        </div>
+
+        <div class="modal-foot">
+          <button class="btn-cancel" (click)="closeAddModal()">Anulează</button>
+          <button class="btn-save" (click)="saveFlower()">Salvează</button>
+        </div>
+      </div>
+    </div>
+</div>
