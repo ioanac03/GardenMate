@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink,Router  } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
@@ -28,7 +28,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   sidebarOpen = false;
   isAuthenticated = true;
   username = 'Username';
-  constructor(private router: Router) {}
+  constructor(private router: Router,private cdr: ChangeDetectorRef) {}
 
   actions: ActionCard[] = [
     { title: 'See tips', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80' },
@@ -46,23 +46,58 @@ export class DashboardComponent implements OnInit, OnDestroy {
   currentIndex = 0;
   private intervalId?: ReturnType<typeof setInterval>;
 
+
+  
+  private startAutoSlide(): void {
+    this.stopAutoSlide(); 
+    this.intervalId = setInterval(() => {
+      this.moveNext();
+      this.cdr.detectChanges();
+    }, 5000);
+  }
+
+  private stopAutoSlide(): void {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+      this.intervalId = undefined;
+    }
+  }
+
   ngOnInit(): void {
-    this.intervalId = setInterval(() => this.next(), 5000);
+    this.startAutoSlide();
   }
 
   ngOnDestroy(): void {
-    if (this.intervalId) clearInterval(this.intervalId);
+    this.stopAutoSlide();
+  }
+  
+ 
+  private moveNext(): void {
+    if (this.currentIndex < this.photos.length - 1) {
+      this.currentIndex++;
+    } else {
+      this.currentIndex = 0;
+    }
   }
 
+ 
+
   next(): void {
-    this.currentIndex = (this.currentIndex + 1) % this.photos.length;
+    this.stopAutoSlide(); 
+    this.moveNext();      
+    this.startAutoSlide(); 
   }
 
   prev(): void {
-    this.currentIndex =
-      (this.currentIndex - 1 + this.photos.length) % this.photos.length;
+    this.stopAutoSlide(); 
+    if (this.currentIndex > 0) {
+      this.currentIndex--;
+    } else {
+      this.currentIndex = this.photos.length - 1;
+    }
+    this.startAutoSlide(); 
   }
-
+  
   goTo(index: number): void {
     this.currentIndex = index;
   }
@@ -78,6 +113,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
    
     this.router.navigate(['/']);
   }
+  
   
 
   onAddPhoto(event: Event): void {
