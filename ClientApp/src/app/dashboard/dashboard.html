@@ -1,0 +1,98 @@
+<div class="page">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" (click)="toggleSidebar()">&#9776;</button>
+      <span class="logo-circle"><img src="floareicon.ico" alt="logo" /></span>
+      <span class="brand">
+        <span class="brand-garden">Garden</span>
+        <span class="brand-mate">Mate</span>
+      </span>
+    </div>
+    <div class="topbar-right">
+     <button class="user-chip" [matMenuTriggerFor]="userMenu">
+        <span class="user-avatar"></span> {{ username }}
+        <span class="chevron">&#9662;</span>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </header>
+
+  <div
+    class="sidebar-overlay"
+    [class.open]="sidebarOpen"
+    (click)="toggleSidebar()"
+  ></div>
+
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar-head">
+      <p class="nav-title">Navigation</p>
+      <button class="close-btn" (click)="toggleSidebar()">&times;</button>
+    </div>
+    <a class="nav-item nav-home" routerLink="/">&#8962; Home</a>
+    <a class="nav-item active" routerLink="/dashboard">Dashboard</a>
+    <a class="nav-item" routerLink="/about">About us</a>
+    <a class="nav-item" href="#contact">Contact us</a>
+  </aside>
+
+  <main class="main">
+    <section class="actions">
+      <div
+        class="action-card"
+        *ngFor="let action of actions"
+        [routerLink]="
+        action.title === 'See tips' ? '/tips' : 
+        action.title === 'My garden' ? '/my-account' : null"
+      >
+        <div
+          class="action-image"
+          [style.backgroundImage]="'url(' + action.image + ')'"
+        ></div>
+        <div class="action-body">
+          <span class="action-title">{{ action.title }}</span>
+        </div>
+
+        <label class="add-photo-label" *ngIf="action.title === 'Add a photo'">
+          <input type="file" accept="image/*" (change)="onAddPhoto($event)" hidden />
+          <span class="add-photo-hint">+ Upload</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="carousel">
+        <div
+        class="slides"
+        [style.transform]="'translateX(-' + currentIndex * 100 + '%)'"
+      >
+        <div
+          class="slide"
+          *ngFor="let slide of photos"
+          [style.backgroundImage]="'url(' + slide.image + ')'"
+        ></div>
+      </div>
+
+        <button class="arrow arrow-left" (click)="prev()">&#8249;</button>
+        <button class="arrow arrow-right" (click)="next()">&#8250;</button>
+
+        <div class="photo-credit">
+          <span class="credit-avatar"></span>
+          <span class="credit-text">{{ photos[currentIndex].username }} — added this photo</span>
+        </div>
+
+        <div class="dots">
+          <span
+            class="dot"
+            *ngFor="let photo of photos; let i = index"
+            [class.active]="i === currentIndex"
+            (click)="goTo(i)"
+          ></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
