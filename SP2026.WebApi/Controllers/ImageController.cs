@@ -21,7 +21,7 @@ namespace SP2026.WebApi.Controllers
         //for uploading a file
         [HttpPost("upload")]
         [Consumes("multipart/form-data")]
-        public async Task<IActionResult> Upload(IFormFile file, Guid userId, Guid plantId)
+        public async Task<IActionResult> Upload(IFormFile file,[FromForm] Guid userId, [FromForm] Guid plantId)
         {
             var model = await _imageService.Create(file, userId, plantId);
             return Ok(model);
