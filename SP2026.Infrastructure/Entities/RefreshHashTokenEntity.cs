@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SP2026.Infrastructure.Entities
 {
-    public class RefreshTokenEntity : BaseEntity
+    public class RefreshHashTokenEntity : BaseEntity
     {
         public required string HashToken { get; set; }
         public required DateTime Expires { get; set; }
