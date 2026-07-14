@@ -69,11 +69,18 @@ namespace SP2026.Infrastructure.Repositories
                 )
                 .ToListAsync();
         }
-        public async Task<List<TipEntity>> GetAllTheTipAsync()
+        public async Task<List<TipEntity>> GetAllThePlantAsync()
         {
             return await _context.Tips
                 .Include(tip => tip.Plant)
                 .ToListAsync();
+        }
+
+        public async Task<TipEntity?> GetByIdAllThePlantAsync(Guid id)
+        {
+            return await _context.Tips
+                .Include(tip => tip.Plant)
+                .FirstOrDefaultAsync(tip => tip.Id == id);
         }
 
     }

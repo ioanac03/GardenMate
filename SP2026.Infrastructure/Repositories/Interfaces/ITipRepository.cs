@@ -16,9 +16,11 @@ namespace SP2026.Infrastructure.Repositories.Interfaces
         Task<List<TipEntity>> GetByDifficultyAsync(Difficulty difficulty);
 
         Task<List<TipEntity>> GetByPlantIdAsync(Guid plantId);
-        Task<List<TipEntity>> GetAllTheTipAsync();
+        Task<List<TipEntity>> GetAllThePlantAsync();
 
+        Task<TipEntity> GetByIdAllThePlantAsync(Guid id);
 
+        //Task<List<TipEntity>> GetByIdAllPlantAsync();
         Task<List<TipEntity>> SearchByKeywordAsync(string keyword);
 
         //Task<List<TipEntity>> FilterTipsAsync(TipEntity.CategoryType? category, TipEntity.SeasonType? season, Difficulty? difficulty, PlantType? plantType, string? keyword = null);
