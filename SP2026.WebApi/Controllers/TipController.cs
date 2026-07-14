@@ -107,17 +107,17 @@ namespace SP2026.WebApi.Controllers
         }*/
 
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] TipCreateModel model, Guid userId, Guid plantId, Guid imageId, CategoryType category, SeasonType season)
+        public async Task<IActionResult> Post([FromBody] TipCreateModel model)
         {
-            await _tipService.Create(model,userId,plantId,imageId,category,season);
+            await _tipService.Create(model);
             return CreatedAtAction(nameof(Get), model);
         }
 
         [HttpPut("{tipId}")]
-        public async Task<IActionResult> Put(Guid tipId, [FromBody] TipCreateModel model, CategoryType category, SeasonType season)
+        public async Task<IActionResult> Put(Guid tipId, [FromBody] TipCreateModel model)
         {
 
-            await _tipService.Update(tipId, model,category,season);
+            await _tipService.Update(tipId, model);
             return NoContent();
 
         }

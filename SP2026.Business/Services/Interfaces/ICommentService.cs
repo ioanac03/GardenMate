@@ -11,7 +11,7 @@ namespace SP2026.Business.Services.Interfaces
 
         Task<CommentModel> GetById(Guid id);
 
-        Task Create(CommentCreateModel model, Guid userId, Guid tipId);
+        Task Create(CommentCreateModel model);
 
         Task Update(Guid commentId, CommentCreateModel model);
 
