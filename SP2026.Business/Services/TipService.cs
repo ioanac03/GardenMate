@@ -32,17 +32,41 @@ public class TipService : ITipService
         _validator = validator;
     }
 
-    public async Task<IQueryable<TipModel>> GetAll()
+    public async Task<IQueryable<TipWithPlantModel>> GetAll()
     {
-        var entities = await _tipRepository.GetAllAsync();
-        var models = entities.Adapt<List<TipModel>>();
+        var tips = await _tipRepository.GetAllTheTipAsync();
 
-        foreach (var model in models)
+        var result = tips.Select(tip => new TipWithPlantModel
         {
-            model.Comments = _commentRepository.Find(c => c.IdTip == model.Id).Adapt<List<CommentModel>>();
-        }
+            Id = tip.Id,
+            IdUser = tip.IdUser,
+            IdImage = tip.IdImage,
+            IdPlant = tip.IdPlant,
+            Title = tip.Title,
+            Category = tip.Category,
+            Date = tip.Date,
+            Season = tip.Season,
+            Instructions = tip.Instructions,
+            Tools = tip.Tools,
+            BestTiming = tip.BestTiming,
+            CommonMistakes = tip.CommonMistakes,
 
-        return models.AsQueryable();
+            Plant = new PlantModel
+            {
+                Id = tip.Plant!.Id,
+                IdUser = tip.Plant.IdUser,
+                Name = tip.Plant.Name,
+                SoilType = tip.Plant.SoilType,
+                PlantingDate = tip.Plant.PlantingDate,
+                TempMax = tip.Plant.TempMax,
+                WaterFrequency = tip.Plant.WaterFrequency,
+                Location = tip.Plant.Location,
+                PlantType = tip.Plant.PlantType,
+                Difficulty = tip.Plant.Difficulty
+            }
+        }).ToList();
+
+        return result.AsQueryable();
     }
 
     public async Task<TipModel> GetById(Guid id)

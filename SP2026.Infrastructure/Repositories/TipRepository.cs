@@ -69,44 +69,12 @@ namespace SP2026.Infrastructure.Repositories
                 )
                 .ToListAsync();
         }
-
-        public async Task<List<TipEntity>> FilterTipsAsync(TipEntity.CategoryType? category, TipEntity.SeasonType? season, Difficulty? difficulty, PlantType? plantType, string? keyword = null)
+        public async Task<List<TipEntity>> GetAllTheTipAsync()
         {
-            var query = _context.Tips.Include(t => t.Plant).AsQueryable();
-
-            if (category.HasValue)
-            {
-                query = query.Where(t => t.Category == category.Value);
-            }
-
-            if (season.HasValue)
-            {
-                query = query.Where(t => t.Season == season.Value);
-            }
-
-            if (difficulty.HasValue)
-            {
-                query = query.Where(t => t.Plant != null && t.Plant.Difficulty == difficulty.Value);
-            }
-
-            if (plantType.HasValue)
-            {
-                query = query.Where(t => t.Plant != null && t.Plant.PlantType == plantType.Value);
-            }
-
-            if (!string.IsNullOrWhiteSpace(keyword))
-            {
-                keyword = keyword.Trim();
-
-                query = query.Where(tip =>
-                    tip.Title.Contains(keyword) ||
-                    tip.Instructions.Contains(keyword) ||
-                    tip.Tools != null && tip.Tools.Contains(keyword) ||
-                    tip.BestTiming != null && tip.BestTiming.Contains(keyword) ||
-                    tip.CommonMistakes != null && tip.CommonMistakes.Contains(keyword));
-            }
-
-            return await query.ToListAsync();
+            return await _context.Tips
+                .Include(tip => tip.Plant)
+                .ToListAsync();
         }
+
     }
 }
