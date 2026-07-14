@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
+using SP2026.Infrastructure.Entities;
 
 namespace SP2026.WebApi.Controllers
 {
@@ -10,7 +11,7 @@ namespace SP2026.WebApi.Controllers
     {
         private readonly IPlantService _plantService;
 
-       public PlantController(IPlantService plantService)
+        public PlantController(IPlantService plantService)
         {
             _plantService = plantService;
         }
@@ -20,59 +21,36 @@ namespace SP2026.WebApi.Controllers
             var models = await _plantService.GetAll();
             return Ok(models);
         }
-        [HttpGet("{id}")]
-        public async Task<IActionResult> Get(Guid id)
+        [HttpGet("{plantId}")]
+        public async Task<IActionResult> Get(Guid plantId)
         {
-            try
-            {
-                var model = await _plantService.GetById(id);
-                return Ok(model);
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
+
+            var model = await _plantService.GetById(plantId);
+            return Ok(model);
         }
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] PlantModel model)
+        public async Task<IActionResult> Post([FromBody] PlantCreateModel model, Guid userId, SoilType soil, Water waterFreq, PlantLocation location, PlantType type, Difficulty difficulty)
         {
-            try
-            {
-                await _plantService.Create(model);
-                return CreatedAtAction(nameof(Get), model);
-            }
-            catch(Exception ex)
-            {
-                return NotFound();
-            }
+
+            await _plantService.Create(model, userId, soil, waterFreq, location, type, difficulty);
+            return CreatedAtAction(nameof(Get), model);
 
         }
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Put(Guid id, [FromBody] PlantModel model)
+        [HttpPut("{plantId}")]
+        public async Task<IActionResult> Put(Guid plantId, [FromBody] PlantCreateModel model, SoilType soil, Water waterFreq, PlantLocation location, PlantType type, Difficulty difficulty)
         {
-            try
-            {
-                await _plantService.Update(id, model);
-                return NoContent();
-            }
-            catch (Exception ex)
-            {
-                return NotFound();
-            }
+            await _plantService.Update(plantId, model, soil, waterFreq, location, type, difficulty);
+            return NoContent();
+
         }
-        [HttpDelete("{id}")]
+        [HttpDelete("{plantId}")]
         // Putem sterge plantele individual de la User, dar daca stergem User-ul, se vor sterge si plantele asociate lui.
-        public async Task<IActionResult> Delete(Guid id)
+        public async Task<IActionResult> Delete(Guid plantId)
         {
-            try
-            {
-                await _plantService.Delete(id);
-                return NoContent();
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
+
+            await _plantService.Delete(plantId);
+            return NoContent();
+
         }
     }
 }

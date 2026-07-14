@@ -1,88 +1,288 @@
+using FluentValidation;
 using Mapster;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Repositories;
 using SP2026.Infrastructure.Repositories.Interfaces;
+using static SP2026.Infrastructure.Entities.TipEntity;
 
 namespace SP2026.Business.Services;
 
 public class TipService : ITipService
 {
-    private readonly IRepository<TipEntity> _repository;
+    private readonly ITipRepository _tipRepository;
     private readonly IRepository<CommentEntity> _commentRepository;
+    private readonly IRepository<UserEntity> _userRepository;
+    private readonly IRepository<ImageEntity> _imageRepository;
+    private readonly IRepository<PlantEntity> _plantRepository;
+    private readonly IImageService _imageService;
+    private readonly IValidator<TipCreateModel> _validator;
 
-    public TipService(IRepository<TipEntity> repository, IRepository<CommentEntity> commentRepository)
+    public TipService(ITipRepository tipRepository, IRepository<CommentEntity> commentRepository, IImageService imageService, 
+        IRepository<UserEntity> userRepository, IRepository<ImageEntity> imageRepository, IRepository<PlantEntity> plantRepository, 
+        IValidator<TipCreateModel> validator)
     {
-        _repository = repository;
-
-        _commentRepository= commentRepository;
+        _tipRepository = tipRepository;
+        _commentRepository = commentRepository;
+        _imageService = imageService;
+        _userRepository = userRepository;
+        _imageRepository = imageRepository;
+        _plantRepository = plantRepository;
+        _validator = validator;
     }
 
-    public async Task<IEnumerable<TipModel>> GetAll()
+    public async Task<IQueryable<TipModel>> GetAll()
     {
+        var entities = await _tipRepository.GetAllAsync();
+        var models = entities.Adapt<List<TipModel>>();
 
-        var models = await _repository.GetAllAsync();
         foreach (var model in models)
         {
-            model.Comments = _commentRepository.Find(p => p.IdTip == model.Id).ToList();
-       
+            model.Comments = _commentRepository.Find(c => c.IdTip == model.Id).Adapt<List<CommentModel>>();
         }
 
-
-        return models.Adapt<IEnumerable<TipModel>>();
+        return models.AsQueryable();
     }
 
-    public async Task<TipModel> GetById (Guid id)
+    public async Task<TipModel> GetById(Guid id)
     {
-        var model = await _repository.GetByIdAsync(id);
-        
-        if (model is null) 
+        var entity = await _tipRepository.GetByIdAsync(id);
+        if (entity is null)
         {
             throw new KeyNotFoundException("Entity not found");
         }
-        model.Comments = _commentRepository.Find(p => p.IdTip == model.Id).ToList();
-        return model.Adapt<TipModel>();
+
+        var model = entity.Adapt<TipModel>();
+        model.Comments = _commentRepository.Find(c => c.IdTip == id).Adapt<List<CommentModel>>();
+        return model;
     }
 
-    public async Task Create(TipModel model)
+    public async Task<List<TipModel>> GetByCategory(CategoryType category)
     {
+        var entity = await _tipRepository.GetByCategoryAsync(category);
+
+        if (entity is null)
+        {
+            throw new KeyNotFoundException("Entity not found");
+        }
+        return entity.Adapt<List<TipModel>>();
+    }
+
+    public async Task<List<TipModel>> GetBySeason(SeasonType season)
+    {
+        var entity = await _tipRepository.GetBySeasonAsync(season);
+
+        if (entity is null)
+        {
+            throw new KeyNotFoundException("Entity not found");
+        }
+        return entity.Adapt<List<TipModel>>();
+    }
+
+    public async Task<List<TipWithPlantModel>> GetByType(PlantType plantType)
+    {
+        var tips = await _tipRepository.GetByTypeAsync(plantType);
+
+        return tips.Select(tip => new TipWithPlantModel
+        {
+            Id = tip.Id,
+            IdUser = tip.IdUser,
+            IdImage = tip.IdImage,
+            IdPlant = tip.IdPlant,
+            Title = tip.Title,
+            Category = tip.Category,
+            Date = tip.Date,
+            Season = tip.Season,
+            Instructions = tip.Instructions,
+            Tools = tip.Tools,
+            BestTiming = tip.BestTiming,
+            CommonMistakes = tip.CommonMistakes,
+
+            Plant = new PlantModel
+            {
+                Id = tip.Plant!.Id,
+                IdUser = tip.Plant.IdUser,
+                Name = tip.Plant.Name,
+                SoilType = tip.Plant.SoilType,
+                PlantingDate = tip.Plant.PlantingDate,
+                TempMax = tip.Plant.TempMax,
+                WaterFrequency = tip.Plant.WaterFrequency,
+                Location = tip.Plant.Location,
+                PlantType = tip.Plant.PlantType,
+                Difficulty = tip.Plant.Difficulty
+            }
+        }).ToList();
+    }
+    public async Task<List<TipWithPlantModel>> GetByDifficulty(Difficulty difficulty)
+    {
+        var tips = await _tipRepository.GetByDifficultyAsync(difficulty);
+
+        return tips.Select(tip => new TipWithPlantModel
+        {
+            Id = tip.Id,
+            IdUser = tip.IdUser,
+            IdImage = tip.IdImage,
+            IdPlant = tip.IdPlant,
+            Title = tip.Title,
+            Category = tip.Category,
+            Date = tip.Date,
+            Season = tip.Season,
+            Instructions = tip.Instructions,
+            Tools = tip.Tools,
+            BestTiming = tip.BestTiming,
+            CommonMistakes = tip.CommonMistakes,
+
+            Plant = new PlantModel
+            {
+                Id = tip.Plant!.Id,
+                IdUser = tip.Plant.IdUser,
+                Name = tip.Plant.Name,
+                SoilType = tip.Plant.SoilType,
+                PlantingDate = tip.Plant.PlantingDate,
+                TempMax = tip.Plant.TempMax,
+                WaterFrequency = tip.Plant.WaterFrequency,
+                Location = tip.Plant.Location,
+                PlantType = tip.Plant.PlantType,
+                Difficulty = tip.Plant.Difficulty
+            }
+        }).ToList();
+    }
+
+    public async Task<List<TipModel>> GetByPlantId(Guid plantId)
+    {
+        var entity = await _tipRepository.GetByPlantIdAsync(plantId);
+        if (entity is null)
+        {
+            throw new KeyNotFoundException("Entity not found");
+        }
+        return entity.Adapt<List<TipModel>>();
+    }
+
+    public async Task<List<TipModel>> SearchByKeyword(string keyword)
+    {
+        var entity = await _tipRepository.SearchByKeywordAsync(keyword);
+        if (entity is null)
+        {
+            throw new KeyNotFoundException("Entity not found");
+        }
+        return entity.Adapt<List<TipModel>>();
+    }
+
+    /*public async Task<List<TipWithPlantModel>> FilterTips(TipEntity.CategoryType? category, TipEntity.SeasonType? season, Difficulty? difficulty, PlantType? plantType, string? keyword)
+    {
+        var tips = await _tipRepository.FilterTipsAsync(category, season, difficulty, plantType, keyword);
+
+        return tips.Select(tip => new TipWithPlantModel
+        {
+            Id = tip.Id,
+            IdUser = tip.IdUser,
+            IdImage = tip.IdImage,
+            IdPlant = tip.IdPlant,
+            Title = tip.Title,
+            Category = tip.Category,
+            Date = tip.Date,
+            Season = tip.Season,
+            Instructions = tip.Instructions,
+            Tools = tip.Tools,
+            BestTiming = tip.BestTiming,
+            CommonMistakes = tip.CommonMistakes,
+
+            Plant = new PlantModel
+            {
+                Id = tip.Plant!.Id,
+                IdUser = tip.Plant.IdUser,
+                Name = tip.Plant.Name,
+                SoilType = tip.Plant.SoilType,
+                PlantingDate = tip.Plant.PlantingDate,
+                TempMax = tip.Plant.TempMax,
+                WaterQuantity = tip.Plant.WaterQuantity,
+                Location = tip.Plant.Location,
+                PlantType = tip.Plant.PlantType,
+                Difficulty = tip.Plant.Difficulty
+            }
+        }).ToList();
+    }*/
+
+
+    public async Task Create(TipCreateModel model, Guid userId, Guid plantId, Guid imageId, CategoryType category, SeasonType season)
+    {
+        var validationResult = await _validator.ValidateAsync(model);
+
+        if (!validationResult.IsValid)
+        {
+            throw new ValidationException(validationResult.Errors);
+        }
+
         var entity = model.Adapt<TipEntity>();
-        
-        entity.Id = Guid.NewGuid();
-        _repository.Add(entity);
-        entity.Comments = new List<CommentEntity>();
 
-        await _repository.SaveChangesAsync();
+        var user = await _userRepository.GetByIdAsync(userId);
+        if (user == null)
+        {
+            throw new KeyNotFoundException("User not found");
+        }
+
+        var plant = await _plantRepository.GetByIdAsync(plantId);
+        if (plant == null)
+        {
+            throw new KeyNotFoundException("Plant not found");
+        }
+
+        var image = await _imageRepository.GetByIdAsync(imageId);
+        if (image == null)
+        {
+            throw new KeyNotFoundException("Image not found");
+        }
+
+        entity.Id = Guid.NewGuid();
+        entity.Category = category;
+        entity.Season = season;
+        entity.Date = DateOnly.FromDateTime(DateTime.Now);
+        _tipRepository.Add(entity);
+
+        await _tipRepository.SaveChangesAsync();
     }
 
-    public async Task Update(Guid id, TipModel model)
+    public async Task Update(Guid id, TipCreateModel model, CategoryType category, SeasonType season)
     {
-        var entity = await _repository.GetByIdAsync(id);
+        var validationResult = await _validator.ValidateAsync(model);
+
+        if (!validationResult.IsValid)
+        {
+            throw new ValidationException(validationResult.Errors);
+        }
+
+        var entity = await _tipRepository.GetByIdAsync(id);
 
         if (entity is null)
         {
             throw new KeyNotFoundException("Entity not found");
         }
 
-        entity.Title = model.Title;
-        entity.Description = model.Description;
-        entity.Category = model.Category;
-        entity.Date = model.Date;
-        entity.Comments = _commentRepository.Find(p => p.IdTip == entity.Id).ToList();
-        _repository.Update(entity);
-        await _repository.SaveChangesAsync();
+        entity.Category = category;
+        entity.Season = season;
+        entity.Date = DateOnly.FromDateTime(DateTime.Now);
+
+        _tipRepository.Update(entity);
+        await _tipRepository.SaveChangesAsync();
     }
 
     public async Task Delete(Guid id)
     {
-        var entity = await _repository.GetByIdAsync(id);
-        
+        var entity = await _tipRepository.GetByIdAsync(id);
+
         if (entity is null)
         {
             throw new KeyNotFoundException("Entity not found");
         }
-        
-        _repository.Remove(entity);
-        await _repository.SaveChangesAsync();
+
+        var comments = _commentRepository.Find(c => c.IdTip == id).ToList();
+        foreach (var comment in comments)
+        {
+            _commentRepository.Remove(comment);
+        }
+
+        _tipRepository.Remove(entity);
+        await _tipRepository.SaveChangesAsync();
     }
 }
