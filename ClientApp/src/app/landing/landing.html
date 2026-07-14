@@ -35,10 +35,10 @@
     <a class="nav-item" href="#contact">Contact us</a>
   </aside>
 
-  <main class="main">
-    <section class="hero-card">
-      <div class="carousel">
-        <div
+ <main class="main">
+  <section class="hero-card">
+    <div class="carousel">
+      <div
         class="slides"
         [style.transform]="'translateX(-' + currentIndex * 100 + '%)'"
       >
@@ -49,26 +49,26 @@
         ></div>
       </div>
 
-        <div class="hero-overlay">
+      <div class="hero-overlay">
         <span class="hero-badge">
           <img src="floareicon.ico" alt="logo" />
         </span>
 
-          <h1 class="hero-title">
-            <span class="brand-garden">Garden</span>
-            <span class="brand-mate">Mate</span>
-          </h1>
+        <h1 class="hero-title">
+          <span class="brand-garden">Garden</span>
+          <span class="brand-mate">Mate</span>
+        </h1>
 
-          <p class="hero-sub">
+        <p class="hero-sub">
           Discover, track and learn everything you need for a thriving garden.
           From planting to problem solving &mdash; we're here to help your plants
           grow their best.
-          </p>
+        </p>
 
         <a href="#login-form" class="cta-btn">
           Get started <span>&#8250;</span>
         </a>
-        </div>
+      </div>
 
       <button
         class="arrow arrow-left"
@@ -84,17 +84,16 @@
         &#8250;
       </button>
 
-        <div class="dots">
-          <span
-            class="dot"
-            *ngFor="let slide of slides; let i = index"
-            [class.active]="i === currentIndex"
-            (click)="goTo(i)"
-          ></span>
-        </div>
+      <div class="dots">
+        <span
+          class="dot"
+          *ngFor="let slide of slides; let i = index"
+          [class.active]="i === currentIndex"
+          (click)="goTo(i)"
+        ></span>
       </div>
-    </section>
-
+    </div>
+  </section>
     <section class="bottom-row">
       <div class="feature-card"></div>
 
