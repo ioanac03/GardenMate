@@ -26,9 +26,9 @@ namespace SP2026.WebApi.Controllers
             return Ok(model);
         }
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] CommentCreateModel model, Guid userId, Guid tipId)
+        public async Task<IActionResult> Post([FromBody] CommentCreateModel model)
         {
-            await _commentService.Create(model, userId, tipId);
+            await _commentService.Create(model);
             return CreatedAtAction(nameof(Get), model);
 
         }

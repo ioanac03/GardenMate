@@ -24,9 +24,9 @@ namespace SP2026.Business.Services.Interfaces
 
         //Task<List<TipWithPlantModel>> FilterTips(TipEntity.CategoryType? category, TipEntity.SeasonType? season, Difficulty? difficulty, PlantType? plantType, string? keyword);
 
-        Task Create(TipCreateModel model,Guid userId, Guid plantId, Guid imageId, CategoryType category, SeasonType season);
+        Task Create(TipCreateModel model);
 
-        Task Update(Guid id, TipCreateModel model, CategoryType category, SeasonType season);
+        Task Update(Guid id, TipCreateModel model);
 
         Task Delete(Guid id);
 
