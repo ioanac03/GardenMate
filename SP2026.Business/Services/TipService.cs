@@ -205,7 +205,7 @@ public class TipService : ITipService
     }*/
 
 
-    public async Task Create(TipCreateModel model, Guid userId, Guid plantId, Guid imageId, CategoryType category, SeasonType season)
+    public async Task Create(TipCreateModel model)
     {
         var validationResult = await _validator.ValidateAsync(model);
 
@@ -216,34 +216,42 @@ public class TipService : ITipService
 
         var entity = model.Adapt<TipEntity>();
 
-        var user = await _userRepository.GetByIdAsync(userId);
+        var user = await _userRepository.GetByIdAsync(model.IdUser);
         if (user == null)
         {
             throw new KeyNotFoundException("User not found");
         }
 
-        var plant = await _plantRepository.GetByIdAsync(plantId);
+        var plant = await _plantRepository.GetByIdAsync(model.IdPlant);
         if (plant == null)
         {
             throw new KeyNotFoundException("Plant not found");
         }
 
-        var image = await _imageRepository.GetByIdAsync(imageId);
+        var image = await _imageRepository.GetByIdAsync(model.IdImage);
         if (image == null)
         {
             throw new KeyNotFoundException("Image not found");
         }
 
         entity.Id = Guid.NewGuid();
-        entity.Category = category;
-        entity.Season = season;
+        entity.IdUser = model.IdUser;
+        entity.IdImage = model.IdImage;
+        entity.Title = model.Title;
+        entity.Category = model.Category;
         entity.Date = DateOnly.FromDateTime(DateTime.Now);
+        entity.Season = model.Season;
+        entity.Instructions = model.Instructions;
+        entity.Tools = model.Tools;
+        entity.BestTiming = model.BestTiming;
+        entity.CommonMistakes = model.CommonMistakes;
+
         _tipRepository.Add(entity);
 
         await _tipRepository.SaveChangesAsync();
     }
 
-    public async Task Update(Guid id, TipCreateModel model, CategoryType category, SeasonType season)
+    public async Task Update(Guid id, TipCreateModel model)
     {
         var validationResult = await _validator.ValidateAsync(model);
 
@@ -259,9 +267,14 @@ public class TipService : ITipService
             throw new KeyNotFoundException("Entity not found");
         }
 
-        entity.Category = category;
-        entity.Season = season;
+        entity.Title = model.Title;
+        entity.Category = model.Category;
         entity.Date = DateOnly.FromDateTime(DateTime.Now);
+        entity.Season = model.Season;
+        entity.Instructions = model.Instructions;
+        entity.Tools = model.Tools;
+        entity.BestTiming = model.BestTiming;
+        entity.CommonMistakes = model.CommonMistakes;
 
         _tipRepository.Update(entity);
         await _tipRepository.SaveChangesAsync();

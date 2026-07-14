@@ -9,10 +9,15 @@ namespace SP2026.Business.Models
     // Doar trebuia sa schimb parametrii.
     public class PlantCreateModel
     {
+        public required Guid IdUser { get; set; }
+
         public required string Name { get; set; }
-
-        public DateOnly PlantingDate { get; set; }
-
-        public double TempMax { get; set; }
+        public required SoilType SoilType { get; set; }
+        public required DateOnly PlantingDate { get; set; }
+        public required double TempMax { get; set; }
+        public required Water WaterFrequency { get; set; }
+        public required PlantLocation Location { get; set; }
+        public required PlantType PlantType { get; set; }
+        public required Difficulty Difficulty { get; set; }
     }
 }

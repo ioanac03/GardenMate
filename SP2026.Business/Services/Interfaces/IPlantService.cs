@@ -12,9 +12,9 @@ namespace SP2026.Business.Services.Interfaces
 
         Task<PlantModel> GetById(Guid id);
 
-        Task Create(PlantCreateModel model, Guid userId, SoilType soil, Water waterFreq, PlantLocation location, PlantType type, Difficulty difficulty);
+        Task Create(PlantCreateModel model);
 
-        Task Update(Guid id, PlantCreateModel model, SoilType soil, Water waterFreq, PlantLocation location, PlantType type, Difficulty difficulty);
+        Task Update(Guid id, PlantCreateModel model);
 
         Task Delete(Guid id);
     }

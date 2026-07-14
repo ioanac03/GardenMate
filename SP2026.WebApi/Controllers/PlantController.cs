@@ -29,17 +29,17 @@ namespace SP2026.WebApi.Controllers
             return Ok(model);
         }
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] PlantCreateModel model, Guid userId, SoilType soil, Water waterFreq, PlantLocation location, PlantType type, Difficulty difficulty)
+        public async Task<IActionResult> Post([FromBody] PlantCreateModel model)
         {
 
-            await _plantService.Create(model, userId, soil, waterFreq, location, type, difficulty);
+            await _plantService.Create(model);
             return CreatedAtAction(nameof(Get), model);
 
         }
         [HttpPut("{plantId}")]
-        public async Task<IActionResult> Put(Guid plantId, [FromBody] PlantCreateModel model, SoilType soil, Water waterFreq, PlantLocation location, PlantType type, Difficulty difficulty)
+        public async Task<IActionResult> Put(Guid plantId, [FromBody] PlantCreateModel model)
         {
-            await _plantService.Update(plantId, model, soil, waterFreq, location, type, difficulty);
+            await _plantService.Update(plantId, model);
             return NoContent();
 
         }
