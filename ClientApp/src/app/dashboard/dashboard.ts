@@ -38,9 +38,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   ];
 
   photos: UserPhoto[] = [
-    { image: 'https://images.unsplash.com/photo-1524055988636-436cfa46e59e?w=1600&q=80', username: 'Ana Popescu' },
-    { image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&q=80', username: 'Mihai Ionescu' },
-    { image: 'https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=1600&q=80', username: 'Elena Dumitru' },
+    { image: 'https://images.unsplash.com/photo-1524055988636-436cfa46e59e?w=1600&q=80', username: ' ' },
+    { image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&q=80', username: ' ' },
+    { image: 'https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=1600&q=80', username: ' ' },
   ];
 
   currentIndex = 0;
