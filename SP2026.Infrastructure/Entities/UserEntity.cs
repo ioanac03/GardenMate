@@ -1,20 +1,13 @@
-﻿namespace SP2026.Infrastructure.Entities;
+﻿using SP2026.Infrastructure.Enums;
+namespace SP2026.Infrastructure.Entities;
 
 public class UserEntity : BaseEntity
 {
-    public enum PrPictures
-    {
-        Poza1,
-        Poza2,
-        Poza3,
-        Poza4,
-        Poza5
-    }
     public required string Email { get; set; }
 
     public required string PasswordHash { get; set; }
 
-    public PrPictures ProfilePicture = PrPictures.Poza1;
+    public ProfilePictures ProfilePicture = ProfilePictures.Poza1;
 
     public required string Username { get; set; }
 

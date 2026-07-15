@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SP2026.Infrastructure.Entities;
-using System.Reflection.Emit;
-using static SP2026.Infrastructure.Entities.TipEntity;
+using SP2026.Infrastructure.Enums;
 
 namespace SP2026.Infrastructure;
 
@@ -118,7 +117,7 @@ public class MyDbContext : DbContext
             IdImage = null,
             IdPlant = Guid.Parse("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
             Title = "How to water your tomatoes",
-            Category = TipEntity.CategoryType.Watering,
+            Category = CategoryType.Watering,
             Date = new DateOnly(2026, 7, 4),
             Season = SeasonType.Summer,
             Instructions = "Water daily",

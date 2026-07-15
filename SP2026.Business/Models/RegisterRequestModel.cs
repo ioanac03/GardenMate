@@ -1,6 +1,6 @@
 ﻿using SP2026.Infrastructure.Entities;
 using System.ComponentModel.DataAnnotations;
-
+using SP2026.Infrastructure.Enums;
 namespace SP2026.Business.Models;
 
 public class RegisterRequestModel
@@ -11,6 +11,6 @@ public class RegisterRequestModel
     //[Compare(nameof(Password))]
     public string ConfirmPassword { get; set; } = string.Empty;
     public string Username { get; set; } = string.Empty;
-    public UserEntity.PrPictures ProfilePicture { get; set; }
-        = UserEntity.PrPictures.Poza1;
+    public ProfilePictures Picture { get; set; }
+        = ProfilePictures.Poza1;
 }
