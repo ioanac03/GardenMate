@@ -31,5 +31,8 @@ namespace SP2026.Business.Models
         public string? CommonMistakes { get; set; }
 
         public required PlantModel Plant { get; set; }
+
+        public List<CommentModel> Comments { get; set; } = [];
+
     }
 }

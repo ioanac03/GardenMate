@@ -19,6 +19,7 @@ namespace SP2026.WebApi.Controllers
         }
 
         //for uploading a file
+        [Authorize]
         [HttpPost("upload")]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> Upload(IFormFile file,[FromForm] Guid userId, [FromForm] Guid plantId)
@@ -42,6 +43,7 @@ namespace SP2026.WebApi.Controllers
             return Ok(model);
         }
 
+        [Authorize]
         [AllowAnonymous]
         [HttpGet("download/{fileName}")]
         public IActionResult Download(string fileName)
@@ -54,6 +56,7 @@ namespace SP2026.WebApi.Controllers
 
             return PhysicalFile(result.FilePath, result.ContentType, result.FileName);
         }
+        [Authorize]
         [HttpDelete("{imageId}")]
         public async Task<IActionResult> Delete(Guid imageId)
         {

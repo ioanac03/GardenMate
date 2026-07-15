@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 
@@ -25,6 +26,8 @@ namespace SP2026.WebApi.Controllers
             var model = await _commentService.GetById(commentId);
             return Ok(model);
         }
+
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] CommentCreateModel model)
         {
@@ -32,6 +35,8 @@ namespace SP2026.WebApi.Controllers
             return CreatedAtAction(nameof(Get), model);
 
         }
+
+        [Authorize]
         [HttpPut("{commentId}")]
         public async Task<IActionResult> Put(Guid commentId, [FromBody] CommentCreateModel model)
         {
@@ -40,6 +45,8 @@ namespace SP2026.WebApi.Controllers
             return NoContent();
 
         }
+
+        [Authorize]
         [HttpDelete("{commentId}")]
         public async Task<IActionResult> Delete(Guid commentId)
         {
