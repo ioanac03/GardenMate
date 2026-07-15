@@ -147,6 +147,47 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasIndex("IdUser");
 
                     b.ToTable("Plants");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
+                            Difficulty = 0,
+                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Location = 0,
+                            Name = "Test Planta",
+                            PlantType = 0,
+                            PlantingDate = new DateOnly(2026, 7, 4),
+                            SoilType = 0,
+                            TempMax = 20.0,
+                            WaterFrequency = 0
+                        });
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.RefreshHashTokenEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Expires")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("HashToken")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUser");
+
+                    b.ToTable("RefreshHashTokenEntity");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
@@ -227,21 +268,26 @@ namespace SP2026.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Username")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Email = "test@test.com",
+                            PasswordHash = "hash123",
+                            Username = "Lynx"
+                        });
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.CommentEntity", b =>
@@ -278,6 +324,15 @@ namespace SP2026.Infrastructure.Migrations
                 {
                     b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
                         .WithMany("Plants")
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.RefreshHashTokenEntity", b =>
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                        .WithMany()
                         .HasForeignKey("IdUser")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
