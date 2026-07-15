@@ -10,12 +10,9 @@ namespace SP2026.Business.Validations
     {
         public UserCreateValidator()
         {
-            RuleFor(user => user.LastName)
-                .NotEmpty().WithMessage("Last Name is required.")
-                .MaximumLength(30).WithMessage("Name cannot exceed 30 characters.");
-            RuleFor(user => user.FirstName)
-                .NotEmpty().WithMessage("First Name is required.")
-                .MaximumLength(30).WithMessage("Name cannot exceed 30 characters.");
+            RuleFor(user => user.Username)
+                .NotEmpty().WithMessage("Username is required.")
+                .MaximumLength(30).WithMessage("Username cannot exceed 30 characters.");
             RuleFor(user => user.Email)
                 .NotEmpty().WithMessage("Email is required.")
                 .EmailAddress().WithMessage("Invalid email format.");

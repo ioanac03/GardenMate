@@ -6,9 +6,9 @@ namespace SP2026.Business.Services.Interfaces
 {
     public interface ITipService
     {
-        Task<IQueryable<TipModel>> GetAll();
+        Task<IQueryable<TipWithPlantModel>> GetAll();
 
-        Task<TipModel> GetById(Guid id);
+        Task<TipWithPlantModel> GetById(Guid id);
 
         Task<List<TipModel>> GetByCategory(CategoryType category);
 

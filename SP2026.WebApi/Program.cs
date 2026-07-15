@@ -1,15 +1,19 @@
+using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+using Serilog;
+using SP2026.Business.Models;
 using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
+using SP2026.Business.Validations;
 using SP2026.Infrastructure;
 using SP2026.Infrastructure.Repositories;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using SP2026.WebApi.Middleware;
-using Serilog;
-using Microsoft.AspNetCore.OData;
-using SP2026.Business.Validations;
-using FluentValidation;
-using SP2026.Business.Models;
+using System.Text;
 
 public class Program
 {
@@ -35,13 +39,17 @@ public class Program
         options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter())); 
         // Pentru a putea face ca utilizatorul sa aleaga doar din elementele din Enum, trebuia adaugata la controllere aceasta optiune
         builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddSwaggerGen();
+
+        builder.Services.AddHttpContextAccessor();
 
         builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         builder.Services.AddScoped<ITipRepository, TipRepository>();
+        builder.Services.AddScoped<IRefreshHashTokenRepository, RefreshHashTokenRepository>();
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<ICommentService, CommentService>();
         builder.Services.AddScoped<ITipService, TipService>();
+        builder.Services.AddScoped<IAuthService, AuthService>();
+
         builder.Services.AddScoped<IFileService, FileService>();
         builder.Services.AddScoped<IImageService, ImageService>();
         builder.Services.AddScoped<IPlantService, PlantService>();
@@ -50,15 +58,51 @@ public class Program
         builder.Services.AddScoped<IValidator<ImageModel>, ImageValidator>();
         builder.Services.AddScoped<IValidator<CommentCreateModel>, CommentCreateValidator>();
         builder.Services.AddScoped<IValidator<PlantCreateModel>, PlantCreateModelValidator>();
+        builder.Services.AddScoped<IValidator<RegisterRequestModel>, RegisterRequestValidator>();
 
         // Pentru a putea face ca utilizatorul sa aleaga doar din elementele din Enum.
         builder.Services.AddSwaggerGen(options =>
         {
             options.UseInlineDefinitionsForEnums();
+
+            const string schemeId = "Bearer";
+
+            options.AddSecurityDefinition(schemeId, new OpenApiSecurityScheme
+            {
+                Name = "Authorization",
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                In = ParameterLocation.Header,
+                Description = "Introdu tokenul JWT astfel: Bearer {token}"
+            });
+
+            options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference(schemeId, document)] = []
+            });
         });
 
         builder.Services.AddDbContext<MyDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = builder.Configuration["Jwt:Issuer"],
+                    ValidAudience = builder.Configuration["Jwt:Audience"],
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+                };
+            });
+
+        builder.Services.AddAuthorization();
 
         builder.Host.UseSerilog();
 
@@ -75,6 +119,8 @@ public class Program
         app.UseStaticFiles();
 
         app.UseHttpsRedirection();
+
+        app.UseAuthentication();
 
         app.UseAuthorization();
 
