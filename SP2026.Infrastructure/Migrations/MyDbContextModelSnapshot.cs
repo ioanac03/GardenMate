@@ -268,15 +268,11 @@ namespace SP2026.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Username")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -289,9 +285,8 @@ namespace SP2026.Infrastructure.Migrations
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             Email = "test@test.com",
-                            FirstName = "Ion",
-                            LastName = "Popescu",
-                            PasswordHash = "hash123"
+                            PasswordHash = "hash123",
+                            Username = "Lynx"
                         });
                 });
 

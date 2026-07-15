@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
-using SP2026.Business.Models;
+﻿using FluentValidation;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
+using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
@@ -22,13 +23,15 @@ namespace SP2026.Business.Services
         private readonly IRepository<UserEntity> _userRepository;
         private readonly IRefreshHashTokenRepository _refreshHashTokenRepository;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IValidator<RegisterRequestModel> _validator;
 
-        public AuthService(IConfiguration configuration, IRepository<UserEntity> userRepository, IRefreshHashTokenRepository refreshHashTokenRepository, IHttpContextAccessor httpContextAccessor)
+        public AuthService(IConfiguration configuration, IRepository<UserEntity> userRepository, IRefreshHashTokenRepository refreshHashTokenRepository, IHttpContextAccessor httpContextAccessor, IValidator<RegisterRequestModel> validator)
         {
             _configuration = configuration;
             _userRepository = userRepository;
             _refreshHashTokenRepository = refreshHashTokenRepository;
             _httpContextAccessor = httpContextAccessor;
+            _validator = validator;
         }
 
         public async Task<AuthResponseModel?> Register(RegisterRequestModel request)
@@ -39,13 +42,19 @@ namespace SP2026.Business.Services
                 return null;
             }
 
+            var validationResult = await _validator.ValidateAsync(request);
+
+            if (!validationResult.IsValid)
+            {
+                throw new ValidationException(validationResult.Errors);
+            }
+
             var user = new UserEntity
             {
                 Email = request.Email,
                 PasswordHash = GetHash(request.Password),
                 ProfilePicture = request.ProfilePicture,
-                FirstName = request.FirstName,
-                LastName = request.LastName,
+                Username = request.Username,
                 Plants = new List<PlantEntity>(),
                 Images = new List<ImageEntity>(),
                 Tips = new List<TipEntity>()
@@ -65,7 +74,9 @@ namespace SP2026.Business.Services
                 return null;
             }
 
-            if (user.PasswordHash != request.PasswordHash)
+            var password = GetHash(request.PasswordHash);
+
+            if (user.PasswordHash != password)
             {
                 return null;
             }
@@ -130,8 +141,7 @@ namespace SP2026.Business.Services
             var claims = new[]
             {
                 new Claim(ClaimTypes.Email, user.Email),
-                new Claim(ClaimTypes.GivenName, user.FirstName),
-                new Claim(ClaimTypes.Surname, user.LastName),
+                new Claim(ClaimTypes.GivenName, user.Username),
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString())
             };
 

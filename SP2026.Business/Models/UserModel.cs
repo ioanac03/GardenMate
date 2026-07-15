@@ -11,9 +11,7 @@ namespace SP2026.Business.Models
 
         public PrPictures ProfilePicture = PrPictures.Poza1;
 
-        public required string FirstName { get; set; }
-
-        public required string LastName { get; set; }
+        public required string Username { get; set; }
 
         public List<PlantEntity>? Plants { get; set; }
 

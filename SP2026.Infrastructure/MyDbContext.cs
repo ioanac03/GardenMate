@@ -83,8 +83,7 @@ public class MyDbContext : DbContext
             Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
             Email = "test@test.com",
             PasswordHash = "hash123",
-            FirstName = "Ion",
-            LastName = "Popescu"
+            Username = "Lynx"
         });
 
         builder.Entity<PlantEntity>().HasData(new PlantEntity

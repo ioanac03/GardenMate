@@ -1,17 +1,18 @@
+using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+using Serilog;
+using SP2026.Business.Models;
 using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
+using SP2026.Business.Validations;
 using SP2026.Infrastructure;
 using SP2026.Infrastructure.Repositories;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using SP2026.WebApi.Middleware;
-using Serilog;
-using Microsoft.AspNetCore.OData;
-using SP2026.Business.Validations;
-using FluentValidation;
-using SP2026.Business.Models;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
 public class Program
@@ -38,7 +39,6 @@ public class Program
         options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter())); 
         // Pentru a putea face ca utilizatorul sa aleaga doar din elementele din Enum, trebuia adaugata la controllere aceasta optiune
         builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddSwaggerGen();
 
         builder.Services.AddHttpContextAccessor();
 
@@ -58,11 +58,29 @@ public class Program
         builder.Services.AddScoped<IValidator<ImageModel>, ImageValidator>();
         builder.Services.AddScoped<IValidator<CommentCreateModel>, CommentCreateValidator>();
         builder.Services.AddScoped<IValidator<PlantCreateModel>, PlantCreateModelValidator>();
+        builder.Services.AddScoped<IValidator<RegisterRequestModel>, RegisterRequestValidator>();
 
         // Pentru a putea face ca utilizatorul sa aleaga doar din elementele din Enum.
         builder.Services.AddSwaggerGen(options =>
         {
             options.UseInlineDefinitionsForEnums();
+
+            const string schemeId = "Bearer";
+
+            options.AddSecurityDefinition(schemeId, new OpenApiSecurityScheme
+            {
+                Name = "Authorization",
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                In = ParameterLocation.Header,
+                Description = "Introdu tokenul JWT astfel: Bearer {token}"
+            });
+
+            options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference(schemeId, document)] = []
+            });
         });
 
         builder.Services.AddDbContext<MyDbContext>(options =>
