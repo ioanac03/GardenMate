@@ -31,7 +31,7 @@ namespace SP2026.Business.Models
 
         public required PlantModel Plant { get; set; }
 
-        public List<CommentModel> Comments { get; set; } = [];
+        public List<CommentModel> Comments { get; set; } 
 
     }
 }

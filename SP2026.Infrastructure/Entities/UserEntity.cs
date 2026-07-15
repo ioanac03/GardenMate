@@ -7,7 +7,7 @@ public class UserEntity : BaseEntity
 
     public required string PasswordHash { get; set; }
 
-    public ProfilePictures ProfilePicture = ProfilePictures.Poza1;
+    public ProfilePictures ProfilePicture;
 
     public required string Username { get; set; }
 
