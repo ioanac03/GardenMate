@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 
@@ -30,6 +31,7 @@ namespace SP2026.WebApi.Controllers
 
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] UserCreateModel model)
         {
@@ -37,6 +39,7 @@ namespace SP2026.WebApi.Controllers
             return CreatedAtAction(nameof(Get), model);
         }
 
+        [Authorize]
         [HttpPut("{userId}")]
         public async Task<IActionResult> Put(Guid userId, [FromBody] UserCreateModel model)
         {
@@ -47,6 +50,7 @@ namespace SP2026.WebApi.Controllers
 
         }
 
+        [Authorize]
         [HttpDelete("{userId}")]
         // Daca stergem un User, atunci se vor sterge si plantele care au Plants.UserID = User.
         // Se pot sterge plantele unui User, individual, din CRUD-ul de la Plants.

@@ -32,6 +32,7 @@
     <a class="nav-item nav-home" routerLink="/">&#8962; Home</a>
     <a class="nav-item" routerLink="/dashboard">Dashboard</a>
     <a class="nav-item" routerLink="/tips">Tips</a>
+    <a class="nav-item active" routerLink="/my-account">My Garden</a>
     <a class="nav-item" routerLink="/about">About us</a>
     <a class="nav-item" href="#contact">Contact us</a>
   </aside>
@@ -94,9 +95,9 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">My Garden</h2>
-          <p class="section-sub">{{ flowers.length }} flowers saved in collection</p>
+          <p class="section-sub">{{ flowers.length }} plants saved in collection</p>
         </div>
-        <button class="link-action" (click)="openAddModal()">Add flower &#8250;</button>
+        <button class="link-action" (click)="openAddModal()">Add plant &#8250;</button>
       </div>
 
       <div class="grid">
@@ -162,6 +163,14 @@
           </label>
 
           <label class="field">
+            <span class="field-label">Plant Type</span>
+            <select class="field-input" [(ngModel)]="newFlower.plantType">
+              <option value="" disabled selected>Select plant type</option>
+              <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+            </select>
+          </label>
+
+          <label class="field">
             <span class="field-label">Soil type</span>
             <select class="field-input" [(ngModel)]="newFlower.soilType">
               <option value="" disabled selected>Select soil type</option>
@@ -180,7 +189,7 @@
           </label>
 
           <label class="field">
-            <span class="field-label">Water Quantity</span>
+            <span class="field-label">Water Frequency</span>
             <input class="field-input" [(ngModel)]="newFlower.waterQuantity" placeholder="ex: Low, Medium, High" />
           </label>
 
@@ -191,6 +200,8 @@
               <option *ngFor="let loc of plantLocations" [value]="loc">{{ loc }}</option>
             </select>
           </label>
+
+          
 
           <label class="field">
             <span class="field-label">Photo</span>

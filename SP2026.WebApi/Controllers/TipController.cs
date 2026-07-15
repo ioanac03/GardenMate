@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using SP2026.Business.Models;
@@ -106,6 +107,7 @@ namespace SP2026.WebApi.Controllers
             return Ok(result);
         }*/
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] TipCreateModel model)
         {
@@ -113,6 +115,7 @@ namespace SP2026.WebApi.Controllers
             return CreatedAtAction(nameof(Get), model);
         }
 
+        [Authorize]
         [HttpPut("{tipId}")]
         public async Task<IActionResult> Put(Guid tipId, [FromBody] TipCreateModel model)
         {
@@ -122,6 +125,7 @@ namespace SP2026.WebApi.Controllers
 
         }
 
+        [Authorize]
         [HttpDelete("{tipId}")]
         public async Task<IActionResult> Delete(Guid tipId)
         {

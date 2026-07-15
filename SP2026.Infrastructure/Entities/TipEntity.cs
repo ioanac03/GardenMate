@@ -33,7 +33,7 @@ namespace SP2026.Infrastructure.Entities
         public required SeasonType Season { get; set; }
         public required string Instructions { get; set; }
         public string? Tools { get; set; }
-        public string? BestTiming { get; set; }   
+        public string? BestTiming { get; set; }
         public string? CommonMistakes { get; set; }
         public PlantEntity? Plant { get; set; }
     }

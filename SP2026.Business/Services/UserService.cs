@@ -99,8 +99,7 @@ public class UserService : IUserService
         }
 
         entity.Email = model.Email;
-        entity.FirstName = model.FirstName;
-        entity.LastName = model.LastName;
+        entity.Username = model.Username;
         entity.ProfilePicture = model.ProfilePicture;
         entity.PasswordHash = model.PasswordHash;
 

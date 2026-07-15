@@ -185,6 +185,11 @@ $ink: #2f3a2c;
   }
 }
 
+.nav-item.active {
+  color: $sage-dark;
+  font-weight: 700;
+}
+
 .nav-home {
   font-weight: 600;
   color: $sage-dark;

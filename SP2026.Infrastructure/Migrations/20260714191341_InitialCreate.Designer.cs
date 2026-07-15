@@ -12,8 +12,8 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260709134100_Added relation between Comment and User")]
-    partial class AddedrelationbetweenCommentandUser
+    [Migration("20260714191341_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -142,14 +142,55 @@ namespace SP2026.Infrastructure.Migrations
                     b.Property<double>("TempMax")
                         .HasColumnType("float");
 
-                    b.Property<double>("WaterQuantity")
-                        .HasColumnType("float");
+                    b.Property<int>("WaterFrequency")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("IdUser");
 
                     b.ToTable("Plants");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
+                            Difficulty = 0,
+                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Location = 0,
+                            Name = "Test Planta",
+                            PlantType = 0,
+                            PlantingDate = new DateOnly(2026, 7, 4),
+                            SoilType = 0,
+                            TempMax = 20.0,
+                            WaterFrequency = 0
+                        });
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.RefreshHashTokenEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Expires")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("HashToken")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUser");
+
+                    b.ToTable("RefreshHashTokenEntity");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
@@ -245,6 +286,16 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Email = "test@test.com",
+                            FirstName = "Ion",
+                            LastName = "Popescu",
+                            PasswordHash = "hash123"
+                        });
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.CommentEntity", b =>
@@ -286,6 +337,15 @@ namespace SP2026.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.RefreshHashTokenEntity", b =>
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                        .WithMany()
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
                 {
                     b.HasOne("SP2026.Infrastructure.Entities.ImageEntity", null)
@@ -302,7 +362,7 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
                         .WithMany("Tips")
                         .HasForeignKey("IdUser")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Plant");
