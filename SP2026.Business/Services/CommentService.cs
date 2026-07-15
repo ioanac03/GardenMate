@@ -41,7 +41,7 @@ namespace SP2026.Business.Services
             return entity.Adapt<CommentModel>();
         }
 
-        public async Task Create(CommentCreateModel model, Guid userId, Guid tipId)
+        public async Task Create(CommentCreateModel model)
         {
             var validationResult = await _validator.ValidateAsync(model);
 
@@ -50,13 +50,13 @@ namespace SP2026.Business.Services
                 throw new ValidationException(validationResult.Errors);
             }
 
-            var user = await _userRepository.GetByIdAsync(userId);
+            var user = await _userRepository.GetByIdAsync(model.IdUser);
             if (user == null)
             {
                 throw new KeyNotFoundException("User not found");
             }
 
-            var tip = await _tipRepository.GetByIdAsync(tipId);
+            var tip = await _tipRepository.GetByIdAsync(model.IdTip);
             if (tip == null)
             {
                 throw new KeyNotFoundException("Tip not found");
@@ -64,8 +64,9 @@ namespace SP2026.Business.Services
 
             var entity = model.Adapt<CommentEntity>();
             entity.Id = Guid.NewGuid();
-            entity.IdTip = tipId;
-            entity.IdUser = userId;
+            entity.IdTip = model.IdTip;
+            entity.IdUser = model.IdUser;
+            entity.Description = model.Description;
             entity.Date = DateOnly.FromDateTime(DateTime.Now);
             _repository.Add(entity);
             await _repository.SaveChangesAsync();

@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Mapster;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
@@ -44,7 +45,7 @@ namespace SP2026.Business.Services
                 return entity.Adapt<PlantModel>();
         }
 
-        public async Task Create(PlantCreateModel model, Guid userId, SoilType soil, Water waterFreq, PlantLocation location, PlantType type, Difficulty difficulty)
+        public async Task Create(PlantCreateModel model)
         {
 
             var validationResult = await _validator.ValidateAsync(model);
@@ -54,7 +55,7 @@ namespace SP2026.Business.Services
                 throw new ValidationException(validationResult.Errors);
             }
 
-            var user = await _userRepository.GetByIdAsync(userId);
+            var user = await _userRepository.GetByIdAsync(model.IdUser);
             if (user == null)
             {
                 throw new KeyNotFoundException("User not found");
@@ -62,21 +63,21 @@ namespace SP2026.Business.Services
             var entity = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = userId,
+                IdUser = model.IdUser,
                 Name = model.Name,
-                SoilType = soil,
+                SoilType = model.SoilType,
                 PlantingDate = model.PlantingDate,
                 TempMax = model.TempMax,
-                WaterFrequency = waterFreq,
-                Location = location,
-                PlantType = type,
-                Difficulty = difficulty
+                WaterFrequency = model.WaterFrequency,
+                Location = model.Location,
+                PlantType = model.PlantType,
+                Difficulty = model.Difficulty
             };
             _repository.Add(entity);
             await _repository.SaveChangesAsync();
         }
 
-        public async Task Update(Guid id, PlantCreateModel model, SoilType soil, Water waterFreq, PlantLocation location, PlantType type, Difficulty difficulty)
+        public async Task Update(Guid id, PlantCreateModel model)
         {
             var validationResult = await _validator.ValidateAsync(model);
 
@@ -92,13 +93,13 @@ namespace SP2026.Business.Services
             }
 
             entity.Name = model.Name;
-            entity.SoilType = soil;
+            entity.SoilType = model.SoilType;
             entity.PlantingDate = model.PlantingDate;
             entity.TempMax = model.TempMax;
-            entity.WaterFrequency = waterFreq;
-            entity.Location = location;
-            entity.Difficulty = difficulty;
-            entity.PlantType = type;
+            entity.WaterFrequency = model.WaterFrequency;
+            entity.Location = model.Location;
+            entity.Difficulty = model.Difficulty;
+            entity.PlantType = model.PlantType;
 
             _repository.Update(entity);
             await _repository.SaveChangesAsync();
