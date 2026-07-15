@@ -44,7 +44,9 @@
       <div
         class="action-card"
         *ngFor="let action of actions"
-        [routerLink]="action.title === 'See tips' ? '/tips' : null"
+        [routerLink]="
+        action.title === 'See tips' ? '/tips' : 
+        action.title === 'My garden' ? '/my-account' : null"
       >
         <div
           class="action-image"

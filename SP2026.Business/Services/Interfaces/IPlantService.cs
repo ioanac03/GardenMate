@@ -1,7 +1,8 @@
-﻿using System;
+﻿using SP2026.Business.Models;
+using SP2026.Infrastructure.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using SP2026.Business.Models;
 
 namespace SP2026.Business.Services.Interfaces
 {
@@ -11,9 +12,9 @@ namespace SP2026.Business.Services.Interfaces
 
         Task<PlantModel> GetById(Guid id);
 
-        Task Create(PlantModel model);
+        Task Create(PlantCreateModel model);
 
-        Task Update(Guid id, PlantModel model);
+        Task Update(Guid id, PlantCreateModel model);
 
         Task Delete(Guid id);
     }

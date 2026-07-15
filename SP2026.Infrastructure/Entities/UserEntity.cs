@@ -10,22 +10,21 @@ public class UserEntity : BaseEntity
         Poza4,
         Poza5
     }
-    public string Email { get; set; }
+    public required string Email { get; set; }
 
-    public string PasswordHash { get; set; }
+    public required string PasswordHash { get; set; }
 
     public PrPictures ProfilePicture = PrPictures.Poza1;
 
-    public string FirstName { get; set; }
+    public required string FirstName { get; set; }
 
-    public string LastName { get; set; }
+    public required string LastName { get; set; }
 
-    public List<PlantEntity> Plants { get; set; }
-    public List<CommentEntity> Comments { get; set; }
+    public List<PlantEntity>? Plants { get; set; }
 
-    //public List<ImageEntity> Images { get; set; }
+    public List<ImageEntity>? Images { get; set; }
 
-    //public List<TipEntity> Tips { get; set; }
+    public List<TipEntity>? Tips { get; set; }
 
 
 

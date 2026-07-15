@@ -7,20 +7,16 @@ namespace SP2026.Business.Models
 {
     public class PlantModel
     {
-        public Guid Id { get; set; }
+        public required Guid Id { get; set; }
+        public required Guid IdUser { get; set; }
 
-        public Guid IdUser { get; set; }
-
-        public string Name { get; set; }
-
-        public SoilType SoilType { get; set; }
-
-        public DateOnly PlantingDate { get; set; }
-
-        public double TempMax { get; set; }
-
-        public double WaterQuantity { get; set; }
-
-        public PlantLocation Location { get; set; }
+        public required string Name { get; set; }
+        public required SoilType SoilType { get; set; }
+        public required DateOnly PlantingDate { get; set; }
+        public required double TempMax { get; set; }
+        public required Water WaterFrequency { get; set; }
+        public required PlantLocation Location { get; set; }
+        public required PlantType PlantType { get; set; }
+        public required Difficulty Difficulty { get; set; }
     }
 }

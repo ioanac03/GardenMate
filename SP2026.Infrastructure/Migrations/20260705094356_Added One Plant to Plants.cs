@@ -13,7 +13,7 @@ namespace SP2026.Infrastructure.Migrations
             migrationBuilder.InsertData(
                  table: "Plants",
                  columns: new[] { "Id", "IdUser", "Name", "SoilType", "PlantingDate", "TempMax", "WaterQuantity", "Location" },
-                 values: new object[] { new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"), new Guid("3fa85f64-5717-4562-b3fc-2c963f66afa6"), "Test Planta", 0, new DateOnly(2026, 7, 4), 20.0, 5.0, 0 });
+                 values: new object[] { new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"), new Guid("11111111-1111-1111-1111-111111111111"), "Test Planta", 0, new DateOnly(2026, 7, 4), 20.0, 5.0, 0 });
 
         }
 
