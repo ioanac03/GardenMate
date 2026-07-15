@@ -196,6 +196,11 @@ $ink: #2f3a2c;
   pointer-events: none;
 }
 
+.nav-item.active {
+  color: $sage-dark;
+  font-weight: 700;
+}
+
 .main {
   max-width: 1240px;
   margin: 0 auto;
