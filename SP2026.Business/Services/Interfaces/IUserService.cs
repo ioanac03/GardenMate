@@ -8,9 +8,9 @@ public interface IUserService
 
     Task<UserModel> GetById(Guid id);
 
-    Task Create(UserModel model);
+    Task Create(UserCreateModel model);
 
-    Task Update(Guid id, UserModel model);
+    Task Update(Guid id, UserCreateModel model);
 
     Task Delete(Guid id);
 }

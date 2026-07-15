@@ -23,229 +23,351 @@ namespace SP2026.Infrastructure.Migrations
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.CommentEntity", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<DateOnly>("Date")
-                    .HasColumnType("date");
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
 
-                b.Property<string>("Description")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<Guid>("IdTip")
-                    .HasColumnType("uniqueidentifier");
+                    b.Property<Guid>("IdTip")
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<Guid>("IdUser")
-                    .HasColumnType("uniqueidentifier");
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
 
-                b.HasKey("Id");
+                    b.HasKey("Id");
 
-                b.HasIndex("IdTip");
+                    b.HasIndex("IdTip");
 
-                b.HasIndex("IdUser");
+                    b.HasIndex("IdUser");
 
-                b.ToTable("Comments");
-            });
+                    b.ToTable("Comments");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("cd99c6f3-e16f-47ae-a8b1-8756568b2d68"),
+                            Date = new DateOnly(2026, 7, 3),
+                            Description = "This is a test comment.",
+                            IdTip = new Guid("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
+                            IdUser = new Guid("11111111-1111-1111-1111-111111111111")
+                        });
+                });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<string>("ContentType")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("FileName")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("FilePath")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<DateTime>("UploadedAt")
-                    .HasColumnType("datetime2");
+                    b.Property<Guid>("IdPlant")
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<Guid>("UserId")
-                    .HasColumnType("uniqueidentifier");
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
 
-                b.HasKey("Id");
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime2");
 
-                b.HasIndex("UserId");
+                    b.HasKey("Id");
 
-                b.ToTable("Images");
+                    b.HasIndex("IdPlant");
 
-                b.HasData(
-                    new
-                    {
-                        Id = new Guid("33333333-3333-3333-3333-333333333333"),
-                        ContentType = "image/jpeg",
-                        FileName = "cactus1.jpg",
-                        FilePath = "/uploads/images/cactus1.jpg",
-                        UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Utc),
-                        UserId = new Guid("11111111-1111-1111-1111-111111111111")
-                    });
-            });
+                    b.HasIndex("IdUser");
+
+                    b.ToTable("Images");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333333"),
+                            ContentType = "image/jpeg",
+                            FileName = "cactus1.jpg",
+                            FilePath = "/uploads/images/cactus1.jpg",
+                            IdPlant = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
+                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
+                            UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.PlantEntity", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<Guid>("IdUser")
-                    .HasColumnType("uniqueidentifier");
+                    b.Property<int>("Difficulty")
+                        .HasColumnType("int");
 
-                b.Property<int>("Location")
-                    .HasColumnType("int");
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Location")
+                        .HasColumnType("int");
 
-                b.Property<DateOnly>("PlantingDate")
-                    .HasColumnType("date");
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<int>("SoilType")
-                    .HasColumnType("int");
+                    b.Property<int>("PlantType")
+                        .HasColumnType("int");
 
-                b.Property<double>("TempMax")
-                    .HasColumnType("float");
+                    b.Property<DateOnly>("PlantingDate")
+                        .HasColumnType("date");
 
-                b.Property<double>("WaterQuantity")
-                    .HasColumnType("float");
+                    b.Property<int>("SoilType")
+                        .HasColumnType("int");
 
-                b.HasKey("Id");
+                    b.Property<double>("TempMax")
+                        .HasColumnType("float");
 
-                b.HasIndex("IdUser");
+                    b.Property<int>("WaterFrequency")
+                        .HasColumnType("int");
 
-                b.ToTable("Plants");
-            });
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUser");
+
+                    b.ToTable("Plants");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
+                            Difficulty = 0,
+                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Location = 0,
+                            Name = "Test Planta",
+                            PlantType = 0,
+                            PlantingDate = new DateOnly(2026, 7, 4),
+                            SoilType = 0,
+                            TempMax = 20.0,
+                            WaterFrequency = 0
+                        });
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.RefreshHashTokenEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Expires")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("HashToken")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUser");
+
+                    b.ToTable("RefreshHashTokenEntity");
+                });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<int>("Category")
-                    .HasColumnType("int");
+                    b.Property<string>("BestTiming")
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<DateOnly>("Date")
-                    .HasColumnType("date");
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
 
-                b.Property<string>("Description")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("CommonMistakes")
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<Guid?>("IdImage")
-                    .HasColumnType("uniqueidentifier");
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
 
-                b.Property<Guid>("IdPlant")
-                    .HasColumnType("uniqueidentifier");
+                    b.Property<Guid?>("IdImage")
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<Guid>("IdUser")
-                    .HasColumnType("uniqueidentifier");
+                    b.Property<Guid>("IdPlant")
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<string>("Title")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uniqueidentifier");
 
-                b.HasKey("Id");
+                    b.Property<string>("Instructions")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.ToTable("Tips");
+                    b.Property<int>("Season")
+                        .HasColumnType("int");
 
-                b.HasData(
-                    new
-                    {
-                        Id = new Guid("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
-                        Category = 0,
-                        Date = new DateOnly(2026, 7, 4),
-                        Description = "This is a test tip about watering.",
-                        IdPlant = new Guid("22222222-2222-2222-2222-222222222222"),
-                        IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
-                        Title = "How to water your tomatoes"
-                    });
-            });
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Tools")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdImage");
+
+                    b.HasIndex("IdPlant");
+
+                    b.HasIndex("IdUser");
+
+                    b.ToTable("Tips");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
+                            BestTiming = "Morning",
+                            Category = 0,
+                            CommonMistakes = "Overwatering",
+                            Date = new DateOnly(2026, 7, 4),
+                            IdPlant = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
+                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Instructions = "Water daily",
+                            Season = 1,
+                            Title = "How to water your tomatoes",
+                            Tools = "Watering can"
+                        });
+                });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
-            {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("uniqueidentifier");
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
 
-                b.Property<string>("Email")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("FirstName")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("LastName")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("PasswordHash")
-                    .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    b.HasKey("Id");
 
-                b.HasKey("Id");
+                    b.ToTable("Users");
 
-                b.ToTable("Users");
-            });
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Email = "test@test.com",
+                            PasswordHash = "hash123",
+                            Username = "Lynx"
+                        });
+                });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.CommentEntity", b =>
-            {
-                b.HasOne("SP2026.Infrastructure.Entities.TipEntity", null)
-                    .WithMany("Comments")
-                    .HasForeignKey("IdTip")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.TipEntity", null)
+                        .WithMany()
+                        .HasForeignKey("IdTip")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
-                    .WithMany("Comments")
-                    .HasForeignKey("IdUser")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                        .WithMany()
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+                });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>
-            {
-                b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
-                    .WithMany()
-                    .HasForeignKey("UserId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.PlantEntity", null)
+                        .WithMany()
+                        .HasForeignKey("IdPlant")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
 
-                b.Navigation("User");
-            });
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                        .WithMany("Images")
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.PlantEntity", b =>
-            {
-                b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
-                    .WithMany("Plants")
-                    .HasForeignKey("IdUser")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-            });
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                        .WithMany("Plants")
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.RefreshHashTokenEntity", b =>
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                        .WithMany()
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
-            {
-                b.Navigation("Comments");
-            });
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.ImageEntity", null)
+                        .WithMany()
+                        .HasForeignKey("IdImage")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("SP2026.Infrastructure.Entities.PlantEntity", "Plant")
+                        .WithMany()
+                        .HasForeignKey("IdPlant")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                        .WithMany("Tips")
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Plant");
+                });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
-            {
-                b.Navigation("Comments");
+                {
+                    b.Navigation("Images");
 
-                b.Navigation("Plants");
-            });
+                    b.Navigation("Plants");
+
+                    b.Navigation("Tips");
+                });
 #pragma warning restore 612, 618
         }
     }

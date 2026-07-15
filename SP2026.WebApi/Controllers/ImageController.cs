@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models;
+using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
 
 namespace SP2026.WebApi.Controllers
@@ -18,23 +19,12 @@ namespace SP2026.WebApi.Controllers
         }
 
         //for uploading a file
+        [Authorize]
         [HttpPost("upload")]
         [Consumes("multipart/form-data")]
-        public async Task<IActionResult> Upload(IFormFile file, Guid userId)
+        public async Task<IActionResult> Upload(IFormFile file,[FromForm] Guid userId, [FromForm] Guid plantId)
         {
-            var fileName = await _fileService.UploadAsync(file);
-
-            var model = new ImageModel
-            {
-                UserId = userId,
-                FileName = fileName,
-                FilePath = $"/uploads/images/{fileName}",
-                ContentType = file.ContentType,
-                UploadedAt = DateTime.UtcNow
-            };
-
-            await _imageService.Create(model);
-
+            var model = await _imageService.Create(file, userId, plantId);
             return Ok(model);
         }
 
@@ -45,20 +35,15 @@ namespace SP2026.WebApi.Controllers
             return Ok(models);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> Get(Guid id)
+        [HttpGet("{imageId}")]
+        public async Task<IActionResult> Get(Guid imageId)
         {
-            try
-            {
-                var model = await _imageService.GetById(id);
-                return Ok(model);
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
+
+            var model = await _imageService.GetById(imageId);
+            return Ok(model);
         }
 
+        [Authorize]
         [AllowAnonymous]
         [HttpGet("download/{fileName}")]
         public IActionResult Download(string fileName)
@@ -70,6 +55,15 @@ namespace SP2026.WebApi.Controllers
             }
 
             return PhysicalFile(result.FilePath, result.ContentType, result.FileName);
+        }
+        [Authorize]
+        [HttpDelete("{imageId}")]
+        public async Task<IActionResult> Delete(Guid imageId)
+        {
+
+            await _imageService.Delete(imageId);
+            return NoContent();
+
         }
     }
 }

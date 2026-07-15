@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 
@@ -21,61 +22,43 @@ namespace SP2026.WebApi.Controllers
             return Ok(models);
         }
 
-        [HttpGet("{id}")]
-        // 
-        public async Task<IActionResult> Get(Guid id)
+        [HttpGet("{userId}")]
+        public async Task<IActionResult> Get(Guid userId)
         {
-            try
-            {
-                var model = await _userService.GetById(id);
-                return Ok(model);
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
 
-            }
+            var model = await _userService.GetById(userId);
+            return Ok(model);
+
         }
 
+        [Authorize]
         [HttpPost]
-        // Cand cream un User JSON de la Plants este irelevant, poti sa-l stergi, modificarile pentru plante se fac din CRUD-ul de la Plants
-        public async Task<IActionResult> Post([FromBody] UserModel model)
+        public async Task<IActionResult> Post([FromBody] UserCreateModel model)
         {
             await _userService.Create(model);
             return CreatedAtAction(nameof(Get), model);
         }
 
-        [HttpPut("{id}")]
-        // JSON de la Plants poti sa-l stergi, modificarile pentru plante se fac din CRUD-ul de la Plants
-        public async Task<IActionResult> Put(Guid id, [FromBody] UserModel model)
+        [Authorize]
+        [HttpPut("{userId}")]
+        public async Task<IActionResult> Put(Guid userId, [FromBody] UserCreateModel model)
         {
-            try
-            {
-                await _userService.Update(id, model);
-                return NoContent();
-            }
-            catch (Exception ex)
-            {
-                return NotFound();
-            }
+
+            await _userService.Update(userId, model);
+            return NoContent();
+
 
         }
 
-        [HttpDelete("{id}")]
+        [Authorize]
+        [HttpDelete("{userId}")]
         // Daca stergem un User, atunci se vor sterge si plantele care au Plants.UserID = User.
         // Se pot sterge plantele unui User, individual, din CRUD-ul de la Plants.
-        public async Task<IActionResult> Delete(Guid id)
+        public async Task<IActionResult> Delete(Guid userId)
         {
-            try
-            {
-                await _userService.Delete(id);
-                return NoContent();
-            }
-            catch(Exception ex)
-            {
-                return NotFound();
-            }
-            
+
+            await _userService.Delete(userId);
+            return NoContent();
         }
     }
 }

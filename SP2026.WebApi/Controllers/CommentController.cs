@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 
@@ -8,69 +9,51 @@ namespace SP2026.WebApi.Controllers
     [ApiController]
     public class CommentController : Controller
     {
-        private readonly ICommentService _testService;
+        private readonly ICommentService _commentService;
         public CommentController(ICommentService testService)
         {
-            _testService = testService;
+            _commentService = testService;
         }
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            var models = await _testService.GetAll();
+            var models = await _commentService.GetAll();
             return Ok(models);
         }
-        [HttpGet("{id}")]
-        public async Task<IActionResult> Get(Guid id)
+        [HttpGet("{commentId}")]
+        public async Task<IActionResult> Get(Guid commentId)
         {
-            try
-            {
-                var model = await _testService.GetById(id);
-                return Ok(model);
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
+            var model = await _commentService.GetById(commentId);
+            return Ok(model);
         }
-        [HttpPost]
-        public async Task<IActionResult> Post([FromBody] CommentModel model)
-        {
-            try
-            {
-                await _testService.Create(model);
-                return CreatedAtAction(nameof(Get), model);
-            }
 
-            catch (Exception ex)
-            {
-                return NotFound();
-            }
-        }
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Put(Guid id, [FromBody] CommentModel model)
+        [Authorize]
+        [HttpPost]
+        public async Task<IActionResult> Post([FromBody] CommentCreateModel model)
         {
-            try
-            {
-                await _testService.Update(id, model);
-                return NoContent();
-            }
-            catch (Exception ex)
-            {
-                return NotFound();
-            }
+            await _commentService.Create(model);
+            return CreatedAtAction(nameof(Get), model);
+
         }
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
+
+        [Authorize]
+        [HttpPut("{commentId}")]
+        public async Task<IActionResult> Put(Guid commentId, [FromBody] CommentCreateModel model)
         {
-            try
-            {
-                await _testService.Delete(id);
-                return NoContent();
-            }
-            catch (Exception ex)
-            {
-                return NotFound();
-            }
+
+            await _commentService.Update(commentId, model);
+            return NoContent();
+
         }
-}
+
+        [Authorize]
+        [HttpDelete("{commentId}")]
+        public async Task<IActionResult> Delete(Guid commentId)
+        {
+
+            await _commentService.Delete(commentId);
+            return NoContent();
+
+        }
+    }
 }
