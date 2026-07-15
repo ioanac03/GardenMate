@@ -174,12 +174,19 @@ $accent: #c97b3a;
   }
 }
 
+
+
 .nav-home {
   font-weight: 600;
   color: $sage-dark;
   padding-bottom: 14px;
   border-bottom: 1px solid #eceee7;
   margin-bottom: 18px;
+}
+
+.nav-item.active {
+  color: $sage-dark;
+  font-weight: 700;
 }
 
 .main {
