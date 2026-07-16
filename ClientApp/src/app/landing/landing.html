@@ -10,13 +10,16 @@
     </div>
     <div class="topbar-right">
       <a href="#login-form" class="login-btn">
-        <span class="login-arrow">&#8594;]</span> Login
+       <span class="login-arrow">&#8594;]</span> Login
       </a>
-      <div class="user-chip">
-        <span class="user-icon">&#128100;</span> Username
-        <span class="chevron">&#9662;</span>
-      </div>
-    </div>
+  
+
+     <a routerLink="/register" class="register-btn">
+        <span class="icon">&#9998;</span> Register
+      </a>
+  
+
+</div>
   </header>
 
   <div
@@ -30,7 +33,7 @@
       <p class="nav-title">Navigation</p>
       <button class="close-btn" (click)="toggleSidebar()">&times;</button>
     </div>
-    <a class="nav-item" [class.disabled]="!isAuthenticated" href="#">Dashboard</a>
+    
     <a class="nav-item" routerLink="/about">About us</a>
     <a class="nav-item" href="#contact">Contact us</a>
   </aside>
@@ -65,7 +68,7 @@
           grow their best.
         </p>
 
-        <a href="#login-form" class="cta-btn">
+        <a routerLink="/register" class="cta-btn">
           Get started <span>&#8250;</span>
         </a>
       </div>
