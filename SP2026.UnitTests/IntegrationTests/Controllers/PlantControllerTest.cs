@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SP2026.Business.Models;
 using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Enums;
 using System.Net;
 using System.Net.Http.Json;
 namespace SP2026.UnitTests.IntegrationTests.Controllers
@@ -217,6 +218,62 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
             // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+        }
+
+        [Fact]
+        public async Task UpdatePlantData_WhenThereIsAValidIdAndValidation_ShouldReturnNoContent()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant1 = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            DbContext.Plants.Add(plant1);
+            await DbContext.SaveChangesAsync();
+
+            var model = new PlantCreateModel
+            {
+                IdUser = idUser,
+                Name = "Wildflower321",
+                SoilType = SoilType.Loam,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 35,
+                WaterFrequency = Water.FourTimesAWeek,
+                Location = PlantLocation.Outdoor,
+                PlantType = PlantType.Flower,
+                Difficulty = Difficulty.Easy
+            };
+
+            var id = plant1.Id;
+
+            var response = await HttpClient.PutAsJsonAsync($"api/Plant/{id}", model);
+
+            response.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+            var plants = await DbContext.Plants.FindAsync(id);
+            plants.Should().NotBeNull();
         }
     }
 }

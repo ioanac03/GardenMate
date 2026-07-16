@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using SP2026.Business.Models;
 using SP2026.Infrastructure.Entities;
 using System.Net;
@@ -119,6 +120,37 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
             // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+        }
+
+        [Fact]
+        public async Task UpdateUserData_WhenThereIsAValidIdAndValidation_ShouldReturnNoContent()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Test",
+                Email = "ceva@gmail.com",
+                PasswordHash = "test"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var id = user.Id;
+
+            var model = new UserCreateModel
+            {
+                Email = "emailNou@gmail.com",
+                Username = "Undertale",
+                PasswordHash = "AmSchimbatParola"
+            };
+
+            var response = await HttpClient.PutAsJsonAsync($"api/User/{id}",model);
+
+            response.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+            var users = await DbContext.Users.FindAsync(id);
+            users.Should().NotBeNull();
         }
     }
 }
