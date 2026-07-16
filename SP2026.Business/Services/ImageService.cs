@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using FluentValidation;
+using Mapster;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using SP2026.Business.Models;
@@ -19,16 +20,16 @@ namespace SP2026.Business.Services
         private readonly IWebHostEnvironment _webHostEnvironment; // WebHostEnviroment este folosit pentru a detecta unde sunt puse pozele si a le da delete
         private readonly IRepository<PlantEntity> _plantRepository;
         private readonly IFileService _fileService;
-        private readonly IRepository<TipEntity> _tipRepository;
+        private readonly IValidator<IFormFile> _fileValidator;
 
-        public ImageService(IRepository<ImageEntity> imageRepository, IRepository<UserEntity> userRepository, IWebHostEnvironment webHostEnvironment, IRepository<PlantEntity> plantRepository, IFileService fileService, IRepository<TipEntity> tipRepository)
+        public ImageService(IRepository<ImageEntity> imageRepository, IRepository<UserEntity> userRepository, IWebHostEnvironment webHostEnvironment, IRepository<PlantEntity> plantRepository, IFileService fileService, IRepository<TipEntity> tipRepository, IValidator<IFormFile> fileValidator)
         {
             _imageRepository = imageRepository;
             _userRepository = userRepository;
             _webHostEnvironment = webHostEnvironment;
             _plantRepository = plantRepository;
             _fileService = fileService;
-            _tipRepository = tipRepository;
+            _fileValidator = fileValidator;
         }
 
         //GET
@@ -51,6 +52,13 @@ namespace SP2026.Business.Services
         //POST
         public async Task<ImageCreateModel> Create(IFormFile file, Guid userId, Guid plantId)
         {
+            var validationResult = await _fileValidator.ValidateAsync(file);
+
+            if (!validationResult.IsValid)
+            {
+                throw new ValidationException(validationResult.Errors);
+            }
+
             var user = await _userRepository.GetByIdAsync(userId);
             if (user == null)
             {

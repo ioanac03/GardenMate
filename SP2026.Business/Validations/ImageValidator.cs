@@ -10,7 +10,7 @@ namespace SP2026.Business.Validations
     {
         public ImageValidator()
         {
-
+            // Este o clasa noua ImageFileValidator ce verifica MB si formatul imaginii
         }
     }
 }
