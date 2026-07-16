@@ -14,13 +14,11 @@ namespace SP2026.Business.Models
 
         public Guid IdPlant { get; set; }
 
-        // public string OriginalFileName { get; set; } = string.Empty;
-        // De adaugat in viitor, ca utilizatorul in cazul in care vrea sa vada numele pozei sa nu arate asa : 743298hG, ci un nume mai sugestiv, de exemplu: "trandafir.jpg"
-        public string FileName { get; set; } = string.Empty;
+        public string FileName { get; set; }
 
-        public string FilePath { get; set; } = string.Empty;
+        public string FilePath { get; set; }
 
-        public string ContentType { get; set; } = string.Empty;
+        public string ContentType { get; set; } 
         public DateTime UploadedAt { get; set; }
 
     }

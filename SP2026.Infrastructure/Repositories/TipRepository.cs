@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using static SP2026.Infrastructure.Entities.TipEntity;
+using SP2026.Infrastructure.Enums;
 
 namespace SP2026.Infrastructure.Repositories
 {
@@ -47,7 +48,9 @@ namespace SP2026.Infrastructure.Repositories
 
         public async Task<List<TipEntity>> GetByPlantIdAsync(Guid plantId)
         {
-            return await _context.Tips.Where(tip => tip.IdPlant == plantId).ToListAsync();
+            return await _context.Tips
+                .Where(tip => tip.IdPlant == plantId)
+                .ToListAsync();
         }
 
         public async Task<List<TipEntity>> SearchByKeywordAsync(string keyword)

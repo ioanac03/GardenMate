@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Text;
-
-namespace SP2026.Business.Models
+﻿namespace SP2026.Business.Models
 {
     public class CommentModel
     {
