@@ -71,7 +71,7 @@
             </mat-form-field>
           </div>
           <div class="field">
-            <mat-form-field appearance="outline">
+            <mat-form-field appearance="outline" class="form-field">
             <mat-label>Category</mat-label>
             <mat-select>
                 <mat-option value="option">Watering</mat-option>
@@ -84,39 +84,121 @@
             </mat-form-field>
           </div>
 
-          <div class="image-form-row">
-    
-    <!-- Previzualizare imagine (cerc sau pătrat rotunjit) -->
-        <div class="form-image-preview" [style.background-image]="imagePreviewUrl ? 'url(' + imagePreviewUrl + ')' : null">
-            @if (!imagePreviewUrl) {
-            <mat-icon class="placeholder-icon">insert_photo</mat-icon>
-            }
-        </div>
+          <div class="image-upload-container">
+  <div
+    class="image-preview"
+    [style.background-image]="
+      imagePreviewUrl ? 'url(' + imagePreviewUrl + ')' : null
+    "
+  >
+    @if (!imagePreviewUrl) {
+      <div class="placeholder">
+        <mat-icon style="color: #6b7d57;">image</mat-icon>
+        <span>Add an image</span>
+      </div>
+    }
 
-    <!-- Containerul cu cele două butoane de acțiune -->
-        <div class="form-image-actions">
-      <!-- Input ascuns pentru fișiere -->
-        <input type="file" #fileInput style="display: none" accept="image/*" (change)="onAddPhoto($event)">
-      
-        <button type="button" class="form-img-btn upload" (click)="fileInput.click()">
-            <mat-icon>cloud_upload</mat-icon>
-            Upload from device
-        </button>
+    <input
+      type="file"
+      #fileInput
+      hidden
+      accept="image/*"
+      (change)="onAddPhoto($event)"
+    />
 
-        <button type="button" class="form-img-btn gallery" (click)="openGalleryModal()">
-            <mat-icon>photo_library</mat-icon>
-            Choose from gallery
-            </button>
-        </div>
+    <div class="image-actions">
+      <button
+        mat-mini-fab
+        color="primary"
+        type="button"
+        (click)="fileInput.click()"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
 
-        </div>
+      <button
+        mat-mini-fab
+        type="button"
+        (click)="openGalleryModal()"
+      >
+        <mat-icon>photo_library</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>
 
-          <div class="field">
-            <mat-form-field class="example-full-width" appearance="outline">
-            <mat-label>Description</mat-label>
-            <textarea matInput placeholder="Write your gardening tip"></textarea>
-            </mat-form-field>
-          </div>
+          <!-- Plant -->
+<div class="field">
+  <mat-form-field appearance="outline" class="form-field">
+    <mat-label>Plant</mat-label>
+    <mat-select>
+      <!-- Populezi din backend 
+      <mat-option *ngFor="let plant of plants" [value]="plant.id">
+        {{ plant.name }}
+      </mat-option>-->
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<!-- Season -->
+<div class="field">
+  <mat-form-field appearance="outline" class="form-field">
+    <mat-label>Season</mat-label>
+    <mat-select>
+      <mat-option value="Spring">Spring</mat-option>
+      <mat-option value="Summer">Summer</mat-option>
+      <mat-option value="Autumn">Autumn</mat-option>
+      <mat-option value="Winter">Winter</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<!-- Instructions -->
+<div class="field">
+  <mat-form-field appearance="outline" class="form-field">
+    <mat-label>Instructions</mat-label>
+    <textarea
+      matInput
+      rows="5"
+      placeholder="Describe the steps..."
+    ></textarea>
+  </mat-form-field>
+</div>
+
+<!-- Tools -->
+<div class="field">
+  <mat-form-field appearance="outline" class="form-field">
+    <mat-label>Tools Needed</mat-label>
+    <textarea
+      matInput
+      rows="3"
+      placeholder="Example: watering can, pruning shears..."
+    ></textarea>
+  </mat-form-field>
+</div>
+
+<!-- Best Timing -->
+<div class="field">
+  <mat-form-field appearance="outline" class="form-field">
+    <mat-label>Best Timing</mat-label>
+    <input
+      matInput
+      placeholder="Example: Early morning or late afternoon"
+    />
+  </mat-form-field>
+</div>
+
+<!-- Common Mistakes -->
+<div class="field">
+  <mat-form-field appearance="outline" class="form-field">
+    <mat-label>Common Mistakes</mat-label>
+    <textarea
+      matInput
+      rows="3"
+      placeholder="Describe mistakes to avoid..."
+    ></textarea>
+  </mat-form-field>
+</div>
 
           <div class="actions">
             <button type="reset" class="cancel-btn">
