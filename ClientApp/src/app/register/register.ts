@@ -20,11 +20,24 @@ export class Register {
   showConfirm = false;
   errorMessage = '';
 
+  private readonly allowedDomains = ['@gmail.com', '@yahoo.com', '@centric.eu'];
+
+   private isEmailDomainAllowed(email: string): boolean {
+    const parts = email.toLowerCase().split('@');
+    if (parts.length !== 2) return false;
+    const domain = parts[1];
+    return this.allowedDomains.includes(domain);
+  }
+
   constructor(private router: Router) {}
 
   onRegister(): void {
     if (!this.email || !this.username || !this.password || !this.confirmPassword) {
       this.errorMessage = 'Please fill in every field to continue.';
+      return;
+    }
+     if (!this.isEmailDomainAllowed(this.email)) {
+      this.errorMessage = 'Email must end in @gmail.com, @yahoo.com or @centric.eu.';
       return;
     }
     if (this.password.length < 8) {
