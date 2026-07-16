@@ -25,7 +25,7 @@ export class AboutUs {
       name: 'Stefania',
       role: 'Technical Lead',
       description: 'A condus echipa și a asigurat calitatea codului.',
-      image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80',
+      image: '/team/stefania.jpeg',
     },
     {
       name: 'Ioana ',
@@ -37,7 +37,7 @@ export class AboutUs {
       name: 'Teodor',
       role: 'Database Engineer',
       description: 'A proiectat și optimizat baza de date a aplicației.',
-      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80',
+      image: '/team/teodor.jpeg',
     },
     {
       name: 'Maria',
