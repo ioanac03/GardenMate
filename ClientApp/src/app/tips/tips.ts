@@ -15,6 +15,7 @@ interface PremadeTip {
 }
 
 interface UserTip {
+  id:number
   username: string;
   title: string;
   category: string;
@@ -55,8 +56,8 @@ export class TipsComponent  {
   ];
 
   userTips: UserTip[] = [
-    { username: 'Ana Popescu', title: 'How I saved my tomatoes', category: 'Vegetables', image: 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=800&q=80' },
-    { username: 'Mihai Ionescu', title: 'Rose care in summer', category: 'Flowers', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80' },
+    { id:1, username: 'Ana Popescu', title: 'How I saved my tomatoes', category: 'Vegetables', image: 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=800&q=80' },
+    { id:2,username: 'Mihai Ionescu', title: 'Rose care in summer', category: 'Flowers', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80' },
   ];
   isPaused = false;
 

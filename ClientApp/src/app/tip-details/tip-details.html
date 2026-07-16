@@ -1,0 +1,167 @@
+<header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" (click)="toggleSidebar()">&#9776;</button>
+      <span class="logo-circle"><img src="floareicon.ico" alt="logo" /></span>
+      <span class="brand">
+        <span class="brand-garden">Garden</span>
+        <span class="brand-mate">Mate</span>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <button class="user-chip" [matMenuTriggerFor]="userMenu">
+        <span class="user-avatar"></span> Username
+        <span class="chevron">&#9662;</span>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </header>
+<div class="page">
+  <div
+    class="sidebar-overlay"
+    [class.open]="sidebarOpen"
+    (click)="toggleSidebar()"
+  ></div>
+
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar-head">
+      <p class="nav-title">Navigation</p>
+      <button class="close-btn" (click)="toggleSidebar()">&times;</button>
+    </div>
+    <a class="nav-item nav-home" routerLink="/">&#8962; Home</a>
+    <a class="nav-item" routerLink="/dashboard">Dashboard</a>
+    <a class="nav-item active" routerLink="/tips">Tips</a>
+    <a class="nav-item" routerLink="/my-account">My Garden</a>
+    <a class="nav-item" routerLink="/about">About us</a>
+    <a class="nav-item" href="#contact">Contact us</a>
+  </aside>
+
+  <main class="main">
+    <div class="tip-card">
+      <div class="tip-head">
+        <span class="user-avatar-sm"></span>
+        <span class="tip-username">{{ userTip.username }}</span>
+
+        <button class="dots-btn" [matMenuTriggerFor]="menu" aria-label="Opțiuni">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item (click)="editTip()">
+            <mat-icon>edit</mat-icon>
+            <span>Edit</span>
+          </button>
+          <button mat-menu-item (click)="deleteTip()">
+            <mat-icon>delete</mat-icon>
+            <span>Delete</span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <div class="tip-info">
+        <h1 class="tip-title">{{ userTip.title }}</h1>
+        <p class="tip-instructions">{{ userTip.instructions }}</p>
+
+        <div class="tip-meta">
+          <span class="tip-category" *ngIf="userTip.category">{{ userTip.category }}</span>
+          <span class="dot" *ngIf="userTip.category && userTip.season">·</span>
+          <span class="tip-season" *ngIf="userTip.season">{{ userTip.season }}</span>
+          <span class="dot" *ngIf="(userTip.category || userTip.season) && userTip.date">·</span>
+          <span class="tip-date" *ngIf="userTip.date">{{ userTip.date }}</span>
+        </div>
+      </div>
+
+      <div class="plant-section" *ngIf="userTip.plant">
+        <h3 class="plant-title" *ngIf="userTip.plant.name">
+          <mat-icon class="plant-icon">local_florist</mat-icon>
+          {{ userTip.plant.name }}
+        </h3>
+
+        <div class="plant-facts">
+          <span class="fact" *ngIf="userTip.plant.plantType">{{ userTip.plant.plantType }}</span>
+          <span class="dot" *ngIf="userTip.plant.plantType && userTip.plant.soilType">·</span>
+          <span class="fact" *ngIf="userTip.plant.soilType">Sol {{ userTip.plant.soilType }}</span>
+          <span class="dot" *ngIf="userTip.plant.soilType && userTip.plant.waterFrequency">·</span>
+          <span class="fact" *ngIf="userTip.plant.waterFrequency">{{ userTip.plant.waterFrequency }}</span>
+          <span class="dot" *ngIf="userTip.plant.waterFrequency && userTip.plant.location">·</span>
+          <span class="fact" *ngIf="userTip.plant.location">{{ userTip.plant.location }}</span>
+          <span class="dot" *ngIf="userTip.plant.location && userTip.plant.difficulty">·</span>
+          <span
+            class="fact difficulty"
+            *ngIf="userTip.plant.difficulty"
+            [ngClass]="userTip.plant.difficulty.toLowerCase()"
+          >{{ userTip.plant.difficulty }}</span>
+        </div>
+      </div>
+
+      <div
+        class="details-toggle-btn"
+        (click)="toggleDetails()"
+        *ngIf="userTip.tools || userTip.bestTiming || userTip.commonMistakes"
+      >
+        <span>{{ isExpanded ? 'Hide' : 'See more' }}</span>
+        <mat-icon class="arrow-icon">
+          {{ isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
+      </div>
+
+      <div class="extra-details" *ngIf="isExpanded && (userTip.tools || userTip.bestTiming || userTip.commonMistakes)">
+        <div class="detail-row" *ngIf="userTip.tools">
+          <mat-icon class="detail-icon">construction</mat-icon>
+          <div class="detail-text">
+            <span class="detail-label">Tools</span>
+            <span class="detail-value">{{ userTip.tools }}</span>
+          </div>
+        </div>
+
+        <div class="detail-row" *ngIf="userTip.bestTiming">
+          <mat-icon class="detail-icon">schedule</mat-icon>
+          <div class="detail-text">
+            <span class="detail-label">Best timing</span>
+            <span class="detail-value">{{ userTip.bestTiming }}</span>
+          </div>
+        </div>
+
+        <div class="detail-row" *ngIf="userTip.commonMistakes">
+          <mat-icon class="detail-icon">warning</mat-icon>
+          <div class="detail-text">
+            <span class="detail-label">Common mistakes</span>
+            <span class="detail-value">{{ userTip.commonMistakes }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="tip-image"
+        [style.backgroundImage]="'url(https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHRvbWF0b2VzfGVufDB8fDB8fHww)'"
+      ></div>
+
+      <div class="comment-section">
+        <h3 class="comment-title">Comment Section</h3>
+
+        <div class="comment" *ngFor="let comment of userTip.comments">
+          <span class="user-avatar-sm"></span>
+          <div class="comment-body">
+            <span class="comment-user">{{ comment.username }}</span>
+            <span class="comment-text">{{ comment.description }}</span>
+          </div>
+        </div>
+
+        <div class="add-comment">
+          <input
+            type="text"
+            placeholder="Add comment ..."
+            [(ngModel)]="newComment"
+            (keyup.enter)="addComment()"
+          />
+          <button class="send-btn" (click)="addComment()" aria-label="Trimite">
+            <mat-icon>send</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

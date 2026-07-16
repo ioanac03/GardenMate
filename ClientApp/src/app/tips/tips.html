@@ -82,7 +82,7 @@
     <section class="user-tips">
       <h2 class="section-title">Community Tips</h2>
       <div class="posts">
-        <article class="post" *ngFor="let post of userTips">
+        <article class="post" *ngFor="let post of userTips" [routerLink]="['/tips', post.id]">
           <div class="post-head">
             <span class="post-avatar"></span>
             <span class="post-user">{{ post.username }}</span>
