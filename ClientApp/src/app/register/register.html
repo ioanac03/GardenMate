@@ -15,6 +15,19 @@
     <p class="sub">Join a community of gardeners, growers, and plant lovers.</p>
 
     <div class="card">
+        <div class="avatar-picker">
+  <span class="avatar-label">Choose a profile picture</span>
+  <div class="avatar-grid">
+    <button
+      type="button"
+      *ngFor="let pic of profilePictures"
+      class="avatar-option"
+      [class.selected]="selectedProfilePicture === pic"
+      (click)="selectProfilePicture(pic)">
+      <img [src]="pic" [alt]="'Profile picture option'">
+    </button>
+  </div>
+</div>
       <div class="field">
         <label for="reg-email">Email address</label>
         <input type="email" id="reg-email" placeholder="ada@garden.co" [(ngModel)]="email">
