@@ -48,7 +48,9 @@ namespace SP2026.Infrastructure.Repositories
 
         public async Task<List<TipEntity>> GetByPlantIdAsync(Guid plantId)
         {
-            return await _context.Tips.Where(tip => tip.IdPlant == plantId).ToListAsync();
+            return await _context.Tips
+                .Where(tip => tip.IdPlant == plantId)
+                .ToListAsync();
         }
 
         public async Task<List<TipEntity>> SearchByKeywordAsync(string keyword)

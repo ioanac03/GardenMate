@@ -39,7 +39,7 @@ public class TipService : ITipService
         var result = tips.Select(tip => new TipWithPlantModel
         {
             Id = tip.Id,
-            IdUser = tip.IdUser,
+            IdUser = tip.IdUser,            
             IdImage = tip.IdImage,
             IdPlant = tip.IdPlant,
             Title = tip.Title,

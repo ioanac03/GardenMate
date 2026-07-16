@@ -1,5 +1,6 @@
 namespace SP2026.Business.Models;
 
+
 public class RefreshHashTokenModel
 {
     public Guid Id { get; set; }

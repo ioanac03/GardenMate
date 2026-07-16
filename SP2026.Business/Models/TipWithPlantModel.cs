@@ -7,6 +7,7 @@ namespace SP2026.Business.Models
     {
         public Guid Id { get; set; }
 
+        
         public Guid IdUser { get; set; }
 
         public Guid? IdImage { get; set; }
