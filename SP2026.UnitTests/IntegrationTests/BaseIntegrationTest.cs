@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 using SP2026.Infrastructure;
 
 namespace SP2026.UnitTests.IntegrationTests
@@ -13,7 +14,10 @@ namespace SP2026.UnitTests.IntegrationTests
         protected BaseIntegrationTest(IntegrationTestFactory factory)
         {
             Factory = factory;
-            HttpClient = factory.CreateClient();
+            HttpClient = factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                BaseAddress = new Uri("https://localhost")
+            });
             Scope = factory.Services.CreateScope();
             DbContext = Scope.ServiceProvider.GetRequiredService<MyDbContext>();
         }
