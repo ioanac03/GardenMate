@@ -6,7 +6,6 @@ namespace SP2026.Infrastructure.Entities
     {
         // Daca las gol blocul de la Enum-uri se va alege automat prima optiune
 
-        [ForeignKey(nameof(IdUser))]
         public required Guid IdUser { get; set; }
         public Guid? IdImage { get; set; }
         public required Guid IdPlant { get; set; }
