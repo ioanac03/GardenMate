@@ -1,5 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
 using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Enums;
 using System;
 using System.Collections.Generic;
 using System.Net;
@@ -10,212 +12,417 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
     [Collection("IntegrationTests")]
     public class TipControllerTest(IntegrationTestFactory factory) : BaseIntegrationTest(factory)
     {
-        //[Fact]
-        //public async Task GetAll_ShouldReturnAllPlantsFromDatabase()
-        //{
-        //    var user = new UserEntity
-        //    {
-        //        Id = Guid.NewGuid(),
-        //        Username = "Castamere",
-        //        PasswordHash = "Lanister",
-        //        Email = "gold@gmail.com"
-        //    };
+        [Fact]
+        public async Task GetAll_ShouldReturnAllTipsFromDatabase()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
 
-        //    DbContext.Users.Add(user);
-        //    await DbContext.SaveChangesAsync();
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
 
-        //    var idUser = user.Id;
+            var idUser = user.Id;
 
-        //    var plant1 = new PlantEntity
-        //    {
-        //        Id = Guid.NewGuid(),
-        //        IdUser = idUser,
-        //        Name = "Ghiocel123",
-        //        SoilType = 0,
-        //        PlantingDate = new DateOnly(2022, 2, 4),
-        //        TempMax = 30,
-        //        WaterFrequency = 0,
-        //        Location = 0,
-        //        PlantType = 0,
-        //        Difficulty = 0
-        //    };
+            var plant = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
 
-        //    var plant2 = new PlantEntity
-        //    {
-        //        Id = Guid.NewGuid(),
-        //        IdUser = idUser,
-        //        Name = "Trandafir123",
-        //        SoilType = 0,
-        //        PlantingDate = new DateOnly(2021, 1, 16),
-        //        TempMax = 30,
-        //        WaterFrequency = 0,
-        //        Location = 0,
-        //        PlantType = 0,
-        //        Difficulty = 0
-        //    };
-        //    DbContext.Plants.Add(plant1);
-        //    await DbContext.SaveChangesAsync();
-        //    DbContext.Plants.Add(plant2);
-        //    await DbContext.SaveChangesAsync();
+            DbContext.Plants.Add(plant);
+            await DbContext.SaveChangesAsync();
 
-        //    var response = await HttpClient.GetAsync("/api/Plant");
+            var idPlant = plant.Id;
 
-        //    response.StatusCode.Should().Be(HttpStatusCode.OK);
+            var image = new ImageEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdPlant = idPlant,
+                FilePath = "/uploads/images/cactus1.jpg",
+                ContentType = "image/jpeg",
+                FileName = "cactus1.jpg",
+                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
+            };
 
-        //    DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
-        //    // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+            DbContext.Images.Add(image);
+            await DbContext.SaveChangesAsync();
 
-        //    var plants = await DbContext.Plants.ToListAsync();
-        //    plants.Should().NotBeNull();
-        //    plants.Should().NotBeEmpty();
-        //    plants.Should().Contain(p => p.Name == "Ghiocel123");
-        //    plants.Should().Contain(p => p.Name == "Trandafir123");
-        //}
+            var idImage = image.Id;
 
-        //[Fact]
-        //public async Task GetById_WithValidId_ShouldReturnOK()
-        //{
-        //    var user = new UserEntity
-        //    {
-        //        Id = Guid.NewGuid(),
-        //        Username = "Castamere",
-        //        PasswordHash = "Lanister",
-        //        Email = "gold@gmail.com"
-        //    };
+            var tip1 = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to water your tomatoes",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
 
-        //    DbContext.Users.Add(user);
-        //    await DbContext.SaveChangesAsync();
+            var tip2 = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to fight bugs",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
 
-        //    var idUser = user.Id;
+            DbContext.Tips.Add(tip1);
+            await DbContext.SaveChangesAsync();
+            DbContext.Tips.Add(tip2);
+            await DbContext.SaveChangesAsync();
 
-        //    var plant1 = new PlantEntity
-        //    {
-        //        Id = Guid.NewGuid(),
-        //        IdUser = idUser,
-        //        Name = "Ghiocel123",
-        //        SoilType = 0,
-        //        PlantingDate = new DateOnly(2022, 2, 4),
-        //        TempMax = 30,
-        //        WaterFrequency = 0,
-        //        Location = 0,
-        //        PlantType = 0,
-        //        Difficulty = 0
-        //    };
+            var response = await HttpClient.GetAsync("/api/Tip");
 
-        //    DbContext.Plants.Add(plant1);
-        //    await DbContext.SaveChangesAsync();
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        //    var id = plant1.Id;
+            DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
+            // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
 
-        //    var response = await HttpClient.GetAsync($"api/Plant/{id}");
+            var tips = await DbContext.Tips.ToListAsync();
+            tips.Should().NotBeNull();
+            tips.Should().NotBeEmpty();
+            tips.Should().Contain(tips => tips.Title == "How to water your tomatoes");
+            tips.Should().Contain(tips => tips.Title == "How to fight bugs");
+        }
 
-        //    response.StatusCode.Should().Be(HttpStatusCode.OK);
+        [Fact]
+        public async Task GetById_WithValidId_ShouldReturnOK()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
 
-        //    var plants = await DbContext.Plants.FindAsync(id);
-        //    plants.Should().NotBeNull();
-        //}
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
 
-        //[Fact]
-        //public async Task GetById_WithInvalidId_ShouldReturnIntervalServerError()
-        //{
-        //    var user = new UserEntity
-        //    {
-        //        Id = Guid.NewGuid(),
-        //        Username = "Castamere",
-        //        PasswordHash = "Lanister",
-        //        Email = "gold@gmail.com"
-        //    };
+            var idUser = user.Id;
 
-        //    DbContext.Users.Add(user);
-        //    await DbContext.SaveChangesAsync();
+            var plant = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
 
-        //    var idUser = user.Id;
+            DbContext.Plants.Add(plant);
+            await DbContext.SaveChangesAsync();
 
-        //    var plant1 = new PlantEntity
-        //    {
-        //        Id = Guid.NewGuid(),
-        //        IdUser = idUser,
-        //        Name = "Ghiocel123",
-        //        SoilType = 0,
-        //        PlantingDate = new DateOnly(2022, 2, 4),
-        //        TempMax = 30,
-        //        WaterFrequency = 0,
-        //        Location = 0,
-        //        PlantType = 0,
-        //        Difficulty = 0
-        //    };
+            var idPlant = plant.Id;
 
-        //    DbContext.Plants.Add(plant1);
-        //    await DbContext.SaveChangesAsync();
+            var image = new ImageEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdPlant = idPlant,
+                FilePath = "/uploads/images/cactus1.jpg",
+                ContentType = "image/jpeg",
+                FileName = "cactus1.jpg",
+                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
+            };
 
-        //    var id = Guid.NewGuid();
+            DbContext.Images.Add(image);
+            await DbContext.SaveChangesAsync();
 
-        //    var response = await HttpClient.GetAsync($"api/Plant/{id}");
+            var idImage = image.Id;
 
-        //    response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+            var tip1 = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to water your tomatoes",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
 
-        //    var plants = await DbContext.Plants.FindAsync(id);
-        //    plants.Should().BeNull();
-        //}
+            var tip2 = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to fight bugs",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
 
-        //[Fact]
-        //public async Task Delete_WhenThereIsAPlant_ShouldReturnNoContent()
-        //{
-        //    var user = new UserEntity
-        //    {
-        //        Id = Guid.NewGuid(),
-        //        Username = "Castamere",
-        //        PasswordHash = "Lanister",
-        //        Email = "gold@gmail.com"
-        //    };
+            DbContext.Tips.Add(tip1);
+            await DbContext.SaveChangesAsync();
+            DbContext.Tips.Add(tip2);
+            await DbContext.SaveChangesAsync();
 
-        //    DbContext.Users.Add(user);
-        //    await DbContext.SaveChangesAsync();
+            var id = tip1.Id;
 
-        //    var idUser = user.Id;
+            var response = await HttpClient.GetAsync($"api/Tip/{id}");
 
-        //    var plant1 = new PlantEntity
-        //    {
-        //        Id = Guid.NewGuid(),
-        //        IdUser = idUser,
-        //        Name = "Ghiocel123",
-        //        SoilType = 0,
-        //        PlantingDate = new DateOnly(2022, 2, 4),
-        //        TempMax = 30,
-        //        WaterFrequency = 0,
-        //        Location = 0,
-        //        PlantType = 0,
-        //        Difficulty = 0
-        //    };
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        //    DbContext.Plants.Add(plant1);
-        //    await DbContext.SaveChangesAsync();
+            var tips = await DbContext.Tips.FindAsync(id);
+            tips.Should().NotBeNull();
+        }
 
-        //    var id = plant1.Id;
+        [Fact]
+        public async Task GetById_WithInvalidId_ShouldReturnIntervalServerError()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
 
-        //    var response = await HttpClient.DeleteAsync($"api/Plant/{id}");
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
 
-        //    response.StatusCode.Should().Be(HttpStatusCode.NoContent);
+            var idUser = user.Id;
 
-        //    DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
-        //    // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+            var plant = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
 
-        //    var plants = await DbContext.Plants.FindAsync(id);
-        //    plants.Should().BeNull();
-        //}
+            DbContext.Plants.Add(plant);
+            await DbContext.SaveChangesAsync();
 
-        //[Fact]
-        //public async Task Delete_WhenThereIsNoPlant_ShouldReturnInternalServerError()
-        //{
+            var idPlant = plant.Id;
 
-        //    var id = Guid.NewGuid();
+            var image = new ImageEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdPlant = idPlant,
+                FilePath = "/uploads/images/cactus1.jpg",
+                ContentType = "image/jpeg",
+                FileName = "cactus1.jpg",
+                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
+            };
 
-        //    var response = await HttpClient.DeleteAsync($"api/Plant/{id}");
+            DbContext.Images.Add(image);
+            await DbContext.SaveChangesAsync();
 
-        //    response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+            var idImage = image.Id;
 
-        //    DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
-        //    // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
-        //}
+            var tip1 = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to water your tomatoes",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
+
+            var tip2 = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to fight bugs",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
+
+            DbContext.Tips.Add(tip1);
+            await DbContext.SaveChangesAsync();
+            DbContext.Tips.Add(tip2);
+            await DbContext.SaveChangesAsync();
+
+            var id = Guid.NewGuid();
+
+            var response = await HttpClient.GetAsync($"api/Tip/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+
+            var tips = await DbContext.Plants.FindAsync(id);
+            tips.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task Delete_WhenThereIsATip_ShouldReturnNoContent()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            DbContext.Plants.Add(plant);
+            await DbContext.SaveChangesAsync();
+
+            var idPlant = plant.Id;
+
+            var image = new ImageEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdPlant = idPlant,
+                FilePath = "/uploads/images/cactus1.jpg",
+                ContentType = "image/jpeg",
+                FileName = "cactus1.jpg",
+                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
+            };
+
+            DbContext.Images.Add(image);
+            await DbContext.SaveChangesAsync();
+
+            var idImage = image.Id;
+
+            var tip1 = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to water your tomatoes",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
+
+            var tip2 = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to fight bugs",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
+
+            DbContext.Tips.Add(tip1);
+            await DbContext.SaveChangesAsync();
+            DbContext.Tips.Add(tip2);
+            await DbContext.SaveChangesAsync();
+
+            var id = tip1.Id;
+
+            var response = await HttpClient.DeleteAsync($"api/Tip/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+            DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
+            // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+
+            var tips = await DbContext.Tips.FindAsync(id);
+            tips.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task Delete_WhenThereIsNoTip_ShouldReturnInternalServerError()
+        {
+
+            var id = Guid.NewGuid();
+
+            var response = await HttpClient.DeleteAsync($"api/Tip/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+
+            DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
+            // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+        }
     }
 }
