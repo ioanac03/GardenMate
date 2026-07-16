@@ -59,10 +59,7 @@ public class Program
         builder.Services.AddScoped<IValidator<CommentCreateModel>, CommentCreateValidator>();
         builder.Services.AddScoped<IValidator<PlantCreateModel>, PlantCreateModelValidator>();
         builder.Services.AddScoped<IValidator<RegisterRequestModel>, RegisterRequestValidator>();
-<<<<<<< HEAD
         builder.Services.AddScoped<IValidator<IFormFile>, ImageFileValidator>();
-=======
->>>>>>> origin/Stefania
 
         // Pentru a putea face ca utilizatorul sa aleaga doar din elementele din Enum.
         builder.Services.AddSwaggerGen(options =>
