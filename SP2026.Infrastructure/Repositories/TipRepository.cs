@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using static SP2026.Infrastructure.Entities.TipEntity;
+using SP2026.Infrastructure.Enums;
 
 namespace SP2026.Infrastructure.Repositories
 {

@@ -31,7 +31,7 @@ export class AboutUs {
       name: 'Ioana ',
       role: 'Backend Developer',
       description: 'A dezvoltat funcționalitățile principale ale aplicației și a implementat logica de afaceri.',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+      image: '/team/ioana.jpeg',
     },
     {
       name: 'Teodor',
@@ -43,13 +43,13 @@ export class AboutUs {
       name: 'Maria',
       role: 'Frontend Developer',
       description: 'A proiectat și optimizat interfața aplicației.',
-      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80',
+      image: '/team/maria.jpeg',
     },
     {
       name: 'Denisa',
       role: 'UI/UX Designer',
       description: 'A creat designul vizual și experiența utilizatorului pentru aplicație.',
-      image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80',
+      image: '/team/denisa.jpeg',
     },
   ];
 

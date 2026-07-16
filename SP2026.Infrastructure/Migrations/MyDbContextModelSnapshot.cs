@@ -146,7 +146,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("Plants", (string)null);
+                    b.ToTable("Plants");
 
                     b.HasData(
                         new
@@ -187,7 +187,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("RefreshHashTokenEntity", (string)null);
+                    b.ToTable("RefreshHashTokenEntity");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
@@ -278,7 +278,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
 
                     b.HasData(
                         new

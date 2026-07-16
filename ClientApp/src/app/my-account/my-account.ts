@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 interface Flower {
   name: string;
   soilType: string;
+  plantType?: string;
   plantingDate: string;
   tempMax: number | null;
   waterQuantity: string;
@@ -44,7 +45,7 @@ export class MyAccountComponent {
   username = 'Elena Popescu';
   email = 'elena.popescu@gradina.ro';
   memberSince = 'Martie 2023';
-  gardenName = 'Grădina Soarelui';
+  gardenName = 'garden name';
   profileImage = 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80';
 
   editName = false;
@@ -54,6 +55,16 @@ export class MyAccountComponent {
 
   soilTypes = ['Clay', 'Silt', 'Peat', 'Chalk', 'Loam'];
   plantLocations = ['Indoor', 'Outdoor'];
+  plantTypes = ['Succulent',
+'Cactus',
+'Flower',
+'Vegetable',
+'Herb',
+'Tree',
+'Shrub',
+'Fern',
+'Vine',
+'Other'];
 
   // date mock pentru flori si tips (vor fi in engl la final)
   flowers: Flower[] = [
@@ -73,6 +84,7 @@ export class MyAccountComponent {
   showAddModal = false;
   newFlower = {
     name: '',
+    plantType: '',
     soilType: '',
     plantingDate: '',
     tempMax: null as number | null,
@@ -136,6 +148,7 @@ export class MyAccountComponent {
     }
     this.flowers.unshift({
       name: this.newFlower.name.trim(),
+      plantType: this.newFlower.plantType,
       soilType: this.newFlower.soilType,
       plantingDate: this.newFlower.plantingDate,
       tempMax: this.newFlower.tempMax,
@@ -148,7 +161,7 @@ export class MyAccountComponent {
       sun: 'Full',
       color: '#7d9169',
     });
-    this.newFlower = { name: '', soilType: '', plantingDate: '', tempMax: null, waterQuantity: '', location: '', image: '' };
+    this.newFlower = { name: '', plantType: '', soilType: '', plantingDate: '', tempMax: null, waterQuantity: '', location: '', image: '' };
     this.showAddModal = false;
   }
   onFlowerImage(event: Event): void {
