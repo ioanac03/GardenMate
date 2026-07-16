@@ -12,6 +12,7 @@ $bg: #f1f3ec;
 $card: #ffffff;
 $ink: #2f3a2c;
 
+
 .page {
   min-height: 100vh;
   background: $bg;
@@ -71,11 +72,12 @@ $ink: #2f3a2c;
   color: $rose-dark;
 }
 
+
 .login-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1.5px solid $rose;
+  border: 1.5px solid $rose-dark; 
   color: $rose-dark;
   background: transparent;
   padding: 8px 22px;
@@ -84,25 +86,35 @@ $ink: #2f3a2c;
   font-size: 15px;
   text-decoration: none;
   transition: all 0.2s ease;
-
-  &:hover {
-    background: $rose;
-    color: #fff;
-  }
 }
 
-.user-chip {
+.login-btn:hover {
+  background: $rose-dark;
+  color: #fff;
+}
+
+
+.register-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border: 1px solid #d5d9cd;
-  padding: 8px 16px;
+  gap: 6px;
+  border: 1.5px solid $sage-dark; 
+  color: $sage-dark;
+  background: transparent;
+  padding: 8px 22px;
   border-radius: 22px;
+  font-weight: 600;
   font-size: 15px;
-  font-weight: 500;
-  color: #555;
-  background: #fff;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
+
+.register-btn:hover {
+  background: $sage-dark;
+  color: #fff;
+}
+
+
 
 .chevron {
   font-size: 12px;
