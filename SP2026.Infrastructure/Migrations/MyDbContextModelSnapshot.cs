@@ -272,6 +272,9 @@ namespace SP2026.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("ProfilePicture")
+                        .HasColumnType("int");
+
                     b.Property<string>("Username")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -286,6 +289,7 @@ namespace SP2026.Infrastructure.Migrations
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             Email = "test@test.com",
                             PasswordHash = "hash123",
+                            ProfilePicture = 0,
                             Username = "Lynx"
                         });
                 });
@@ -298,11 +302,13 @@ namespace SP2026.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
                         .WithMany()
                         .HasForeignKey("IdUser")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>

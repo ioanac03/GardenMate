@@ -64,7 +64,7 @@ public class MyDbContext : DbContext
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<CommentEntity>()
-            .HasOne<UserEntity>()
+            .HasOne(c => c.User)          
             .WithMany()
             .HasForeignKey(c => c.IdUser)
             .OnDelete(DeleteBehavior.NoAction);
@@ -82,7 +82,7 @@ public class MyDbContext : DbContext
             Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
             Email = "test@test.com",
             PasswordHash = "hash123",
-            Username = "Lynx"
+            Username = "Lynx",
         });
 
         builder.Entity<PlantEntity>().HasData(new PlantEntity

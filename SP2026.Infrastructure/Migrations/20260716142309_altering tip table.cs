@@ -12,7 +12,7 @@ namespace SP2026.Infrastructure.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<Guid>(
-                name: "UserId",
+                name: "IdUser",
                 table: "Tips",
                 type: "uniqueidentifier",
                 nullable: true);
@@ -21,18 +21,18 @@ namespace SP2026.Infrastructure.Migrations
                 table: "Tips",
                 keyColumn: "Id",
                 keyValue: new Guid("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
-                column: "UserId",
+                column: "IdUser",
                 value: null);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Tips_UserId",
+                name: "IX_Tips_IdUser",
                 table: "Tips",
-                column: "UserId");
+                column: "IdUser");
 
             migrationBuilder.AddForeignKey(
-                name: "FK_Tips_Users_UserId",
+                name: "FK_Tips_Users_IdUser",
                 table: "Tips",
-                column: "UserId",
+                column: "IdUser",
                 principalTable: "Users",
                 principalColumn: "Id");
         }
@@ -41,15 +41,15 @@ namespace SP2026.Infrastructure.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropForeignKey(
-                name: "FK_Tips_Users_UserId",
+                name: "FK_Tips_Users_IdUser",
                 table: "Tips");
 
             migrationBuilder.DropIndex(
-                name: "IX_Tips_UserId",
+                name: "IX_Tips_IdUser",
                 table: "Tips");
 
             migrationBuilder.DropColumn(
-                name: "UserId",
+                name: "IdUser",
                 table: "Tips");
         }
     }

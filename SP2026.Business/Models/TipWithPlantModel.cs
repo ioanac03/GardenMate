@@ -32,7 +32,10 @@ namespace SP2026.Business.Models
 
         public required PlantModel Plant { get; set; }
 
-        public List<CommentModel> Comments { get; set; } 
+        public List<CommentModel> Comments { get; set; }
+
+        //to get all the info about the user
+        public UserModel? User { get; set; }
 
     }
 }
