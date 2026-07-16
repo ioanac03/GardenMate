@@ -1,13 +1,19 @@
-﻿using Microsoft.AspNetCore.Hosting;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization.Policy;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
-using Microsoft.VisualStudio.TestPlatform.TestHost;
-using Respawn;
-using System.Data.Common;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using SP2026.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.VisualStudio.TestPlatform.TestHost;
+using Moq;
+using Respawn;
+using SP2026.Infrastructure;
+using System.Data.Common;
+using System.Security.Claims;
 
 namespace SP2026.UnitTests.IntegrationTests
 {
@@ -35,6 +41,19 @@ namespace SP2026.UnitTests.IntegrationTests
                 {
                     options.UseSqlServer(ConnectionString);
                 });
+
+                var mockEvaluator = new Mock<IPolicyEvaluator>();
+
+                var ticket = new AuthenticationTicket(
+                    new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Role, "RequireAdminRole")], "Test")),
+                    "TestScheme");
+
+                mockEvaluator.Setup(x => x.AuthenticateAsync(It.IsAny<AuthorizationPolicy>(), It.IsAny<HttpContext>()))
+                    .ReturnsAsync(AuthenticateResult.Success(ticket));
+                mockEvaluator.Setup(x => x.AuthorizeAsync(It.IsAny<AuthorizationPolicy>(), It.IsAny<AuthenticateResult>(), It.IsAny<HttpContext>(), It.IsAny<object>()))
+                    .ReturnsAsync(PolicyAuthorizationResult.Success());
+
+                services.AddSingleton(mockEvaluator.Object);
             });
         }
 

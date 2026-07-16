@@ -1,0 +1,222 @@
+﻿using FluentAssertions;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using SP2026.Business.Models;
+using SP2026.Infrastructure.Entities;
+using System.Net;
+using System.Net.Http.Json;
+namespace SP2026.UnitTests.IntegrationTests.Controllers
+{
+    [Collection("IntegrationTests")]
+    public class PlantControllerTest(IntegrationTestFactory factory) : BaseIntegrationTest(factory)
+    {
+        [Fact]
+        public async Task GetAll_ShouldReturnAllPlantsFromDatabase()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant1 = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            var plant2 = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Trandafir123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2021, 1, 16),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+            DbContext.Plants.Add(plant1);
+            await DbContext.SaveChangesAsync();
+            DbContext.Plants.Add(plant2);
+            await DbContext.SaveChangesAsync();
+
+            var response = await HttpClient.GetAsync("/api/Plant");
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+            DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
+            // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+
+            var plants = await DbContext.Plants.ToListAsync();
+            plants.Should().NotBeNull();
+            plants.Should().NotBeEmpty();
+            plants.Should().Contain(p => p.Name == "Ghiocel123");
+            plants.Should().Contain(p => p.Name == "Trandafir123");
+        }
+
+        [Fact]
+        public async Task GetById_WithValidId_ShouldReturnOK()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant1 = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            DbContext.Plants.Add(plant1);
+            await DbContext.SaveChangesAsync();
+
+            var id = plant1.Id;
+
+            var response = await HttpClient.GetAsync($"api/Plant/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+            var plants = await DbContext.Plants.FindAsync(id);
+            plants.Should().NotBeNull();
+        }
+
+        [Fact]
+        public async Task GetById_WithInvalidId_ShouldReturnIntervalServerError()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant1 = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            DbContext.Plants.Add(plant1);
+            await DbContext.SaveChangesAsync();
+
+            var id = Guid.NewGuid();
+
+            var response = await HttpClient.GetAsync($"api/Plant/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+
+            var plants = await DbContext.Plants.FindAsync(id);
+            plants.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task Delete_WhenThereIsAPlant_ShouldReturnNoContent()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant1 = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            DbContext.Plants.Add(plant1);
+            await DbContext.SaveChangesAsync();
+
+            var id = plant1.Id;
+
+            var response = await HttpClient.DeleteAsync($"api/Plant/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+            DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
+            // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+
+            var plants = await DbContext.Plants.FindAsync(id);
+            plants.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task Delete_WhenThereIsNoPlant_ShouldReturnInternalServerError()
+        {
+
+            var id = Guid.NewGuid();
+
+            var response = await HttpClient.DeleteAsync($"api/Plant/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+
+            DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
+            // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+        }
+    }
+}

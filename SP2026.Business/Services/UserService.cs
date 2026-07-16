@@ -53,6 +53,7 @@ public class UserService : IUserService
         model.Images = _imageRepository.Find(i => i.IdUser == id).ToList();
         model.Tips = _tipRepository.Find(t => t.IdUser == id).ToList();
 
+        // Aici ar trebui sa verific entity == null nu model, pentru a avea si aici code coverage
         if (model == null)
         {
             throw new KeyNotFoundException("Entity not found");

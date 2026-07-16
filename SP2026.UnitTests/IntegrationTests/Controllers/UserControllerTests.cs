@@ -1,18 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net;
-using System.Net.Http.Json;
-using System.Text;
-using FluentAssertions;
+﻿using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using SP2026.Business.Models;
 using SP2026.Infrastructure.Entities;
+using System.Net;
+using System.Net.Http.Json;
 namespace SP2026.UnitTests.IntegrationTests.Controllers
 {
     [Collection("IntegrationTests")]
     public class UserControllerTests(IntegrationTestFactory factory) : BaseIntegrationTest(factory)
     {
-        [Fact] 
+        [Fact]
         public async Task GetAll_ShouldReturnAllUsersFromDatabase()
         {
             var user = new UserEntity
@@ -33,6 +30,95 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             result.Should().NotBeNull();
             result.Should().NotBeEmpty();
             result.Should().Contain(u => u.Email == "ceva@gmail.com");
+        }
+
+        [Fact]
+        public async Task GetById_WithValidId_ShouldReturnOK()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Test",
+                Email = "ceva@gmail.com",
+                PasswordHash = "test"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var id = user.Id;
+
+            var response = await HttpClient.GetAsync($"api/User/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+            var users = await DbContext.Users.FindAsync(id);
+            users.Should().NotBeNull();
+        }
+
+        [Fact]
+        public async Task GetById_WithInvalidId_ShouldReturnIntervalServerError()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Test",
+                Email = "ceva@gmail.com",
+                PasswordHash = "test"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var id = Guid.NewGuid();
+
+            var response = await HttpClient.GetAsync($"api/User/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+
+            var users = await DbContext.Users.FindAsync(id);
+            users.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task Delete_WhenThereIsAUser_ShouldReturnNoContent()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Test",
+                Email = "ceva@gmail.com",
+                PasswordHash = "test"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var id = user.Id;
+
+            var response = await HttpClient.DeleteAsync($"api/User/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+            DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
+            // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
+
+            var users = await DbContext.Users.FindAsync(id);
+            users.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task Delete_WhenThereIsNoUser_ShouldReturnInternalServerError()
+        {
+
+            var id = Guid.NewGuid();
+
+            var response = await HttpClient.DeleteAsync($"api/User/{id}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+
+            DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
+            // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
         }
     }
 }
