@@ -47,7 +47,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("Comments");
+                    b.ToTable("Comments", (string)null);
 
                     b.HasData(
                         new
@@ -93,7 +93,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("Images");
+                    b.ToTable("Images", (string)null);
 
                     b.HasData(
                         new
@@ -146,7 +146,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("Plants");
+                    b.ToTable("Plants", (string)null);
 
                     b.HasData(
                         new
@@ -187,7 +187,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("RefreshHashTokenEntity");
+                    b.ToTable("RefreshHashTokenEntity", (string)null);
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
@@ -239,7 +239,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("Tips");
+                    b.ToTable("Tips", (string)null);
 
                     b.HasData(
                         new
@@ -278,7 +278,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
 
                     b.HasData(
                         new
