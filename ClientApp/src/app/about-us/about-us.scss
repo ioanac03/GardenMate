@@ -97,23 +97,6 @@ $ink: #2f3a2c;
   }
 }
 
-.user-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid #d5d9cd;
-  padding: 8px 16px;
-  border-radius: 22px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #555;
-  background: #fff;
-}
-
-.chevron {
-  font-size: 12px;
-}
-
 .sidebar-overlay {
   position: fixed;
   inset: 0;
