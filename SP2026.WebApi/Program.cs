@@ -26,6 +26,15 @@ public class Program
         .WriteTo.File("Logs/log-.txt", rollingInterval: RollingInterval.Day)
         .CreateLogger();
 
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("AllowSpecificOrigins", policy =>
+                policy.WithOrigins("http://localhost:4200") 
+                      .AllowAnyMethod()
+                      .AllowAnyHeader()
+                      .AllowCredentials());
+        });
+
         builder.Services.AddControllers()
             .AddOData(options => options
                 .Select()
@@ -119,6 +128,7 @@ public class Program
         app.UseStaticFiles();
 
         app.UseHttpsRedirection();
+        app.UseCors("AllowSpecificOrigins");
 
         app.UseAuthentication();
 
