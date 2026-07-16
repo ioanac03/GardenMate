@@ -120,7 +120,7 @@ namespace SP2026.Business.Services
             var entity = await _imageRepository.GetByIdAsync(id);
             if (entity == null)
             {
-                return;
+                throw new KeyNotFoundException("Entity was not found");
             }
 
             string wwwRootPath = _webHostEnvironment.WebRootPath;
