@@ -12,8 +12,8 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260715082604_User now only has Useranme instead of First+Last name")]
-    partial class UsernowonlyhasUseranmeinsteadofFirstLastname
+    [Migration("20260717125620_CreateDbAndTables")]
+    partial class CreateDbAndTables
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -301,11 +301,13 @@ namespace SP2026.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
                         .WithMany()
                         .HasForeignKey("IdUser")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>
