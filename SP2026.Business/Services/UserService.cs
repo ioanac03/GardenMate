@@ -100,7 +100,7 @@ public class UserService : IUserService
 
         entity.Email = model.Email;
         entity.Username = model.Username;
-        entity.ProfilePicture = model.ProfilePicture;
+        entity.ProfilePicture = model.Picture;
         entity.PasswordHash = model.PasswordHash;
 
         entity.Plants = _plantRepository.Find(p => p.IdUser == id).ToList();

@@ -6,7 +6,7 @@ using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using static SP2026.Infrastructure.Entities.TipEntity;
-
+using SP2026.Infrastructure.Enums;
 namespace SP2026.WebApi.Controllers
 {
     [Route("api/[controller]")]

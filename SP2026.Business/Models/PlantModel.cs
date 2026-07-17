@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using SP2026.Infrastructure.Entities;
-
+using SP2026.Infrastructure.Enums;
 namespace SP2026.Business.Models
 {
     public class PlantModel

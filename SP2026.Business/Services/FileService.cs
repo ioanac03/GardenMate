@@ -57,7 +57,7 @@ namespace SP2026.Business.Services
                 ? value
                 : "application/octet-stream";
 
-            return new FileDownloadResult(filePath, contentType, fileName);
+            return new FileDownloadResult { FilePath = filePath, ContentType = contentType, FileName = fileName };
         }
 
         public async Task<string> UploadAsync(IFormFile file)
