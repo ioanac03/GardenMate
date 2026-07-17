@@ -224,7 +224,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
         //        Created = DateTime.UtcNow.AddDays(-1),
         //        Expires = DateTime.UtcNow.AddDays(-1)
         //    };
-        //    DbContext.RefreshHashTokenEntity.Add(expiredToken);
+        //    DbContext.RefreshHashToken.Add(expiredToken);
         //    await DbContext.SaveChangesAsync();
 
         //    var request = new HttpRequestMessage(HttpMethod.Post, "/api/Auth/refresh");

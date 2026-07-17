@@ -215,7 +215,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
         }
 
         [Fact]
-        public async Task GetById_WithInvalidId_ShouldReturnIntervalServerError()
+        public async Task GetById_WithInvalidId_ShouldReturnNotFound()
         {
             var user = new UserEntity
             {
@@ -306,9 +306,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             var response = await HttpClient.GetAsync($"api/Tip/{id}");
 
-            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+            response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-            var tips = await DbContext.Plants.FindAsync(id);
+            var tips = await DbContext.Tips.FindAsync(id);
             tips.Should().BeNull();
         }
 
@@ -414,14 +414,14 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
         }
 
         [Fact]
-        public async Task Delete_WhenThereIsNoTip_ShouldReturnInternalServerError()
+        public async Task Delete_WhenThereIsNoTip_ShouldReturnNotFound()
         {
 
             var id = Guid.NewGuid();
 
             var response = await HttpClient.DeleteAsync($"api/Tip/{id}");
 
-            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+            response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
             DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
             // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake

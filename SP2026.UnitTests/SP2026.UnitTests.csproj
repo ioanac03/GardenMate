@@ -32,6 +32,7 @@
 
   <ItemGroup>
     <Folder Include="UnitTests\Validators\" />
+    <Folder Include="UnitTests\Validators\" />
   </ItemGroup>
 
 </Project>
