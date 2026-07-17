@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using SP2026.Infrastructure.Entities;
-
+using SP2026.Infrastructure.Enums;
 namespace SP2026.Business.Models
 {
     // Modelul acesta este pentru a nu se afisa ID-ul in JSON, nu complica cu nimic clasele,

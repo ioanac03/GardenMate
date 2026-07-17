@@ -1,6 +1,6 @@
 ﻿using SP2026.Infrastructure.Entities;
 using static SP2026.Infrastructure.Entities.UserEntity;
-
+using SP2026.Infrastructure.Enums;
 namespace SP2026.Business.Models
 {
     public class UserModel
@@ -9,7 +9,7 @@ namespace SP2026.Business.Models
         public required string Email { get; set; }
         public required string PasswordHash { get; set; }
 
-        public PrPictures ProfilePicture = PrPictures.Poza1;
+        public ProfilePictures ProfilePicture;
 
         public required string Username { get; set; }
 

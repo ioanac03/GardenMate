@@ -6,7 +6,7 @@ using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using static SP2026.Infrastructure.Entities.TipEntity;
-
+using SP2026.Infrastructure.Enums;
 namespace SP2026.Business.Services;
 
 public class TipService : ITipService
@@ -39,7 +39,7 @@ public class TipService : ITipService
         var result = tips.Select(tip => new TipWithPlantModel
         {
             Id = tip.Id,
-            IdUser = tip.IdUser,
+            IdUser = tip.IdUser,            
             IdImage = tip.IdImage,
             IdPlant = tip.IdPlant,
             Title = tip.Title,

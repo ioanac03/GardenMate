@@ -36,12 +36,6 @@ namespace SP2026.Business.Services
 
         public async Task<AuthResponseModel?> Register(RegisterRequestModel request)
         {
-            var existingUser = _userRepository.Find(u => u.Email == request.Email).FirstOrDefault();
-            if (existingUser != null)
-            {
-                return null;
-            }
-
             var validationResult = await _validator.ValidateAsync(request);
 
             if (!validationResult.IsValid)
@@ -49,11 +43,17 @@ namespace SP2026.Business.Services
                 throw new ValidationException(validationResult.Errors);
             }
 
+            var existingUser = _userRepository.Find(u => u.Email == request.Email).FirstOrDefault();
+            if (existingUser != null)
+            {
+                return null;
+            }
+
             var user = new UserEntity
             {
                 Email = request.Email,
                 PasswordHash = GetHash(request.Password),
-                ProfilePicture = request.ProfilePicture,
+                ProfilePicture = request.Picture,
                 Username = request.Username,
                 Plants = new List<PlantEntity>(),
                 Images = new List<ImageEntity>(),

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using SP2026.Infrastructure.Entities;
 using static SP2026.Infrastructure.Entities.TipEntity;
+using SP2026.Infrastructure.Enums;
 namespace SP2026.Infrastructure.Repositories.Interfaces
 {
     public interface ITipRepository : IRepository<TipEntity>

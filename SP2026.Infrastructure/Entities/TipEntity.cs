@@ -1,29 +1,11 @@
 using System.ComponentModel.DataAnnotations.Schema;
-
+using SP2026.Infrastructure.Enums;
 namespace SP2026.Infrastructure.Entities
 {
     public class TipEntity : BaseEntity
     {
         // Daca las gol blocul de la Enum-uri se va alege automat prima optiune
-        public enum CategoryType
-        {
-            Watering,
-            Fertilizing,
-            Pruning,
-            Repotting,
-            PestControl,
-            GeneralCare
-        }
-        public enum SeasonType
-        {
-            Spring,
-            Summer,
-            Autumn,
-            Winter
-        }
 
-
-        [ForeignKey(nameof(IdUser))]
         public required Guid IdUser { get; set; }
         public Guid? IdImage { get; set; }
         public required Guid IdPlant { get; set; }

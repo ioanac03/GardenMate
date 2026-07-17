@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using SP2026.Infrastructure.Entities;
+﻿using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Enums;
+
 namespace SP2026.Business.Models
 {
     public class TipWithPlantModel
     {
         public Guid Id { get; set; }
 
+        
         public Guid IdUser { get; set; }
 
         public Guid? IdImage { get; set; }
@@ -16,11 +16,11 @@ namespace SP2026.Business.Models
 
         public required string Title { get; set; }
 
-        public TipEntity.CategoryType Category { get; set; }
+        public CategoryType Category { get; set; }
 
         public DateOnly Date { get; set; }
 
-        public TipEntity.SeasonType Season { get; set; }
+        public SeasonType Season { get; set; }
 
         public required string Instructions { get; set; }
 
@@ -32,7 +32,7 @@ namespace SP2026.Business.Models
 
         public required PlantModel Plant { get; set; }
 
-        public List<CommentModel> Comments { get; set; } = [];
+        public List<CommentModel> Comments { get; set; } 
 
     }
 }
