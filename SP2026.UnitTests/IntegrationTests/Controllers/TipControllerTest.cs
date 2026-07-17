@@ -167,7 +167,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             var idImage = image.Id;
 
-            var tip1 = new TipEntity
+            var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
                 IdUser = idUser,
@@ -183,35 +183,17 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 CommonMistakes = "Overwatering"
             };
 
-            var tip2 = new TipEntity
-            {
-                Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
-                Title = "How to fight bugs",
-                Category = CategoryType.Watering,
-                Date = new DateOnly(2026, 7, 4),
-                Season = SeasonType.Summer,
-                Instructions = "Water daily",
-                Tools = "Watering can",
-                BestTiming = "Morning",
-                CommonMistakes = "Overwatering"
-            };
-
-            DbContext.Tips.Add(tip1);
-            await DbContext.SaveChangesAsync();
-            DbContext.Tips.Add(tip2);
+            DbContext.Tips.Add(tip);
             await DbContext.SaveChangesAsync();
 
-            var id = tip1.Id;
+            var id = tip.Id;
 
             var response = await HttpClient.GetAsync($"api/Tip/{id}");
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var tips = await DbContext.Tips.FindAsync(id);
-            tips.Should().NotBeNull();
+            var tipToBeFound = await DbContext.Tips.FindAsync(id);
+            tipToBeFound.Should().NotBeNull();
         }
 
         [Fact]
@@ -265,7 +247,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             var idImage = image.Id;
 
-            var tip1 = new TipEntity
+            var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
                 IdUser = idUser,
@@ -281,25 +263,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 CommonMistakes = "Overwatering"
             };
 
-            var tip2 = new TipEntity
-            {
-                Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
-                Title = "How to fight bugs",
-                Category = CategoryType.Watering,
-                Date = new DateOnly(2026, 7, 4),
-                Season = SeasonType.Summer,
-                Instructions = "Water daily",
-                Tools = "Watering can",
-                BestTiming = "Morning",
-                CommonMistakes = "Overwatering"
-            };
-
-            DbContext.Tips.Add(tip1);
-            await DbContext.SaveChangesAsync();
-            DbContext.Tips.Add(tip2);
+            DbContext.Tips.Add(tip);
             await DbContext.SaveChangesAsync();
 
             var id = Guid.NewGuid();
@@ -308,8 +272,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-            var tips = await DbContext.Tips.FindAsync(id);
-            tips.Should().BeNull();
+            var tipToBeFound = await DbContext.Tips.FindAsync(id);
+            tipToBeFound.Should().BeNull();
         }
 
         [Fact]
@@ -363,7 +327,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             var idImage = image.Id;
 
-            var tip1 = new TipEntity
+            var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
                 IdUser = idUser,
@@ -379,28 +343,10 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 CommonMistakes = "Overwatering"
             };
 
-            var tip2 = new TipEntity
-            {
-                Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
-                Title = "How to fight bugs",
-                Category = CategoryType.Watering,
-                Date = new DateOnly(2026, 7, 4),
-                Season = SeasonType.Summer,
-                Instructions = "Water daily",
-                Tools = "Watering can",
-                BestTiming = "Morning",
-                CommonMistakes = "Overwatering"
-            };
-
-            DbContext.Tips.Add(tip1);
-            await DbContext.SaveChangesAsync();
-            DbContext.Tips.Add(tip2);
+            DbContext.Tips.Add(tip);
             await DbContext.SaveChangesAsync();
 
-            var id = tip1.Id;
+            var id = tip.Id;
 
             var response = await HttpClient.DeleteAsync($"api/Tip/{id}");
 
@@ -409,8 +355,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
             // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
 
-            var tips = await DbContext.Tips.FindAsync(id);
-            tips.Should().BeNull();
+            var tipToBeFound = await DbContext.Tips.FindAsync(id);
+            tipToBeFound.Should().BeNull();
         }
 
         [Fact]
@@ -478,7 +424,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             var idImage = image.Id;
 
-            var tip1 = new TipEntity
+            var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
                 IdUser = idUser,
@@ -494,28 +440,10 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 CommonMistakes = "Overwatering"
             };
 
-            var tip2 = new TipEntity
-            {
-                Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
-                Title = "How to fight bugs",
-                Category = CategoryType.Watering,
-                Date = new DateOnly(2026, 7, 4),
-                Season = SeasonType.Summer,
-                Instructions = "Water daily",
-                Tools = "Watering can",
-                BestTiming = "Morning",
-                CommonMistakes = "Overwatering"
-            };
-
-            DbContext.Tips.Add(tip1);
-            await DbContext.SaveChangesAsync();
-            DbContext.Tips.Add(tip2);
+            DbContext.Tips.Add(tip);
             await DbContext.SaveChangesAsync();
 
-            var id = tip1.Id;
+            var id = tip.Id;
 
             var model = new TipCreateModel
             {
@@ -536,8 +464,196 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             response.StatusCode.Should().Be(HttpStatusCode.NoContent);
 
-            var tips = await DbContext.Tips.FindAsync(id);
-            tips.Should().NotBeNull();
+            var tipToBeFound = await DbContext.Tips.FindAsync(id);
+            tipToBeFound.Should().NotBeNull();
+        }
+
+        [Fact]
+        public async Task UpdateTipData_WhenThereIsAnInvalidId_ShouldReturnNotFound()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            DbContext.Plants.Add(plant);
+            await DbContext.SaveChangesAsync();
+
+            var idPlant = plant.Id;
+
+            var image = new ImageEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdPlant = idPlant,
+                FilePath = "/uploads/images/cactus1.jpg",
+                ContentType = "image/jpeg",
+                FileName = "cactus1.jpg",
+                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
+            };
+
+            DbContext.Images.Add(image);
+            await DbContext.SaveChangesAsync();
+
+            var idImage = image.Id;
+
+            var tip = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to water your tomatoes",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
+
+            DbContext.Tips.Add(tip);
+            await DbContext.SaveChangesAsync();
+
+            var model = new TipCreateModel
+            {
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "What to do when raining",
+                Category = CategoryType.GeneralCare,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Autumn,
+                Instructions = "Bring the plant indoors",
+                Tools = "",
+                BestTiming = "Morning",
+                CommonMistakes = ""
+            };
+
+            var id = Guid.NewGuid();
+
+            var response = await HttpClient.PutAsJsonAsync($"api/Tip/{id}", model);
+
+            response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+
+            var tipToBeFound = await DbContext.Tips.FindAsync(id);
+            tipToBeFound.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task UpdateTipData_WhenValidationFailed_ShouldReturnBadRequest()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            DbContext.Plants.Add(plant);
+            await DbContext.SaveChangesAsync();
+
+            var idPlant = plant.Id;
+
+            var image = new ImageEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdPlant = idPlant,
+                FilePath = "/uploads/images/cactus1.jpg",
+                ContentType = "image/jpeg",
+                FileName = "cactus1.jpg",
+                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
+            };
+
+            DbContext.Images.Add(image);
+            await DbContext.SaveChangesAsync();
+
+            var idImage = image.Id;
+
+            var tip = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "How to water your tomatoes",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
+
+            DbContext.Tips.Add(tip);
+            await DbContext.SaveChangesAsync();
+
+            var model = new TipCreateModel
+            {
+                IdUser = idUser,
+                IdImage = idImage,
+                IdPlant = idPlant,
+                Title = "",
+                Category = CategoryType.GeneralCare,
+                Date = new DateOnly(2027, 7, 4),
+                Season = SeasonType.Autumn,
+                Instructions = "Bring the plant indoors",
+                Tools = "",
+                BestTiming = "Morning",
+                CommonMistakes = ""
+            };
+
+            var id = tip.Id;
+
+            var response = await HttpClient.PutAsJsonAsync($"api/Tip/{id}", model);
+
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+
         }
     }
 }

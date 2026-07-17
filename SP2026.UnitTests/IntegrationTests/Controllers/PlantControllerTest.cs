@@ -90,7 +90,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             var idUser = user.Id;
 
-            var plant1 = new PlantEntity
+            var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
                 IdUser = idUser,
@@ -104,17 +104,17 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Difficulty = 0
             };
 
-            DbContext.Plants.Add(plant1);
+            DbContext.Plants.Add(plant);
             await DbContext.SaveChangesAsync();
 
-            var id = plant1.Id;
+            var id = plant.Id;
 
             var response = await HttpClient.GetAsync($"api/Plant/{id}");
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var plants = await DbContext.Plants.FindAsync(id);
-            plants.Should().NotBeNull();
+            var plantToBeFound = await DbContext.Plants.FindAsync(id);
+            plantToBeFound.Should().NotBeNull();
         }
 
         [Fact]
@@ -133,7 +133,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             var idUser = user.Id;
 
-            var plant1 = new PlantEntity
+            var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
                 IdUser = idUser,
@@ -147,7 +147,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Difficulty = 0
             };
 
-            DbContext.Plants.Add(plant1);
+            DbContext.Plants.Add(plant);
             await DbContext.SaveChangesAsync();
 
             var id = Guid.NewGuid();
@@ -156,8 +156,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-            var plants = await DbContext.Plants.FindAsync(id);
-            plants.Should().BeNull();
+            var plantToBeFound = await DbContext.Plants.FindAsync(id);
+            plantToBeFound.Should().BeNull();
         }
 
         [Fact]
@@ -176,7 +176,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             var idUser = user.Id;
 
-            var plant1 = new PlantEntity
+            var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
                 IdUser = idUser,
@@ -190,10 +190,10 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Difficulty = 0
             };
 
-            DbContext.Plants.Add(plant1);
+            DbContext.Plants.Add(plant);
             await DbContext.SaveChangesAsync();
 
-            var id = plant1.Id;
+            var id = plant.Id;
 
             var response = await HttpClient.DeleteAsync($"api/Plant/{id}");
 
@@ -202,8 +202,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
             // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
 
-            var plants = await DbContext.Plants.FindAsync(id);
-            plants.Should().BeNull();
+            var plantToBeFound = await DbContext.Plants.FindAsync(id);
+            plantToBeFound.Should().BeNull();
         }
 
         [Fact]
@@ -236,7 +236,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             var idUser = user.Id;
 
-            var plant1 = new PlantEntity
+            var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
                 IdUser = idUser,
@@ -250,7 +250,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Difficulty = 0
             };
 
-            DbContext.Plants.Add(plant1);
+            DbContext.Plants.Add(plant);
             await DbContext.SaveChangesAsync();
 
             var model = new PlantCreateModel
@@ -266,14 +266,124 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Difficulty = Difficulty.Easy
             };
 
-            var id = plant1.Id;
+            var id = plant.Id;
 
             var response = await HttpClient.PutAsJsonAsync($"api/Plant/{id}", model);
 
             response.StatusCode.Should().Be(HttpStatusCode.NoContent);
 
-            var plants = await DbContext.Plants.FindAsync(id);
-            plants.Should().NotBeNull();
+            var plantToBeFound = await DbContext.Plants.FindAsync(id);
+            plantToBeFound.Should().NotBeNull();
+        }
+
+        [Fact]
+        public async Task UpdatePlantData_WhenThereIsAnInvalidId_ShouldReturnNotFound()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            DbContext.Plants.Add(plant);
+            await DbContext.SaveChangesAsync();
+
+            var model = new PlantCreateModel
+            {
+                IdUser = idUser,
+                Name = "Wildflower321",
+                SoilType = SoilType.Loam,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 35,
+                WaterFrequency = Water.FourTimesAWeek,
+                Location = PlantLocation.Outdoor,
+                PlantType = PlantType.Flower,
+                Difficulty = Difficulty.Easy
+            };
+
+            var id = Guid.NewGuid();
+
+            var response = await HttpClient.PutAsJsonAsync($"api/Plant/{id}", model);
+
+            response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+
+            var plantToBeFound = await DbContext.Plants.FindAsync(id);
+            plantToBeFound.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task UpdatePlantData_WhenValidationFailed_ShouldReturnBadRequest()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var idUser = user.Id;
+
+            var plant = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                IdUser = idUser,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            DbContext.Plants.Add(plant);
+            await DbContext.SaveChangesAsync();
+
+            var model = new PlantCreateModel
+            {
+                IdUser = idUser,
+                Name = "Wildflower321",
+                SoilType = SoilType.Loam,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 5000000,
+                WaterFrequency = Water.FourTimesAWeek,
+                Location = PlantLocation.Outdoor,
+                PlantType = PlantType.Flower,
+                Difficulty = Difficulty.Easy
+            };
+
+            var id = plant.Id;
+
+            var response = await HttpClient.PutAsJsonAsync($"api/Plant/{id}", model);
+
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+
         }
     }
 }

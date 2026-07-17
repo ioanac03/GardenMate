@@ -126,8 +126,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var images = await DbContext.Images.FindAsync(id);
-            images.Should().NotBeNull();
+            var imageToBeFound = await DbContext.Images.FindAsync(id);
+            imageToBeFound.Should().NotBeNull();
         }
 
         [Fact]
@@ -182,8 +182,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-            var images = await DbContext.Images.FindAsync(id);
-            images.Should().BeNull();
+            var imageToBeFound = await DbContext.Images.FindAsync(id);
+            imageToBeFound.Should().BeNull();
         }
 
         [Fact]
@@ -244,8 +244,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
             // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
 
-            var images = await DbContext.Images.FindAsync(id);
-            images.Should().BeNull();
+            var imageToBeFound = await DbContext.Images.FindAsync(id);
+            imageToBeFound.Should().BeNull();
         }
 
         [Fact]

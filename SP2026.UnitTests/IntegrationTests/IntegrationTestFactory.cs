@@ -84,68 +84,6 @@ namespace SP2026.UnitTests.IntegrationTests
         public async Task ResetDatabaseAsync()
         {
             await _respawner.ResetAsync(_dbConnection);
-
-            // Daca introduc acest cod atunci pentru fiecare test voi avea aceste date fara sa le mai introduc eu in teste manual
-
-
-            //using (var scope = Services.CreateScope())
-            //{
-            //    var dbContext = scope.ServiceProvider.GetRequiredService<MyDbContext>();
-
-            //    if (!dbContext.Users.Any())
-            //    {
-            //        var seedUser = new UserEntity
-            //        {
-            //            Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
-            //            Email = "test@test.com",
-            //            PasswordHash = "hash123",
-            //            Username = "Lynx"
-            //        };
-            //        dbContext.Users.Add(seedUser);
-
-            //        var seedPlant = new PlantEntity
-            //        {
-            //            Id = Guid.Parse("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
-            //            IdUser = seedUser.Id,
-            //            Name = "Test Planta",
-            //            SoilType = 0,
-            //            PlantType = 0,
-            //            PlantingDate = new DateOnly(2026, 7, 4),
-            //            TempMax = 20.0,
-            //            WaterFrequency = 0,
-            //            Difficulty = 0,
-            //            Location = 0
-            //        };
-            //        dbContext.Plants.Add(seedPlant);
-
-            //        var seedTip = new TipEntity
-            //        {
-            //            Id = Guid.Parse("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
-            //            IdUser = seedUser.Id,
-            //            IdPlant = seedPlant.Id,
-            //            Title = "How to water your tomatoes",
-            //            Category = CategoryType.Watering,
-            //            Date = new DateOnly(2026, 7, 4),
-            //            Season = SeasonType.Summer,
-            //            Instructions = "Water daily",
-            //            Tools = "Watering can",
-            //            BestTiming = "Morning",
-            //            CommonMistakes = "Overwatering"
-            //        };
-            //        dbContext.Tips.Add(seedTip);
-
-            //        dbContext.Comments.Add(new CommentEntity
-            //        {
-            //            Id = Guid.Parse("cd99c6f3-e16f-47ae-a8b1-8756568b2d68"),
-            //            IdTip = seedTip.Id,
-            //            IdUser = seedUser.Id,
-            //            Date = new DateOnly(2026, 7, 3),
-            //            Description = "This is a test comment."
-            //        });
-
-            //        await dbContext.SaveChangesAsync();
-            //    }
-            //}
         }
 
         public new async Task DisposeAsync()

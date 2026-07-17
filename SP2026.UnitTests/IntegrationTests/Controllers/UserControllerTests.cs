@@ -53,8 +53,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var users = await DbContext.Users.FindAsync(id);
-            users.Should().NotBeNull();
+            var userToBeFound = await DbContext.Users.FindAsync(id);
+            userToBeFound.Should().NotBeNull();
         }
 
         [Fact]
@@ -77,8 +77,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-            var users = await DbContext.Users.FindAsync(id);
-            users.Should().BeNull();
+            var userToBeFound = await DbContext.Users.FindAsync(id);
+            userToBeFound.Should().BeNull();
         }
 
         [Fact]
@@ -104,8 +104,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
             // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
 
-            var users = await DbContext.Users.FindAsync(id);
-            users.Should().BeNull();
+            var userToBeFound = await DbContext.Users.FindAsync(id);
+            userToBeFound.Should().BeNull();
         }
 
         [Fact]
@@ -149,13 +149,67 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             response.StatusCode.Should().Be(HttpStatusCode.NoContent);
 
-            var users = await DbContext.Users.FindAsync(id);
-            users.Should().NotBeNull();
+            var userToBeFound = await DbContext.Users.FindAsync(id);
+            userToBeFound.Should().NotBeNull();
         }
 
         [Fact]
-        public async Task UpdateUserData_WhenThereIsAnInvalidId_ShouldReturnNoContentNotFound()
+        public async Task UpdateUserData_WhenThereIsAnInvalidId_ShouldReturnNotFound()
         {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Test",
+                Email = "ceva@gmail.com",
+                PasswordHash = "test"
+            };
+
+            var model = new UserCreateModel
+            {
+                Email = "emailNou@gmail.com",
+                Username = "Undertale",
+                PasswordHash = "AmSchimbatParola"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var id = Guid.NewGuid();
+
+            var response = await HttpClient.PutAsJsonAsync($"api/User/{id}", model);
+
+            response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+
+            var userToBeFound = await DbContext.Users.FindAsync(id);
+            userToBeFound.Should().BeNull();
+        }
+
+        [Fact]
+        public async Task UpdateUserData_WhenValidationFailed_ShouldReturnBadRequest()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Test",
+                Email = "ceva@gmail.com",
+                PasswordHash = "test"
+            };
+
+            var model = new UserCreateModel
+            {
+                Email = "emailNougmail.com",
+                Username = "Undertale",
+                PasswordHash = "AmSchimbatParola"
+            };
+
+            DbContext.Users.Add(user);
+            await DbContext.SaveChangesAsync();
+
+            var id = user.Id;
+
+            var response = await HttpClient.PutAsJsonAsync($"api/User/{id}", model);
+
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
         }
     }
