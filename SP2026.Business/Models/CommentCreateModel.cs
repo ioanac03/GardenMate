@@ -9,6 +9,7 @@ namespace SP2026.Business.Models
         public required string Description { get; set; }
         public DateOnly Date { get; set; }
 
-        public UserModel User { get; set; }
+        //to get all the info about the user
+        public UserModel? User { get; set; }
     }
 }

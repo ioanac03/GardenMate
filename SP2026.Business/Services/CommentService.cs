@@ -1,4 +1,8 @@
-﻿using FluentValidation;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Xml.Linq;
+using FluentValidation;
 using Mapster;
 using Microsoft.AspNetCore.Http.HttpResults;
 using SP2026.Business.Models;
@@ -6,9 +10,6 @@ using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories;
 using SP2026.Infrastructure.Repositories.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SP2026.Business.Services
 {
@@ -27,18 +28,70 @@ namespace SP2026.Business.Services
         }
         public async Task<IEnumerable<CommentModel>> GetAll()
         {
-            var entites = await _repository.GetAllAsync();
-            return entites.Adapt<IEnumerable<CommentModel>>();
+            var comments = await _repository.GetAllAsync();
+
+            var results = new List<CommentModel>();
+
+            foreach (var comment in comments)
+            {
+                var entity = await _userRepository.GetByIdAsync(comment.IdUser);
+
+                //when i want to see the user owner of a comment i do not need to see his plants, images and tips
+                var model = new UserModel
+                {
+                    Id = entity.Id,
+                    Email = entity.Email,
+                    PasswordHash = null,
+                    ProfilePicture = entity.ProfilePicture,
+                    Username = entity.Username,
+                    Plants = null,
+                    Images = null,
+                    Tips = null
+                };
+                results.Add(new CommentModel
+                {
+                    Id = comment.Id,
+                    IdUser = comment.IdUser,
+                    IdTip = comment.IdTip,
+                    Description = comment.Description,
+                    Date = comment.Date,
+                    User = model
+                });
+            }
+            return results;
         }
 
         public async Task<CommentModel> GetById(Guid id)
         {
-            var entity = await _repository.GetByIdAsync(id);
-            if (entity == null)
+            var comment = await _repository.GetByIdAsync(id);
+            if (comment == null)
             {
                 throw new KeyNotFoundException("Entity not found");
             }
-            return entity.Adapt<CommentModel>();
+
+            var entity = await _userRepository.GetByIdAsync(comment.IdUser);
+
+            var model = new UserModel
+            {
+                Id = entity.Id,
+                Email = entity.Email,
+                PasswordHash = null,
+                ProfilePicture = entity.ProfilePicture,
+                Username = entity.Username,
+                Plants = null,
+                Images = null,
+                Tips = null
+            };
+
+            return new CommentModel
+            {
+                Id = comment.Id,
+                IdUser = comment.IdUser,
+                IdTip = comment.IdTip,
+                Description = comment.Description,
+                Date = comment.Date,
+                User = model
+            };
         }
 
         public async Task Create(CommentCreateModel model)
