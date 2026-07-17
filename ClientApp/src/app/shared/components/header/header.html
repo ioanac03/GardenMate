@@ -1,0 +1,57 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="hamburger" (click)="toggleSidebar()">&#9776;</button>
+    <span class="logo-circle"><img src="floareicon.ico" alt="logo" /></span>
+    <span class="brand">
+      <span class="brand-garden">Garden</span>
+      <span class="brand-mate">Mate</span>
+    </span>
+  </div>
+
+  <div class="topbar-right">
+    <ng-container *ngIf="!authService.isLoggedIn(); else loggedInTpl">
+      <a href="#login-form" class="login-btn">
+        <span class="login-arrow">&#8594;]</span> Login
+      </a>
+      <a routerLink="/register" class="register-btn">
+        <span class="icon">&#9998;</span> Register
+      </a>
+    </ng-container>
+
+    <ng-template #loggedInTpl>
+      <button class="user-chip" [matMenuTriggerFor]="userMenu">
+        <span class="user-avatar"></span> {{ authService.username() }}
+        <span class="chevron">&#9662;</span>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </ng-template>
+  </div>
+</header>
+
+<div
+  class="sidebar-overlay"
+  [class.open]="sidebarOpen"
+  (click)="toggleSidebar()"
+></div>
+
+<aside class="sidebar" [class.open]="sidebarOpen">
+  <div class="sidebar-head">
+    <p class="nav-title">Navigation</p>
+    <button class="close-btn" (click)="toggleSidebar()">&times;</button>
+  </div>
+
+  <ng-container *ngIf="authService.isLoggedIn()">
+    <a class="nav-item nav-home" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeSidebar()">&#8962; Home</a>
+    <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" (click)="closeSidebar()">Dashboard</a>
+    <a class="nav-item" routerLink="/tips" routerLinkActive="active" (click)="closeSidebar()">Tips</a>
+    <a class="nav-item" routerLink="/my-account" routerLinkActive="active" (click)="closeSidebar()">My Garden</a>
+  </ng-container>
+
+  <a class="nav-item" routerLink="/about" routerLinkActive="active" (click)="closeSidebar()">About us</a>
+  <a class="nav-item" href="#contact" (click)="closeSidebar()">Contact us</a>
+</aside>

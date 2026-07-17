@@ -3,6 +3,7 @@ import { Injectable, computed, signal } from '@angular/core';
 import { tap } from 'rxjs';
 import { AuthResponseModel } from '../app/models/auth-response.interface';
 import { LoginRequestModel } from '../app/models/login-request.interface';
+import { RegisterRequestModel } from '../app/models';
 
 @Injectable({
   providedIn: 'root'
@@ -29,16 +30,16 @@ export class AuthService {
   // withCredentials: true is required so the browser accepts the refreshToken cookie
   // that the API sets in the response (Set-Cookie header).
   login(loginRequestModel: LoginRequestModel) {
-    return this.http.post<AuthResponseModel>(`${this.apiUrl}/login`, { loginRequestModel}, { withCredentials: true }).pipe(
-      tap(response => this.storeToken(response.AccessToken))
+    return this.http.post<AuthResponseModel>(`${this.apiUrl}/login`,  loginRequestModel, { withCredentials: true }).pipe(
+      tap(response => this.storeToken(response.accessToken))
     );
   }
 
   // POST /register — create an account and immediately log in with the returned token.
   // withCredentials: true is needed here for the same reason as login.
-  register(loginRequestModel: LoginRequestModel) {
-    return this.http.post<AuthResponseModel>(`${this.apiUrl}/register`, { loginRequestModel }, { withCredentials: true }).pipe(
-      tap(response => this.storeToken(response.AccessToken))
+  register(registerRequestModel: RegisterRequestModel) {
+    return this.http.post<AuthResponseModel>(`${this.apiUrl}/register`,  registerRequestModel , { withCredentials: true }).pipe(
+      tap(response => this.storeToken(response.accessToken))
     );
   }
 
@@ -78,16 +79,19 @@ export class AuthService {
     }
 
     try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
+      const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(atob(base64));
+      
 
       return (
         payload['unique_name'] ??
         payload['name'] ??
         payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] ??
+        payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname']??
         null
       );
-    } catch {
-      return null;
+    } catch  {
+        return null;
     }
   }
 

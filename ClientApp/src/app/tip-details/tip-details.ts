@@ -5,7 +5,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
-import { RouterLink, Router } from '@angular/router';
+import {  Router } from '@angular/router';
+import { HeaderComponent } from '../shared/components/header/header';
 
 export interface Plant {
   id: string;
@@ -49,7 +50,7 @@ export interface UserTip {
 
 @Component({
   selector: 'app-tip-details',
-  imports: [RouterLink,CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
   templateUrl: './tip-details.html',
   styleUrl: './tip-details.scss',
 })
@@ -101,15 +102,7 @@ constructor(private route: ActivatedRoute, private router: Router) {}
     // apoi faci fetch la datele complete pe baza acestui id
   }
 
-  sidebarOpen = false;
-  toggleSidebar(): void {
-    this.sidebarOpen = !this.sidebarOpen;
-  }
 
- 
-  logout(): void {
-    this.router.navigate(['/']);
-  }
   editTip(): void {
     // TODO: navigare către pagina de edit
   }
