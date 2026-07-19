@@ -51,6 +51,15 @@ export class AuthService {
       tap(() => this.clearToken())
     );
   }
+  
+  refreshToken() {
+    return this.http.post<AuthResponseModel>(`${this.apiUrl}/refresh`, {}, { withCredentials: true }).pipe(
+      tap(response => {
+      
+        this.storeToken(response.accessToken);
+      })
+    );
+  }
 
   // Returns the stored JWT or null if the user is not logged in.
   getToken(): string | null {
@@ -64,7 +73,7 @@ export class AuthService {
   }
 
   // Remove the token and clear the username signal.
-  private clearToken(): void {
+  clearToken(): void {
     localStorage.removeItem(this.tokenKey);
     this._username.set(null);
   }
