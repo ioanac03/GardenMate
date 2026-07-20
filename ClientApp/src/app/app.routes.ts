@@ -6,6 +6,9 @@ import { TipsComponent } from './tips/tips';
 import { CreateTip } from './create-tip/create-tip';
 import { MyAccountComponent } from './my-account/my-account';
 import { Register } from './register/register';
+import { Community } from './community/community';
+  
+
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -15,5 +18,6 @@ export const routes: Routes = [
   { path: 'create-tip', component:CreateTip},
   { path: 'my-account', component: MyAccountComponent },
   { path: 'register', component: Register },
+  {path: 'community', component: Community},
   { path: '**', redirectTo: '' },
 ];
