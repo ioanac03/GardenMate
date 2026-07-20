@@ -4,7 +4,7 @@ import { RouterLink,Router  } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-
+import { HeaderComponent } from '../shared/components/header/header';
 
 
 interface PremadeTip {
@@ -15,6 +15,7 @@ interface PremadeTip {
 }
 
 interface UserTip {
+  id:number
   username: string;
   title: string;
   category: string;
@@ -24,22 +25,15 @@ interface UserTip {
 @Component({
   selector: 'app-tips',
   standalone: true,
-  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule ], 
+  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule , HeaderComponent], 
   templateUrl: './tips.html',
   styleUrls: ['./tips.scss'],
 })
 export class TipsComponent  {
-  sidebarOpen = false;
-  isAuthenticated = true;
-  username = 'Username';
+
   constructor(private router: Router) {}
   
 
-  logout(): void {
-    this.router.navigate(['/']);
-  }
-  
-  
 
   premadeTips: PremadeTip[] = [
     { theme: 'Watering', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80', tip: 'Water your plants early in the morning to reduce evaporation and prevent fungal growth.', flipped: false },
@@ -55,8 +49,8 @@ export class TipsComponent  {
   ];
 
   userTips: UserTip[] = [
-    { username: 'Ana Popescu', title: 'How I saved my tomatoes', category: 'Vegetables', image: 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=800&q=80' },
-    { username: 'Mihai Ionescu', title: 'Rose care in summer', category: 'Flowers', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80' },
+    { id:1, username: 'Ana Popescu', title: 'How I saved my tomatoes', category: 'Vegetables', image: 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=800&q=80' },
+    { id:2,username: 'Mihai Ionescu', title: 'Rose care in summer', category: 'Flowers', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80' },
   ];
   isPaused = false;
 
@@ -69,10 +63,8 @@ export class TipsComponent  {
   }
 
 
-  toggleSidebar(): void {
-    this.sidebarOpen = !this.sidebarOpen;
-  }
-   addTip(): void {
+
+    addTip(): void {
    
     this.router.navigate(['/create-tip']);
   }

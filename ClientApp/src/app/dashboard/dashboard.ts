@@ -1,9 +1,12 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink,Router  } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '../../services/auth.service';
+import { HeaderComponent } from '../shared/components/header/header';
+
 
 
 
@@ -20,7 +23,7 @@ interface ActionCard {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.scss'],
 })
@@ -28,6 +31,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   sidebarOpen = false;
   isAuthenticated = true;
   username = 'Username';
+  protected readonly authService = inject(AuthService);
   constructor(private router: Router,private cdr: ChangeDetectorRef) {}
 
   actions: ActionCard[] = [

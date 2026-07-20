@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { HeaderComponent } from '../shared/components/header/header';
 // de implemmentat logout dupa ce vedem cum verificam starea utilizatorului (logat/nelogat)
 interface TeamMember {
   name: string;
@@ -12,13 +12,12 @@ interface TeamMember {
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule,RouterLink],
+  imports: [CommonModule,HeaderComponent],
   templateUrl: './about-us.html',
   styleUrls: ['./about-us.scss'],
 })
 export class AboutUs {
-  sidebarOpen = false;
-  isAuthenticated = false;
+
 
   team: TeamMember[] = [
     {
@@ -53,7 +52,5 @@ export class AboutUs {
     },
   ];
 
-  toggleSidebar(): void {
-    this.sidebarOpen = !this.sidebarOpen;
-  }
+ 
 }
