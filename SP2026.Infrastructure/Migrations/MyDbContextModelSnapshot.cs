@@ -47,7 +47,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("Comments", (string)null);
+                    b.ToTable("Comments");
 
                     b.HasData(
                         new
@@ -93,7 +93,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("Images", (string)null);
+                    b.ToTable("Images");
 
                     b.HasData(
                         new
@@ -239,7 +239,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("Tips", (string)null);
+                    b.ToTable("Tips");
 
                     b.HasData(
                         new
@@ -292,17 +292,21 @@ namespace SP2026.Infrastructure.Migrations
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.CommentEntity", b =>
                 {
-                    b.HasOne("SP2026.Infrastructure.Entities.TipEntity", null)
+                    b.HasOne("SP2026.Infrastructure.Entities.TipEntity", "Tip")
                         .WithMany()
                         .HasForeignKey("IdTip")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
                         .WithMany()
                         .HasForeignKey("IdUser")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("Tip");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>

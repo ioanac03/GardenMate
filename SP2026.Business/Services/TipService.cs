@@ -1,12 +1,13 @@
 using FluentValidation;
 using Mapster;
+using SP2026.Business.Mappers;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Enums;
 using SP2026.Infrastructure.Repositories;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using static SP2026.Infrastructure.Entities.TipEntity;
-using SP2026.Infrastructure.Enums;
 namespace SP2026.Business.Services;
 
 public class TipService : ITipService
@@ -39,7 +40,7 @@ public class TipService : ITipService
         var result = tips.Select(tip => new TipWithPlantModel
         {
             Id = tip.Id,
-            IdUser = tip.IdUser,            
+            IdUser = tip.IdUser,
             IdImage = tip.IdImage,
             IdPlant = tip.IdPlant,
             Title = tip.Title,
@@ -64,9 +65,12 @@ public class TipService : ITipService
                 PlantType = tip.Plant.PlantType,
                 Difficulty = tip.Plant.Difficulty
             },
+            // Trebuie adaugate acele c => c.Tip, c => c.User pentru a le transmite in functie
+            // ca sa afiseze id-urile corect, altfel am avea la id-uri 000000
             Comments = _commentRepository
-            .Find(comment => comment.IdTip == tip.Id)
-            .Adapt<List<CommentModel>>()
+            .Find(comment => comment.Tip.Id == tip.Id, c => c.Tip, c => c.User)
+              .Select(CommentMapper.ToModel)
+              .ToList()
         }).ToList();
 
         return result.AsQueryable();
@@ -117,7 +121,7 @@ public class TipService : ITipService
             },
 
             Comments = _commentRepository
-                .Find(comment => comment.IdTip == tip.Id)
+                .Find(comment => comment.Tip.Id == tip.Id)
                 .Adapt<List<CommentModel>>()
         };
     }
@@ -353,7 +357,7 @@ public class TipService : ITipService
             throw new KeyNotFoundException("Entity not found");
         }
 
-        var comments = _commentRepository.Find(c => c.IdTip == id).ToList();
+        var comments = _commentRepository.Find(c => c.Tip.Id == id).ToList();
         foreach (var comment in comments)
         {
             _commentRepository.Remove(comment);

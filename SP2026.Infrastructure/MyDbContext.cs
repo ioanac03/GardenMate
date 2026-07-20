@@ -58,15 +58,15 @@ public class MyDbContext : DbContext
             .OnDelete(DeleteBehavior.NoAction);
 
         builder.Entity<CommentEntity>()
-            .HasOne<TipEntity>()
-            .WithMany()
-            .HasForeignKey(c => c.IdTip)
-            .OnDelete(DeleteBehavior.Cascade);
+          .HasOne(c => c.Tip)
+          .WithMany()
+          .HasForeignKey("IdTip")
+          .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<CommentEntity>()
-            .HasOne<UserEntity>()
+            .HasOne(c => c.User)
             .WithMany()
-            .HasForeignKey(c => c.IdUser)
+            .HasForeignKey("IdUser")
             .OnDelete(DeleteBehavior.NoAction);
 
         // A user can have multiple refresh tokens over time
@@ -126,7 +126,7 @@ public class MyDbContext : DbContext
             CommonMistakes = "Overwatering"
         });
 
-        builder.Entity<CommentEntity>().HasData(new CommentEntity
+        builder.Entity<CommentEntity>().HasData(new
         {
             Id = Guid.Parse("cd99c6f3-e16f-47ae-a8b1-8756568b2d68"),
             IdTip = Guid.Parse("a1b2c3d4-e5f6-4789-a123-456789abcdef"),

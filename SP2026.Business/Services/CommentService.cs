@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Mapster;
 using Microsoft.AspNetCore.Http.HttpResults;
+using SP2026.Business.Mappers;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
@@ -14,31 +15,35 @@ namespace SP2026.Business.Services
 {
     public class CommentService : ICommentService
     {
-        private readonly IRepository<CommentEntity> _repository;
+        private readonly ICommentRepository _repository;
         private readonly IRepository<UserEntity> _userRepository;
         private readonly IRepository<TipEntity> _tipRepository;
         private readonly IValidator<CommentCreateModel> _validator;
-        public CommentService(IRepository<CommentEntity> repository, IRepository<UserEntity> userRepository, IRepository<TipEntity> tipRepository, IValidator<CommentCreateModel> validator)
+        public CommentService(ICommentRepository repository, IRepository<UserEntity> userRepository, IRepository<TipEntity> tipRepository, IValidator<CommentCreateModel> validator)
         {
             _repository = repository;
             _userRepository = userRepository;
             _tipRepository = tipRepository;
             _validator = validator;
         }
+
         public async Task<IEnumerable<CommentModel>> GetAll()
         {
-            var entites = await _repository.GetAllAsync();
-            return entites.Adapt<IEnumerable<CommentModel>>();
+            // metoda noua necesara pentru ca nu putem sa folosim GetAll normal
+            // deoarece acum avem obiecte si EFCore incearca sa faca IdTip = Tip
+            // si nu poate, si de aceea ar afisa 0000 la Id
+            var entities = await _repository.GetAllWithDetailsAsync(); 
+            return entities.Select(CommentMapper.ToModel);
         }
-
+            
         public async Task<CommentModel> GetById(Guid id)
         {
-            var entity = await _repository.GetByIdAsync(id);
+            var entity = await _repository.GetByIdWithDetailsAsync(id);
             if (entity == null)
             {
                 throw new KeyNotFoundException("Entity not found");
             }
-            return entity.Adapt<CommentModel>();
+            return CommentMapper.ToModel(entity);
         }
 
         public async Task Create(CommentCreateModel model)
@@ -64,8 +69,8 @@ namespace SP2026.Business.Services
 
             var entity = model.Adapt<CommentEntity>();
             entity.Id = Guid.NewGuid();
-            entity.IdTip = model.IdTip;
-            entity.IdUser = model.IdUser;
+            entity.Tip = tip;
+            entity.User = user;
             entity.Description = model.Description;
             entity.Date = DateOnly.FromDateTime(DateTime.Now);
             _repository.Add(entity);

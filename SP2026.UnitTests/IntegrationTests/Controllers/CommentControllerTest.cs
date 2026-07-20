@@ -89,8 +89,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var comment1 = new CommentEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdTip = idTip,
+                User = user,
+                Tip = tip,
                 Description = "Wow ce frumos",
                 Date = new DateOnly(2026, 1, 2)
             };
@@ -98,8 +98,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var comment2 = new CommentEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdTip = idTip,
+                User = user,
+                Tip = tip,
                 Description = "Nice plant",
                 Date = new DateOnly(2026, 2, 2)
             };
@@ -197,8 +197,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var comment = new CommentEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdTip = idTip,
+                User = user,
+                Tip = tip,
                 Description = "Wow ce frumos",
                 Date = new DateOnly(2026, 1, 2)
             };
@@ -291,8 +291,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var comment = new CommentEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdTip = idTip,
+                User = user,
+                Tip = tip,
                 Description = "Wow ce frumos",
                 Date = new DateOnly(2026, 1, 2)
             };
@@ -385,8 +385,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var comment = new CommentEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdTip = idTip,
+                User = user,
+                Tip = tip,
                 Description = "Wow ce frumos",
                 Date = new DateOnly(2026, 1, 2)
             };
@@ -496,8 +496,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var comment = new CommentEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdTip = idTip,
+                User = user,
+                Tip = tip,
                 Description = "Wow ce frumos",
                 Date = new DateOnly(2026, 1, 2)
             };
@@ -598,8 +598,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var comment = new CommentEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdTip = idTip,
+                User = user,
+                Tip = tip,
                 Description = "Wow ce frumos",
                 Date = new DateOnly(2026, 1, 2)
             };
@@ -700,8 +700,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var comment = new CommentEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdTip = idTip,
+                User = user,
+                Tip = tip,
                 Description = "Wow ce frumos",
                 Date = new DateOnly(2026, 1, 2)
             };
