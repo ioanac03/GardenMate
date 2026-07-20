@@ -3,12 +3,12 @@ import { ImageModel } from './image.interface';
 import { TipModel } from './tip.interface';
 
 export interface UserModel {
-    Id: string;
-    Email: string;
-    PasswordHash: string;
-    ProfilePicture?: number;
-    Username: string;
-    Plants?: PlantModel[] | null;
-    Images?: ImageModel[] | null;
-    Tips?: TipModel[] | null;
+    id: string;
+    email: string;
+    passwordHash: string;
+    profilePicture?: number;
+    username: string;
+    plants?: PlantModel[] | null;
+    images?: ImageModel[] | null;
+    tips?: TipModel[] | null;
 }

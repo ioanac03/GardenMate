@@ -37,25 +37,24 @@
         </div>
       </div>
     </section>
-
-    <section class="user-tips">
-      <h2 class="section-title">Community Tips</h2>
-      <div class="posts">
-        <article class="post" *ngFor="let post of userTips" [routerLink]="['/tips', post.id]">
-          <div class="post-head">
-            <span class="post-avatar"></span>
-            <span class="post-user">{{ post.username }}</span>
-          </div>
-          <div
-            class="post-image"
-            [style.backgroundImage]="'url(' + post.image + ')'"
-          ></div>
-          <div class="post-body">
-            <h3 class="post-title">{{ post.title }}</h3>
-            <span class="post-category">{{ post.category }}</span>
-          </div>
-        </article>
+<section class="user-tips">
+  <h2 class="section-title">Community Tips</h2>
+  <div class="posts">
+    <article class="post" *ngFor="let post of userTips" [routerLink]="['/tips', post.id]">
+      <div class="post-head">
+        <span class="post-avatar"></span>
+        <span class="post-user">{{ post.username }}</span>
       </div>
-    </section>
+      <div
+        class="post-image"
+        [style.backgroundImage]="'url(' + post.imageUrl + ')'"
+      ></div>
+      <div class="post-body">
+        <h3 class="post-title">{{ post.title }}</h3>
+        <span class="post-category">{{ post.category }}</span>
+      </div>
+    </article>
+  </div>
+</section>
   </main>
 </div>

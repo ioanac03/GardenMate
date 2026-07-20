@@ -21,7 +21,7 @@ export class UsersService{
     }
 
     //Get /api/User/id
-    getCarById(id: number){
+    getUserById(id: string) {
         return this.http.get<UserModel>(`${this.apiUrl}/${id}`);
     }
 

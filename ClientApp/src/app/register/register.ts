@@ -78,11 +78,11 @@ export class Register {
     const pictureIndex = this.profilePictures.indexOf(this.selectedProfilePicture);
 
     const registerData = {
-      Email: this.email,
-      Username: this.username,
-      Password: this.password,
-      Picture: pictureIndex,
-      ConfirmPassword: this.confirmPassword
+      email: this.email,
+      username: this.username,
+      password: this.password,
+      picture: pictureIndex,
+      confirmPassword: this.confirmPassword
     };
 
    

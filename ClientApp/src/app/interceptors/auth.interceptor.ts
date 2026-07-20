@@ -12,8 +12,16 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const token = authService.getToken();
 
-if (req.url.endsWith('/api/Auth/logout')) {
-    return next(req).pipe(
+  // Excludem logout ȘI refresh din logica de retry automat
+  if (req.url.endsWith('/api/Auth/logout') || req.url.endsWith('/api/Auth/refresh')) {
+    let clonedReq = req;
+    if (token) {
+      clonedReq = req.clone({
+        setHeaders: { Authorization: `Bearer ${token}` },
+        withCredentials: true,
+      });
+    }
+    return next(clonedReq).pipe(
       catchError((err) => {
         authService.clearToken();
         router.navigate(['/login']);
@@ -25,26 +33,24 @@ if (req.url.endsWith('/api/Auth/logout')) {
   let clonedReq = req;
   if (token) {
     clonedReq = req.clone({
-      setHeaders: { Authorization: `Bearer ${token}` }
+      setHeaders: { Authorization: `Bearer ${token}` },
     });
   }
+
   return next(clonedReq).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {
-        
-
         return authService.refreshToken().pipe(
           switchMap((response) => {
-  
             const retryReq = req.clone({
               setHeaders: { Authorization: `Bearer ${response.accessToken}` },
-              withCredentials: true
+              withCredentials: true,
             });
             return next(retryReq);
           }),
           catchError((refreshError) => {
             authService.clearToken();
-            router.navigate(['/login']);
+            router.navigate(['/landing']);
             return throwError(() => refreshError);
           })
         );

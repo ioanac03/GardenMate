@@ -21,7 +21,7 @@ export class ImageService {
   }
 
   //Get /api/Image/id
-  getImageById(id: number) {
+  getImageById(id: string) {
     return this.http.get<ImageModel>(`${this.apiUrl}/${id}`);
   }
 
