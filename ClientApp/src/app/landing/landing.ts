@@ -1,6 +1,8 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { HeaderComponent } from '../shared/components/header/header';
 
 interface Slide {
   image: string;
@@ -9,7 +11,7 @@ interface Slide {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, HeaderComponent],
   templateUrl: './landing.html',
   styleUrls: ['./landing.scss'],
 })
@@ -24,9 +26,11 @@ export class LandingComponent implements OnInit, OnDestroy {
   ];
 
   currentIndex = 0;
-  sidebarOpen = false;
   isAuthenticated = false;
   showPassword = false;
+  protected readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  
   private intervalId?: ReturnType<typeof setInterval>;
 
   constructor(private cdr: ChangeDetectorRef) {}
@@ -87,11 +91,22 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.startAutoSlide(); 
   }
 
-  toggleSidebar(): void {
-    this.sidebarOpen = !this.sidebarOpen;
-  }
+  
 
   togglePassword(): void {
     this.showPassword = !this.showPassword;
   }
+  onLoginSubmit(emailValue: string, passwordValue: string): void {
+  const credentials = { Email: emailValue, PasswordHash: passwordValue};
+
+  this.authService.login(credentials).subscribe({
+    next: (response) => {
+      console.log('You are logged in!', response);
+      this.router.navigate(['/dashboard']);
+    },
+    error: (err) => {
+      console.error('Invalid email or password!', err);
+    }
+  });
+}
 }

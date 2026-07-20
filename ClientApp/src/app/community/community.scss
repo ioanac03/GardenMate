@@ -1,0 +1,265 @@
+:host {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #3a4038;
+}
+
+$sage: #6b7d57;
+$sage-dark: #566647;
+$rose: #a5757c;
+$rose-dark: #8a5a62;
+$bg: #f1f3ec;
+$card: #ffffff;
+$ink: #2f3a2c;
+
+.page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: $bg;
+}
+
+.vine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  color: rgba(107, 125, 87, 0.28);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leaf-deco {
+  position: absolute;
+  color: rgba(107, 125, 87, 0.16);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leaf-1 {
+  top: 12%;
+  right: 3%;
+  width: 90px;
+  height: 108px;
+  transform: rotate(22deg);
+}
+
+.leaf-2 {
+  bottom: 6%;
+  left: 2%;
+  width: 110px;
+  height: 132px;
+  transform: rotate(-16deg);
+}
+
+.leaf-3 {
+  bottom: 18%;
+  right: 5%;
+  width: 70px;
+  height: 84px;
+  transform: rotate(30deg);
+  color: rgba(165, 117, 124, 0.14);
+}
+
+.main{ 
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.community-head {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.community-title {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: $ink;
+  margin: 0 0 8px;
+}
+
+.community-sub {
+  font-size: 15px;
+  color: #6a705f;
+  margin: 0;
+}
+
+
+.tips-section {
+  position: relative;
+  padding: 0 64px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 24px;
+}
+
+.tip-card {
+  height: 340px;
+  display: flex;
+  flex-direction: column;
+  background: $card;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.tip-image {
+  height: 150px;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: #e4e6d9;
+}
+
+.tip-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+}
+
+.tip-category {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: $sage-dark;
+  margin-bottom: 6px;
+}
+
+.tip-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: $ink;
+  margin: 0 0 6px;
+  line-height: 1.3;
+  display: -webkit-box;
+  
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tip-excerpt {
+  font-size: 13px;
+  color: #6a705f;
+  line-height: 1.5;
+  margin: 0 0 auto;
+  display: -webkit-box;
+ 
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tip-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tip-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d5d9cd;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.tip-author-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: $ink;
+}
+
+.tips-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  font-size: 22px;
+  color: $ink;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  transition: background 0.2s ease, color 0.2s ease;
+  z-index: 2;
+
+  &:hover:not(:disabled) {
+    background: $sage;
+    color: #fff;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.tips-arrow-left { left: 0; }
+.tips-arrow-right { right: 0; }
+
+.tips-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.page-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(107, 125, 87, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.active {
+    background: $rose;
+    width: 22px;
+    border-radius: 5px;
+  }
+}
+
+@media (max-width: 900px) {
+  .tips-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .tips-section {
+    padding: 0 44px;
+  }
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+  .tips-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+}
