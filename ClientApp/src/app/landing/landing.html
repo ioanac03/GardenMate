@@ -1,43 +1,5 @@
 <div class="page">
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="hamburger" (click)="toggleSidebar()">&#9776;</button>
-     <span class="logo-circle"><img src="floareicon.ico" alt="logo" /></span>
-      <span class="brand">
-        <span class="brand-garden">Garden</span>
-        <span class="brand-mate">Mate</span>
-      </span>
-    </div>
-    <div class="topbar-right">
-      <a href="#login-form" class="login-btn">
-       <span class="login-arrow">&#8594;]</span> Login
-      </a>
-  
-
-     <a routerLink="/register" class="register-btn">
-        <span class="icon">&#9998;</span> Register
-      </a>
-  
-
-</div>
-  </header>
-
-  <div
-    class="sidebar-overlay"
-    [class.open]="sidebarOpen"
-    (click)="toggleSidebar()"
-  ></div>
-
-  <aside class="sidebar" [class.open]="sidebarOpen">
-    <div class="sidebar-head">
-      <p class="nav-title">Navigation</p>
-      <button class="close-btn" (click)="toggleSidebar()">&times;</button>
-    </div>
-    
-    <a class="nav-item" routerLink="/about">About us</a>
-    <a class="nav-item" href="#contact">Contact us</a>
-  </aside>
-
+ <app-header></app-header>
  <main class="main">
   <section class="hero-card">
     <div class="carousel">
@@ -104,10 +66,11 @@
         <h2 class="login-title">Welcome back</h2>
         <p class="login-subtitle">Sign in to tend your garden.</p>
 
-        <input type="email" class="login-input" placeholder="Email address" />
+        <input #email type="email" class="login-input" placeholder="Email address" />
 
         <div class="password-wrap">
           <input
+            #password
             [type]="showPassword ? 'text' : 'password'"
             class="login-input"
             placeholder="Password"
@@ -115,7 +78,7 @@
           <button class="eye-btn" (click)="togglePassword()">&#128065;</button>
         </div>
 
-        <button class="login-submit">Log In</button>
+        <button class="login-submit" (click)="onLoginSubmit(email.value, password.value)">Log In</button>
 
         <div class="login-links">
           <a href="register" class="link-create">Create Account</a>

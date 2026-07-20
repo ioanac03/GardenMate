@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-
+import { HeaderComponent } from '../shared/components/header/header';
 interface Flower {
   name: string;
   soilType: string;
@@ -34,7 +34,7 @@ interface UserTip {
 @Component({
   selector: 'app-my-account',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
   templateUrl: './my-account.html',
   styleUrls: ['./my-account.scss'],
 })
@@ -95,14 +95,6 @@ export class MyAccountComponent {
   
 
   
-
-  logout(): void {
-    this.router.navigate(['/']);
-  }
-
-  toggleSidebar(): void {
-    this.sidebarOpen = !this.sidebarOpen;
-  }
 
   startEditName(): void {
     this.draftName = this.username;
