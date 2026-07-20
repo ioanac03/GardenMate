@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HeaderComponent } from '../shared/components/header/header';
 
 interface Tip {
   category: string;
@@ -12,7 +13,7 @@ interface Tip {
 @Component({
   selector: 'app-community',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, HeaderComponent],
   templateUrl: './community.html',
   styleUrl: './community.scss'
 })

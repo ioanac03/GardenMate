@@ -21,6 +21,6 @@ export const routes: Routes = [
   { path: 'create-tip', component:CreateTip,canActivate: [authGuard] },
   { path: 'my-account', component: MyAccountComponent,canActivate: [authGuard] },
   { path: 'register', component: Register },
-  {path: 'community', component: Community},
+  {path: 'community', component: Community, canActivate: [authGuard]},
   { path: '**', redirectTo: '' },
 ];
