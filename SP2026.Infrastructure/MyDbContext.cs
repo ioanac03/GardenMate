@@ -67,7 +67,7 @@ public class MyDbContext : DbContext
           .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<CommentEntity>()
-            .HasOne(c => c.User)          
+            .HasOne(c => c.User)
             .WithMany()
             .HasForeignKey("IdUser")
             .OnDelete(DeleteBehavior.NoAction);
@@ -91,7 +91,6 @@ public class MyDbContext : DbContext
             ProfilePicture = ProfilePictures.Poza1
         });
 
-        // Plants
         var plant1Id = Guid.Parse("a1b2c3d4-e5f6-47ae-a8b1-1234567890aa");
         var plant2Id = Guid.Parse("b1b2c3d4-e5f6-47ae-a8b1-1234567890bb");
         var plant3Id = Guid.Parse("c1b2c3d4-e5f6-47ae-a8b1-1234567890cc");

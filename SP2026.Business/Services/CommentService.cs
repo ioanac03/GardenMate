@@ -39,7 +39,6 @@ namespace SP2026.Business.Services
             
         public async Task<CommentModel> GetById(Guid id)
         {
-
             var entity = await _repository.GetByIdWithDetailsAsync(id);
             if (entity == null)
             {

@@ -3,8 +3,10 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using SP2026.Business.Models;
 using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Enums;
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 namespace SP2026.UnitTests.IntegrationTests.Controllers
 {
     [Collection("IntegrationTests")]
@@ -18,16 +20,24 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
             DbContext.Users.Add(user);
             await DbContext.SaveChangesAsync();
+
+            // SOLUTIE TEMPORARA
+            var jsonOptions = new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            };
+            jsonOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
 
             var response = await HttpClient.GetAsync("/api/User");
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var result = await response.Content.ReadFromJsonAsync<List<UserModel>>();
+            var result = await response.Content.ReadFromJsonAsync<List<UserModel>>(jsonOptions);
             result.Should().NotBeNull();
             result.Should().NotBeEmpty();
             result.Should().Contain(u => u.Email == "ceva@gmail.com");
@@ -41,7 +51,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -65,7 +76,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -89,7 +101,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -130,7 +143,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -142,7 +156,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             {
                 Email = "emailNou@gmail.com",
                 Username = "Undertale",
-                PasswordHash = "AmSchimbatParola"
+                PasswordHash = "AmSchimbatParola",
+                Picture = ProfilePictures.Poza1
             };
 
             var response = await HttpClient.PutAsJsonAsync($"api/User/{id}",model);
@@ -161,14 +176,16 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             var model = new UserCreateModel
             {
                 Email = "emailNou@gmail.com",
                 Username = "Undertale",
-                PasswordHash = "AmSchimbatParola"
+                PasswordHash = "AmSchimbatParola",
+                Picture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -192,14 +209,16 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             var model = new UserCreateModel
             {
                 Email = "emailNougmail.com",
                 Username = "Undertale",
-                PasswordHash = "AmSchimbatParola"
+                PasswordHash = "AmSchimbatParola",
+                Picture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);

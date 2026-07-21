@@ -270,7 +270,7 @@ public class TipService : ITipService
             Id = Guid.NewGuid(),
             User = user,
             Plant = plant,
-            Image = image,
+            Image = image, 
             Title = model.Title,
             Category = model.Category,
             Date = DateOnly.FromDateTime(DateTime.Now),
