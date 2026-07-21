@@ -89,6 +89,11 @@ export class Register {
     this.authService.register(registerData).subscribe({
       next: (response) => {
         this.isLoading = false;
+//incerc sa vad daca pot sa schimb poza de profil si member since
+        const pictureIndex = this.profilePictures.indexOf(this.selectedProfilePicture!);
+        localStorage.setItem('profilePicture', pictureIndex.toString());
+        localStorage.setItem('memberSince', new Date().toISOString());
+
         console.log('Înregistrare reușită!', response);
         this.router.navigate(['/welcome-page']); 
       },
