@@ -45,7 +45,9 @@
 
         <div class="photo-credit">
           <span class="credit-avatar"></span>
-        
+          <span class="credit-text">
+            {{ photos[currentIndex]?.username || 'Unknown User' }}
+          </span>
         </div>
 
         <div class="dots">

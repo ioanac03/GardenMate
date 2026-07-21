@@ -9,6 +9,9 @@ import { HeaderComponent } from '../shared/components/header/header';
 import { MatDialog } from '@angular/material/dialog';
 import { SelectPlantDialogComponent } from '../shared/components/select-plant-dialog/select-plant-dialog';
 import { ImageService } from '../../services/images.service';
+import { UsersService } from '../../services/users.service';
+import { ImageModel } from '../models';
+import { forkJoin } from 'rxjs';
 
 
 
@@ -35,7 +38,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   isAuthenticated = true;
   username = 'Username';
   protected readonly authService = inject(AuthService);
-  constructor(private router: Router,private cdr: ChangeDetectorRef,private dialog: MatDialog,private imageService: ImageService) {}
+  constructor(private router: Router,private cdr: ChangeDetectorRef,private dialog: MatDialog,private imageService: ImageService,private userService: UsersService) {}
 
   // ca sa poti face upload direct de pe cardul 'Upload'
   @ViewChild('photoInput') photoInputRef!: ElementRef<HTMLInputElement>;
@@ -57,7 +60,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.router.navigate([route]);
   }
 }
-
+  images: ImageModel[] = [];
 
   actions: ActionCard[] = [
     { title: 'See tips', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80' },
@@ -93,6 +96,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.loadImages();
     this.startAutoSlide();
   }
 
@@ -108,8 +112,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.currentIndex = 0;
     }
   }
-
- 
 
   next(): void {
     this.stopAutoSlide(); 
@@ -134,18 +136,52 @@ export class DashboardComponent implements OnInit, OnDestroy {
   toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
   }
-  
- 
+
 
   logout(): void {
    
    
     this.router.navigate(['/']);
   }
-  
-  
+//loads the latest 3 images from the server and updates the photos array for the carousel.
+private loadImages(): void {
+  this.imageService.getAllImages().subscribe({
+    next: (images) => {
+      this.images = images;
 
-onAddPhoto(event: Event): void {
+      const lastThree = [...images]
+        .sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime())
+        .slice(0, 3);
+
+      if (lastThree.length === 0) {
+        this.photos = [];
+        this.currentIndex = 0;
+        return;
+      }
+
+      const usernameRequests = lastThree.map((img) =>
+        this.userService.getUsernameById(img.idUser)
+      );
+
+      forkJoin(usernameRequests).subscribe({
+        next: (usernames) => {
+          this.photos = lastThree.map((img, i) => ({
+            image: `https://localhost:7294${img.filePath}`,
+            username: usernames[i],
+          }));
+          this.currentIndex = 0;
+        },
+        error: (err) => {
+          console.error('Eroare la încărcarea username-urilor', err);
+        },
+      });
+    },
+    error: (err) => {
+      console.error('Eroare la încărcarea imaginilor', err);
+    },
+  });
+}
+  onAddPhoto(event: Event): void {
   const input = event.target as HTMLInputElement;
   if (!input.files || input.files.length === 0) return;
 
@@ -174,6 +210,7 @@ onAddPhoto(event: Event): void {
     this.imageService.createImage(formData).subscribe({
       next: (savedImage) => {
         console.log('Imagine salvată cu succes', savedImage);
+        this.loadImages();
       },
       error: (err) => {
         console.error('Eroare la adăugarea pozei', err);

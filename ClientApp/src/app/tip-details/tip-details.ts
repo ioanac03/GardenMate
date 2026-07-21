@@ -13,14 +13,19 @@ import { ImageService } from '../../services/images.service';
 import { TipService } from '../../services/tips.service';
 import { CommentService } from '../../services/comments.service';
 import { AuthService } from '../../services/auth.service';
+import { forkJoin } from 'rxjs';
 
 export interface ExtendedTipWithPlantModel extends TipWithPlantModel {
   imageUrl?: string;
   username?: string;
-  imageId?:  string; // dacă ai nevoie de proprietăți alternative
+  imageId?:  string; 
   userId?:  string;
-}
+  comments: ExtendedCommentModel[]; 
 
+}
+export interface ExtendedCommentModel extends CommentModel {
+  username?: string;
+}
 @Component({
   selector: 'app-tip-details',
   imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
@@ -65,7 +70,7 @@ export class TipDetailsComponent {
   comments: [] 
 };
   
-constructor(private cdr: ChangeDetectorRef, private route: ActivatedRoute, private router: Router, private imageService: ImageService, private userService: UsersService,private tipService: TipService,private commentService: CommentService,public authService: AuthService) {}
+constructor(private cdr: ChangeDetectorRef, private route: ActivatedRoute, private router: Router, private imageService: ImageService, public userService: UsersService,private tipService: TipService,private commentService: CommentService,public authService: AuthService) {}
 hasValue(val: any): boolean {
   return val !== undefined && val !== null && val !== '';
 }
@@ -99,20 +104,18 @@ ngOnInit() {
         });
       }
 
-      // 3. Fetch User (dacă există userId)
+      // 3. get username by id
       const userId = this.tip.idUser || (this.tip as any).userId;
       if (userId) {
-        this.userService.getUserById(userId).subscribe({
-          next: (user) => {
-            this.tip.username = user?.username || 'Anonymous';
-            this.cdr.detectChanges();
-          },
-          error: () => {
-            this.tip.username = 'User Unknown';
+        this.userService.getUsernameById(userId).subscribe({
+          next: (username) => {
+            this.tip.username = username; 
             this.cdr.detectChanges();
           }
         });
       }
+
+      this.loadCommentUsernames();
     },
     error: (err) => {
       console.error('Eroare la încărcarea tip-ului:', err);
@@ -155,6 +158,25 @@ ngOnInit() {
       console.error('Eroare la adăugarea comentariului', err);
       // aici poți afișa un mesaj de eroare userului (snackbar/toast)
     },
+  });
+}
+  private loadCommentUsernames(): void {
+  if (!this.tip.comments || this.tip.comments.length === 0) return;
+
+  const usernameRequests = this.tip.comments.map((comment) =>
+    this.userService.getUsernameById(comment.idUser)
+  );
+
+  forkJoin(usernameRequests).subscribe({
+    next: (usernames) => {
+      this.tip.comments.forEach((comment, i) => {
+        comment.username = usernames[i];
+      });
+      this.cdr.detectChanges();
+    },
+    error: (err) => {
+      console.error('Eroare la încărcarea username-urilor pentru comentarii', err);
+    }
   });
 }
   isExpanded: boolean = false;

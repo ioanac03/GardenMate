@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import  { Injectable } from '@angular/core';
-import { Subject, tap } from 'rxjs';
+import { catchError, map, Observable, of, Subject, tap } from 'rxjs';
 import { UserModel } from '../app/models/user.model.interface'; 
 @Injectable({
     providedIn : 'root'
@@ -15,6 +15,12 @@ export class UsersService{
 
     constructor(private readonly http: HttpClient){}
 
+    getUsernameById(id: string): Observable<string> {
+        return this.getUserById(id).pipe(
+            map((user) => user?.username || 'Anonymous'),
+            catchError(() => of('User Unknown'))
+        );
+    }
     //GET /api/User
     getAllUsers(){
         return this.http.get<UserModel[]>(this.apiUrl);

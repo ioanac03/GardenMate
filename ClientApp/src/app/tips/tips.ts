@@ -90,16 +90,9 @@ ngOnInit(): void {
         // (get user by id)
         const userId = tip.idUser || (tip as any).userId;
         if (userId) {
-          this.userService.getUserById(userId).subscribe({
-            next: (user) => {
-              if (user) {
-        
-                tip.username = user.username || 'Anonymous';
-                this.cdr.detectChanges();
-              }
-            },
-            error: () => {
-              tip.username = 'User Unknown';
+          this.userService.getUsernameById(userId).subscribe({
+            next: (username) => {
+              tip.username = username;
               this.cdr.detectChanges();
             }
           });

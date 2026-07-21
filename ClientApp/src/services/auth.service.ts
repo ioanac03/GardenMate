@@ -27,6 +27,11 @@ export class AuthService {
   public readonly userId = this._userId.asReadonly();
 
   constructor(private readonly http: HttpClient) {}
+  // Returns the autenticated user's username from the JWT token stored in localStorage, or null if not logged in.
+  public getUsername(): string | null {
+    return this._username();
+  }
+  //Returns the autenticated user's ID from the JWT token stored in localStorage, or null if not logged in.
   public getUserId(): string | null {
     return this._userId();
   }
@@ -110,6 +115,7 @@ export class AuthService {
         return null;
     }
   }
+  // Decode the JWT payload (middle segment) and read the user ID claim.
   private parseUserIdFromToken(): string | null {
     const token = localStorage.getItem(this.tokenKey);
     if (!token) {
