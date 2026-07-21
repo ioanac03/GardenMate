@@ -12,8 +12,8 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260721073653_Fixed FK for PlantEntity")]
-    partial class FixedFKforPlantEntity
+    [Migration("20260721111305_Seed data")]
+    partial class Seeddata
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -51,16 +51,6 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasIndex("IdUser");
 
                     b.ToTable("Comments");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("cd99c6f3-e16f-47ae-a8b1-8756568b2d68"),
-                            Date = new DateOnly(2026, 7, 3),
-                            Description = "This is a test comment.",
-                            IdTip = new Guid("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
-                            IdUser = new Guid("11111111-1111-1111-1111-111111111111")
-                        });
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.ImageEntity", b =>
@@ -101,12 +91,32 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
+                            Id = new Guid("33333333-3333-3333-3333-333333333331"),
+                            ContentType = "image/jpeg",
+                            FileName = "aloe.jpg",
+                            FilePath = "/uploads/images/aloe.jpg",
+                            IdPlant = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333332"),
+                            ContentType = "image/jpeg",
+                            FileName = "tomato.jpg",
+                            FilePath = "/uploads/images/tomato.jpg",
+                            IdPlant = new Guid("b1b2c3d4-e5f6-47ae-a8b1-1234567890bb"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
                             Id = new Guid("33333333-3333-3333-3333-333333333333"),
                             ContentType = "image/jpeg",
-                            FileName = "cactus1.jpg",
-                            FilePath = "/uploads/images/cactus1.jpg",
-                            IdPlant = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
-                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
+                            FileName = "rose.jpg",
+                            FilePath = "/uploads/images/rose.jpg",
+                            IdPlant = new Guid("c1b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
@@ -154,15 +164,41 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
+                            Id = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
                             Difficulty = 0,
-                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
-                            Location = 1,
-                            Name = "Test Planta",
-                            PlantType = 2,
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Location = 0,
+                            Name = "Aloe Vera",
+                            PlantType = 0,
                             PlantingDate = new DateOnly(2026, 7, 4),
+                            SoilType = 4,
+                            TempMax = 30.0,
+                            WaterFrequency = 2
+                        },
+                        new
+                        {
+                            Id = new Guid("b1b2c3d4-e5f6-47ae-a8b1-1234567890bb"),
+                            Difficulty = 1,
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Location = 1,
+                            Name = "Tomato",
+                            PlantType = 3,
+                            PlantingDate = new DateOnly(2026, 6, 15),
                             SoilType = 0,
-                            TempMax = 20.0,
+                            TempMax = 28.0,
+                            WaterFrequency = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("c1b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
+                            Difficulty = 1,
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Location = 1,
+                            Name = "Rose",
+                            PlantType = 2,
+                            PlantingDate = new DateOnly(2026, 5, 10),
+                            SoilType = 4,
+                            TempMax = 25.0,
                             WaterFrequency = 2
                         });
                 });
@@ -247,18 +283,48 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
+                            Id = new Guid("d1b2c3d4-e5f6-47ae-a8b1-1234567890dd"),
                             BestTiming = "Morning",
                             Category = 0,
                             CommonMistakes = "Overwatering",
                             Date = new DateOnly(2026, 7, 4),
-                            IdImage = new Guid("33333333-3333-3333-3333-333333333333"),
-                            IdPlant = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
-                            IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
-                            Instructions = "Water daily",
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333331"),
+                            IdPlant = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Instructions = "Water sparingly once every two weeks.",
                             Season = 1,
-                            Title = "How to water your tomatoes",
-                            Tools = "Watering can"
+                            Title = "Watering Aloe",
+                            Tools = "None"
+                        },
+                        new
+                        {
+                            Id = new Guid("d2b2c3d4-e5f6-47ae-a8b1-1234567890de"),
+                            BestTiming = "Evening",
+                            Category = 1,
+                            CommonMistakes = "Underfeeding",
+                            Date = new DateOnly(2026, 7, 4),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333332"),
+                            IdPlant = new Guid("b1b2c3d4-e5f6-47ae-a8b1-1234567890bb"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Instructions = "Fertilize every 2 weeks.",
+                            Season = 1,
+                            Title = "Tomato Care",
+                            Tools = "Fertilizer"
+                        },
+                        new
+                        {
+                            Id = new Guid("d3b2c3d4-e5f6-47ae-a8b1-1234567890df"),
+                            BestTiming = "Morning",
+                            Category = 2,
+                            CommonMistakes = "Cutting too much",
+                            Date = new DateOnly(2026, 7, 4),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333333"),
+                            IdPlant = new Guid("c1b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Instructions = "Prune in early spring to promote growth.",
+                            Season = 0,
+                            Title = "Pruning Roses",
+                            Tools = "Pruners"
                         });
                 });
 
@@ -276,6 +342,9 @@ namespace SP2026.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("ProfilePicture")
+                        .HasColumnType("int");
+
                     b.Property<string>("Username")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -287,10 +356,11 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
-                            Email = "test@test.com",
-                            PasswordHash = "hash123",
-                            Username = "Lynx"
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Email = "seeduser@example.com",
+                            PasswordHash = "673d190b758967621da243f06c350ce68be4276174dc886560239fea923d4a5a",
+                            ProfilePicture = 0,
+                            Username = "SeedUser"
                         });
                 });
 

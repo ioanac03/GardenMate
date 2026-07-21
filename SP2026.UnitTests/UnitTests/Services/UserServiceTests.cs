@@ -34,8 +34,8 @@ namespace SP2026.UnitTests.UnitTests.Services
         {
             var users = new List<UserEntity>
             {
-                new() {Id = Guid.NewGuid(), Email ="test@gmail.com", PasswordHash = "parola123", Username = "Dan"},
-                new() {Id = Guid.NewGuid() , Email = "nustiu@gmail.com", PasswordHash = "parola@" , Username = "Grigore"}
+                new() {Id = Guid.NewGuid(), Email ="test@gmail.com", PasswordHash = "parola123", Username = "Dan", ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1},
+                new() {Id = Guid.NewGuid() , Email = "nustiu@gmail.com", PasswordHash = "parola@" , Username = "Grigore", ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1}
             };
 
             _repositoryMock.Setup(r => r.GetAllWithDetailsAsync()).ReturnsAsync(users);

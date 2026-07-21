@@ -22,7 +22,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Castamere",
                 PasswordHash = "Lanister",
-                Email = "gold@gmail.com"
+                Email = "gold@gmail.com",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -130,7 +131,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Castamere",
                 PasswordHash = "Lanister",
-                Email = "gold@gmail.com"
+                Email = "gold@gmail.com",
+                ProfilePicture = ProfilePictures.Poza1
+
             };
 
             DbContext.Users.Add(user);
@@ -224,7 +227,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Castamere",
                 PasswordHash = "Lanister",
-                Email = "gold@gmail.com"
+                Email = "gold@gmail.com",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -318,7 +322,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Castamere",
                 PasswordHash = "Lanister",
-                Email = "gold@gmail.com"
+                Email = "gold@gmail.com",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -429,7 +434,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Castamere",
                 PasswordHash = "Lanister",
-                Email = "gold@gmail.com"
+                Email = "gold@gmail.com",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -531,7 +537,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Castamere",
                 PasswordHash = "Lanister",
-                Email = "gold@gmail.com"
+                Email = "gold@gmail.com",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -633,7 +640,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Castamere",
                 PasswordHash = "Lanister",
-                Email = "gold@gmail.com"
+                Email = "gold@gmail.com",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);

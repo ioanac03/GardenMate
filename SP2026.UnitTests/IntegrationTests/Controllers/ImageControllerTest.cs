@@ -1,6 +1,7 @@
 ﻿using FluentAssertions;
 using SP2026.Business.Models;
 using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Enums;
 using System;
 using System.Collections.Generic;
 using System.Net;
@@ -20,7 +21,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -79,7 +81,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -138,7 +141,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
@@ -194,7 +198,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Id = Guid.NewGuid(),
                 Username = "Test",
                 Email = "ceva@gmail.com",
-                PasswordHash = "test"
+                PasswordHash = "test",
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             DbContext.Users.Add(user);
