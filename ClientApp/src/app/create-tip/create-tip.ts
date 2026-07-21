@@ -3,31 +3,23 @@ import { Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import {MatInputModule} from '@angular/material/input';
 import { MatFormFieldModule} from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
+import { HeaderComponent } from '../shared/components/header/header';
 @Component({
   selector: 'app-create-tip',
-  imports:[CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule,MatInputModule,MatFormFieldModule,MatSelectModule ],
+  imports:[CommonModule, MatMenuModule, MatButtonModule, MatIconModule,MatInputModule,MatFormFieldModule,MatSelectModule,HeaderComponent ],
   templateUrl: './create-tip.html',
   styleUrl: './create-tip.scss',
 })
 export class CreateTip {
-  sidebarOpen = false;
-  isAuthenticated = true;
-  username = 'Username';
   imagePreviewUrl: string | null = null;
   selectedFile: File | null = null;
-
   constructor(private router: Router) {}
 
-  logout(): void {
-    this.router.navigate(['/']);
-  }
-  toggleSidebar(): void {
-    this.sidebarOpen = !this.sidebarOpen;
-  }
+
   onAddPhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
     

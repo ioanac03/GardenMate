@@ -5,6 +5,7 @@ using System.Xml.Linq;
 using FluentValidation;
 using Mapster;
 using Microsoft.AspNetCore.Http.HttpResults;
+using SP2026.Business.Mappers;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
@@ -15,83 +16,36 @@ namespace SP2026.Business.Services
 {
     public class CommentService : ICommentService
     {
-        private readonly IRepository<CommentEntity> _repository;
+        private readonly ICommentRepository _repository;
         private readonly IRepository<UserEntity> _userRepository;
         private readonly IRepository<TipEntity> _tipRepository;
         private readonly IValidator<CommentCreateModel> _validator;
-        public CommentService(IRepository<CommentEntity> repository, IRepository<UserEntity> userRepository, IRepository<TipEntity> tipRepository, IValidator<CommentCreateModel> validator)
+        public CommentService(ICommentRepository repository, IRepository<UserEntity> userRepository, IRepository<TipEntity> tipRepository, IValidator<CommentCreateModel> validator)
         {
             _repository = repository;
             _userRepository = userRepository;
             _tipRepository = tipRepository;
             _validator = validator;
         }
+
         public async Task<IEnumerable<CommentModel>> GetAll()
         {
-            var comments = await _repository.GetAllAsync();
-
-            var results = new List<CommentModel>();
-
-            foreach (var comment in comments)
-            {
-                var entity = await _userRepository.GetByIdAsync(comment.IdUser);
-
-                //when i want to see the user owner of a comment i do not need to see his plants, images and tips
-                var model = new UserModel
-                {
-                    Id = entity.Id,
-                    Email = entity.Email,
-                    PasswordHash = null,
-                    ProfilePicture = entity.ProfilePicture,
-                    Username = entity.Username,
-                    Plants = null,
-                    Images = null,
-                    Tips = null
-                };
-                results.Add(new CommentModel
-                {
-                    Id = comment.Id,
-                    IdUser = comment.IdUser,
-                    IdTip = comment.IdTip,
-                    Description = comment.Description,
-                    Date = comment.Date,
-                    User = model
-                });
-            }
-            return results;
+            // metoda noua necesara pentru ca nu putem sa folosim GetAll normal
+            // deoarece acum avem obiecte si EFCore incearca sa faca IdTip = Tip
+            // si nu poate, si de aceea ar afisa 0000 la Id
+            var entities = await _repository.GetAllWithDetailsAsync(); 
+            return entities.Select(CommentMapper.ToModel);
         }
-
+            
         public async Task<CommentModel> GetById(Guid id)
         {
-            var comment = await _repository.GetByIdAsync(id);
-            if (comment == null)
+
+            var entity = await _repository.GetByIdWithDetailsAsync(id);
+            if (entity == null)
             {
                 throw new KeyNotFoundException("Entity not found");
             }
-
-            var entity = await _userRepository.GetByIdAsync(comment.IdUser);
-
-            var model = new UserModel
-            {
-                Id = entity.Id,
-                Email = entity.Email,
-                PasswordHash = null,
-                ProfilePicture = entity.ProfilePicture,
-                Username = entity.Username,
-                Plants = null,
-                Images = null,
-                Tips = null
-            };
-
-            return new CommentModel
-            {
-                Id = comment.Id,
-                IdUser = comment.IdUser,
-                IdTip = comment.IdTip,
-                Description = comment.Description,
-                Date = comment.Date,
-                User = model
-            };
+            return CommentMapper.ToModel(entity);
         }
 
         public async Task Create(CommentCreateModel model)
@@ -115,12 +69,14 @@ namespace SP2026.Business.Services
                 throw new KeyNotFoundException("Tip not found");
             }
 
-            var entity = model.Adapt<CommentEntity>();
-            entity.Id = Guid.NewGuid();
-            entity.IdTip = model.IdTip;
-            entity.IdUser = model.IdUser;
-            entity.Description = model.Description;
-            entity.Date = DateOnly.FromDateTime(DateTime.Now);
+            var entity = new CommentEntity
+            {
+                Id = Guid.NewGuid(),
+                User = user,
+                Tip = tip,
+                Description = model.Description,
+                Date = DateOnly.FromDateTime(DateTime.Now) 
+            };
             _repository.Add(entity);
             await _repository.SaveChangesAsync();
 

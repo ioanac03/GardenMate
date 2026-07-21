@@ -1,5 +1,16 @@
 <Solution>
-  <Folder Name="/01.ClientApp/" />
+  <Folder Name="/01.ClientApp/">
+    <File Path="ClientApp/.editorconfig" />
+    <File Path="ClientApp/.gitignore" />
+    <File Path="ClientApp/.prettierrc" />
+    <File Path="ClientApp/angular.json" />
+    <File Path="ClientApp/package-lock.json" />
+    <File Path="ClientApp/package.json" />
+    <File Path="ClientApp/README.md" />
+    <File Path="ClientApp/tsconfig.app.json" />
+    <File Path="ClientApp/tsconfig.json" />
+    <File Path="ClientApp/tsconfig.spec.json" />
+  </Folder>
   <Folder Name="/02.Presentation/">
     <Project Path="SP2026.WebApi/SP2026.WebApi.csproj" />
   </Folder>

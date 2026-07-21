@@ -7,9 +7,6 @@ namespace SP2026.Infrastructure.Entities
 {
     public class PlantEntity : BaseEntity
     {
-
-        [ForeignKey(nameof(IdUser))]
-        public required Guid IdUser { get; set; }
         public required string Name { get; set; }
         public required SoilType SoilType { get; set; }
         public required DateOnly PlantingDate { get; set; }
@@ -18,5 +15,6 @@ namespace SP2026.Infrastructure.Entities
         public required PlantLocation Location { get; set; }
         public required PlantType PlantType { get; set; }
         public required Difficulty Difficulty { get; set; }
+        public required UserEntity User { get; set; }
     }
 }
