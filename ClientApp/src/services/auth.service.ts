@@ -27,6 +27,7 @@ export class AuthService {
   private readonly _userId = signal<string | null>(this.parseUserIdFromToken());
   public readonly userId = this._userId.asReadonly();
 
+
   constructor(private readonly http: HttpClient) {}
   // Returns the autenticated user's username from the JWT token stored in localStorage, or null if not logged in.
   public getUsername(): string | null {
@@ -36,23 +37,28 @@ export class AuthService {
   public getUserId(): string | null {
     return this._userId();
   }
+  public overrideUsername(newUsername: string): void {
+  this._username.set(newUsername);
+}
 
   // POST /login — send credentials, store the returned token on success.
   // withCredentials: true is required so the browser accepts the refreshToken cookie
   // that the API sets in the response (Set-Cookie header).
-  login(loginRequestModel: LoginRequestModel) {
-    return this.http.post<AuthResponseModel>(`${this.apiUrl}/login`, { loginRequestModel}, { withCredentials: true }).pipe(
-      tap(response => this.storeToken(response.accessToken))
-    );
-  }
+  // corect
+login(loginRequestModel: LoginRequestModel) {
+  return this.http.post<AuthResponseModel>(`${this.apiUrl}/login`, loginRequestModel, { withCredentials: true }).pipe(
+    tap(response => this.storeToken(response.accessToken))
+  );
+}
 
   // POST /register — create an account and immediately log in with the returned token.
   // withCredentials: true is needed here for the same reason as login.
-  register(registerRequestModel: RegisterRequestModel) {
-    return this.http.post<AuthResponseModel>(`${this.apiUrl}/register`, { registerRequestModel }, { withCredentials: true }).pipe(
-      tap(response => this.storeToken(response.accessToken))
-    );
-  }
+ // corect
+register(registerRequestModel: RegisterRequestModel) {
+  return this.http.post<AuthResponseModel>(`${this.apiUrl}/register`, registerRequestModel, { withCredentials: true }).pipe(
+    tap(response => this.storeToken(response.accessToken))
+  );
+}
 
   // POST /logout — tell the API to invalidate the refresh token cookie.
   // The Authorization header is added automatically by the auth interceptor.

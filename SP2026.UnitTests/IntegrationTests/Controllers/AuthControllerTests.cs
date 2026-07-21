@@ -101,7 +101,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var request = new LoginRequestModel
             {
                 Email = "test@gmail.com",
-                PasswordHash = "creed"
+                Password = "creed"
             };
 
             var response = await HttpClient.PostAsJsonAsync("/api/Auth/login", request);
@@ -130,7 +130,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var request = new LoginRequestModel
             {
                 Email = "test@gmail.com",
-                PasswordHash = "bad"
+                Password = "bad"
             };
 
             var response = await HttpClient.PostAsJsonAsync("/api/Auth/login", request);
@@ -145,7 +145,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var request = new LoginRequestModel
             {
                 Email = "test@gmail.com",
-                PasswordHash = "creed"
+                Password = "creed"
             };
 
             var response = await HttpClient.PostAsJsonAsync("/api/Auth/login", request);
@@ -170,7 +170,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var login = new LoginRequestModel
             {
                 Email = "test@gmail.com",
-                PasswordHash = "creed"
+                Password = "creed"
             };
 
             await HttpClient.PostAsJsonAsync("/api/Auth/login", login);
