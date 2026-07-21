@@ -32,7 +32,7 @@ export class AuthService {
   // that the API sets in the response (Set-Cookie header).
   login(loginRequestModel: LoginRequestModel) {
     return this.http.post<AuthResponseModel>(`${this.apiUrl}/login`, { loginRequestModel}, { withCredentials: true }).pipe(
-      tap(response => this.storeToken(response.AccessToken))
+      tap(response => this.storeToken(response.accessToken))
     );
   }
 
@@ -40,7 +40,7 @@ export class AuthService {
   // withCredentials: true is needed here for the same reason as login.
   register(registerRequestModel: RegisterRequestModel) {
     return this.http.post<AuthResponseModel>(`${this.apiUrl}/register`, { registerRequestModel }, { withCredentials: true }).pipe(
-      tap(response => this.storeToken(response.AccessToken))
+      tap(response => this.storeToken(response.accessToken))
     );
   }
 
@@ -57,7 +57,7 @@ export class AuthService {
     return this.http.post<AuthResponseModel>(`${this.apiUrl}/refresh`, {}, { withCredentials: true }).pipe(
       tap(response => {
       
-        this.storeToken(response.AccessToken);
+        this.storeToken(response.accessToken);
       })
     );
   }

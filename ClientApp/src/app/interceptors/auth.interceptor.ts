@@ -37,7 +37,7 @@ if (req.url.endsWith('/api/Auth/logout')) {
           switchMap((response) => {
   
             const retryReq = req.clone({
-              setHeaders: { Authorization: `Bearer ${response.AccessToken}` },
+              setHeaders: { Authorization: `Bearer ${response.accessToken}` },
               withCredentials: true
             });
             return next(retryReq);
