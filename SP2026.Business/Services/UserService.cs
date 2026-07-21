@@ -65,7 +65,7 @@ public class UserService : IUserService
 
         var entity = model.Adapt<UserEntity>();
         entity.Id = Guid.NewGuid();
-
+        entity.ProfilePicture = model.Picture;
         entity.Plants = new List<PlantEntity>();
         entity.Images = new List<ImageEntity>();
         entity.Tips = new List<TipEntity>();

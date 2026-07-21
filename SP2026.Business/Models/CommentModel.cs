@@ -10,5 +10,7 @@
         public required string Description { get; set; }
     
         public DateOnly Date { get; set; }
+
+        public UserModel? User { get; set; }
     }
 }

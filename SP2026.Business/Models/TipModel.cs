@@ -18,5 +18,8 @@ namespace SP2026.Business.Models
         public string? CommonMistakes { get; set; } 
         public List<CommentModel>? Comments { get; set; }
 
+        //to get all the info about the user (owner of the tip)
+        public UserModel? User { get; set; }
+
     }
 }

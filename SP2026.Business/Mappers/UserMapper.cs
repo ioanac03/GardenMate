@@ -15,6 +15,8 @@ public static class UserMapper
             .Select(PlantMapper.ToModel)
             .ToList(),
 
+        ProfilePicture = entity.ProfilePicture,
+
         Images = entity.Images?
             .Select(ImageMapper.ToModel)
             .ToList(),

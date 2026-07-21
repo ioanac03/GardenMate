@@ -20,8 +20,8 @@ public class TipService : ITipService
     private readonly IImageService _imageService;
     private readonly IValidator<TipCreateModel> _validator;
 
-    public TipService(ITipRepository tipRepository, IRepository<CommentEntity> commentRepository, IImageService imageService, 
-        IRepository<UserEntity> userRepository, IRepository<ImageEntity> imageRepository, IRepository<PlantEntity> plantRepository, 
+    public TipService(ITipRepository tipRepository, IRepository<CommentEntity> commentRepository, IImageService imageService,
+        IRepository<UserEntity> userRepository, IRepository<ImageEntity> imageRepository, IRepository<PlantEntity> plantRepository,
         IValidator<TipCreateModel> validator)
     {
         _tipRepository = tipRepository;
@@ -236,42 +236,6 @@ public class TipService : ITipService
         }
         return entity.Select(TipMapper.ToModel).ToList();
     }
-
-    /*public async Task<List<TipWithPlantModel>> FilterTips(TipEntity.CategoryType? category, TipEntity.SeasonType? season, Difficulty? difficulty, PlantType? plantType, string? keyword)
-    {
-        var tips = await _tipRepository.FilterTipsAsync(category, season, difficulty, plantType, keyword);
-
-        return tips.Select(tip => new TipWithPlantModel
-        {
-            Id = tip.Id,
-            IdUser = tip.IdUser,
-            IdImage = tip.IdImage,
-            IdPlant = tip.IdPlant,
-            Title = tip.Title,
-            Category = tip.Category,
-            Date = tip.Date,
-            Season = tip.Season,
-            Instructions = tip.Instructions,
-            Tools = tip.Tools,
-            BestTiming = tip.BestTiming,
-            CommonMistakes = tip.CommonMistakes,
-
-            Plant = new PlantModel
-            {
-                Id = tip.Plant!.Id,
-                IdUser = tip.Plant.IdUser,
-                Name = tip.Plant.Name,
-                SoilType = tip.Plant.SoilType,
-                PlantingDate = tip.Plant.PlantingDate,
-                TempMax = tip.Plant.TempMax,
-                WaterQuantity = tip.Plant.WaterQuantity,
-                Location = tip.Plant.Location,
-                PlantType = tip.Plant.PlantType,
-                Difficulty = tip.Plant.Difficulty
-            }
-        }).ToList();
-    }*/
-
 
     public async Task Create(TipCreateModel model)
     {
