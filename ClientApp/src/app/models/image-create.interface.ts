@@ -1,6 +1,6 @@
 export interface ImageCreateModel {
-    FileName: string;
-    FilePath: string;
-    ContentType: string;
-    UploadedAt: string; // DateTime -> ISO string
+    fileName: string;
+    filePath: string;
+    contentType: string;
+    uploadedAt: string; // DateTime -> ISO string
 }

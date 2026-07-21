@@ -1,11 +1,11 @@
 export interface PlantCreateModel {
-    IdUser: string;
-    Name: string;
-    SoilType: number; // enum -> number
-    PlantingDate: string; // DateOnly -> ISO date string
-    TempMax: number;
-    WaterFrequency: number; // enum -> number
-    Location: number; // enum -> number
-    PlantType: number; // enum -> number
-    Difficulty: number; // enum -> number
+    idUser: string;
+    name: string;
+    soilType: number; // enum -> number
+    plantingDate: string; // DateOnly -> ISO date string
+    tempMax: number;
+    waterFrequency: number; // enum -> number
+    location: number; // enum -> number
+    plantType: number; // enum -> number
+    difficulty: number; // enum -> number
 }

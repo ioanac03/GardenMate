@@ -21,13 +21,13 @@ export class ImageService {
   }
 
   //Get /api/Image/id
-  getImageById(id: number) {
+  getImageById(id: string) {
     return this.http.get<ImageModel>(`${this.apiUrl}/${id}`);
   }
 
   //POST /api/Image
-  createImage(image: ImageModel) {
-    return this.http.post<ImageModel>(this.apiUrl, image);
+  createImage(image: FormData) {
+    return this.http.post<ImageModel>(`${this.apiUrl}/upload`, image);
   }
 
   //PUT /api/Image/id

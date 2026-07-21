@@ -1,7 +1,7 @@
 export interface RefreshHashTokenModel {
-    Id: string;
-    HashToken: string;
-    Expires: string; // DateTime -> ISO string
-    Created: string; // DateTime -> ISO string
-    IdUser: string;
+    id: string;
+    hashToken: string;
+    expires: string; // DateTime -> ISO string
+    created: string; // DateTime -> ISO string
+    idUser: string;
 }

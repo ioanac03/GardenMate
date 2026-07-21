@@ -1,7 +1,7 @@
 export interface CommentModel {
-    IdUser: string;
-    IdTip: string;
-    Id: string;
-    Description: string;
-    Date: string; // DateOnly -> ISO date string
+    idUser: string;
+    idTip: string;
+    id: string;
+    description: string;
+    date: string; // DateOnly -> ISO date string
 }
