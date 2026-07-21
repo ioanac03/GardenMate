@@ -7,10 +7,7 @@
       <div
         class="action-card"
         *ngFor="let action of actions"
-        [routerLink]="
-        action.title === 'See tips' ? '/tips' : 
-        action.title === 'My garden' ? '/my-account' :
-        action.title === 'Community' ? '/community' : null"
+        (click)="onCardClick(action)"
       >
         <div
           class="action-image"
@@ -19,13 +16,16 @@
         <div class="action-body">
           <span class="action-title">{{ action.title }}</span>
         </div>
-
-        <label class="add-photo-label" *ngIf="action.title === 'Add a photo'">
-          <input type="file" accept="image/*" (change)="onAddPhoto($event)" hidden />
-          <span class="add-photo-hint">+ Upload</span>
-        </label>
       </div>
     </section>
+
+    <input
+      #photoInput
+      type="file"
+      accept="image/*"
+      (change)="onAddPhoto($event)"
+       hidden
+    />
 
     <section class="gallery">
       <div class="carousel">

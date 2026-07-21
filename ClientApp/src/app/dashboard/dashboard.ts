@@ -1,6 +1,6 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef,  ViewChild, inject, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink,Router  } from '@angular/router';
+import { Router  } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,7 +23,7 @@ interface ActionCard {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
+  imports: [CommonModule,  MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.scss'],
 })
@@ -33,6 +33,28 @@ export class DashboardComponent implements OnInit, OnDestroy {
   username = 'Username';
   protected readonly authService = inject(AuthService);
   constructor(private router: Router,private cdr: ChangeDetectorRef) {}
+
+  // ca sa poti face upload direct de pe cardul 'Upload'
+  @ViewChild('photoInput') photoInputRef!: ElementRef<HTMLInputElement>;
+
+  onCardClick(action: ActionCard): void {
+  if (action.title === 'Add a photo') {
+    this.photoInputRef.nativeElement.click();
+    return;
+  }
+
+  const routeMap: Record<string, string> = {
+    'See tips': '/tips',
+    'My garden': '/my-account',
+    'Community': '/community',
+  };
+
+  const route = routeMap[action.title];
+  if (route) {
+    this.router.navigate([route]);
+  }
+}
+
 
   actions: ActionCard[] = [
     { title: 'See tips', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80' },
