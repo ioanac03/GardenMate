@@ -1,5 +1,5 @@
 export interface FileDownloadResult {
-    FilePath: string;
-    ContentType: string;
-    FileName: string;
+    filePath: string;
+    contentType: string;
+    fileName: string;
 }

@@ -1,7 +1,7 @@
 export interface RegisterRequestModel {
-    Email: string;
-    Password: string;
-    ConfirmPassword: string;
-    Username: string;
-    Picture: number; // enum -> number
+    email: string;
+    password: string;
+    confirmPassword: string;
+    username: string;
+    picture: number; // enum -> number
 }

@@ -1,86 +1,71 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog } from '@angular/material/dialog';
 import { HeaderComponent } from '../shared/components/header/header';
-interface Flower {
-  name: string;
-  soilType: string;
-  plantType?: string;
-  plantingDate: string;
-  tempMax: number | null;
-  waterQuantity: string;
-  location: string;
-  latin?: string;
-  image: string;
-  savedAt: string;
-  water: string;
-  sun: string;
-  color: string;
-}
+import { GalleryModal } from '../shared/components/gallery-modal/gallery-modal';
+import { UsersService } from '../../services/users.service';
+import { AuthService } from '../../services/auth.service';
+import { PlantService } from '../../services/plants.service';
+import { ImageService } from '../../services/images.service';
+import { PlantModel } from '../models/plant.interface';
+import { TipModel } from '../models/tip.interface';
+import { ImageModel } from '../models/image.interface';
+import { UserModel } from '../models/user.model.interface';
 
-interface UserTip {
-  title: string;
-  body: string;
-  tags: string[];
-  likes: number;
-  date: string;
-  image: string;
-}
+const IMAGE_DOWNLOAD_URL = 'https://localhost:7294/api/Image/download';
+const API_BASE_URL = 'https://localhost:7294';
 
 @Component({
   selector: 'app-my-account',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
+  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent],
   templateUrl: './my-account.html',
   styleUrls: ['./my-account.scss'],
 })
-export class MyAccountComponent {
-  sidebarOpen = false;
-  isAuthenticated = true;
+export class MyAccountComponent implements OnInit {
 
-  username = 'Elena Popescu';
-  email = 'elena.popescu@gradina.ro';
-  memberSince = 'Martie 2023';
-  gardenName = 'garden name';
-  profileImage = 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80';
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private usersService: UsersService,
+    private authService: AuthService,
+    private plantService: PlantService,
+    private imageService: ImageService,
+    private dialog: MatDialog,
+    private cdr: ChangeDetectorRef
+  ) {}
 
+ 
+  // profil
+
+  username = '';
+  email = '';
+  memberSince = '';
+  gardenName = 'My Garden';
+  profileImage = '';
   editName = false;
-  draftName = this.username;
-
+  draftName = '';
   activeTab: 'garden' | 'tips' = 'garden';
+  private currentUser: UserModel | null = null;
+
+
+  flowers: PlantModel[] = [];
+  tips: TipModel[] = [];
+  userImages: ImageModel[] = [];
+
 
   soilTypes = ['Clay', 'Silt', 'Peat', 'Chalk', 'Loam'];
   plantLocations = ['Indoor', 'Outdoor'];
-  plantTypes = ['Succulent',
-'Cactus',
-'Flower',
-'Vegetable',
-'Herb',
-'Tree',
-'Shrub',
-'Fern',
-'Vine',
-'Other'];
+  plantTypes = ['Succulent', 'Cactus', 'Flower', 'Vegetable', 'Herb', 'Tree', 'Shrub', 'Fern', 'Vine', 'Other'];
+  waterFrequencies = ['Daily', 'FourTimesAWeek', 'TwiceAWeek', 'Monthly'];
+  difficulties = ['Easy', 'Medium', 'Hard'];
 
-  // date mock pentru flori si tips (vor fi in engl la final)
-  flowers: Flower[] = [
-    { name: 'Trandafir', soilType: 'Argilos', plantingDate: '2023-03-15', tempMax: 30, waterQuantity: 'Moderată', location: 'Grădina din spate', latin: 'Rosa', image: 'https://images.unsplash.com/photo-1586082207282-3dcb61d25ebd?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', savedAt: '2023-03-15', water: 'Moderată', sun: 'Plin soare', color: 'Roșu' },
-    { name: 'Lavandă', soilType: 'Nisipos', plantingDate: '2023-04-10', tempMax: 35, waterQuantity: 'Scăzută', location: 'Grădina din față', latin: 'Lavandula', image: 'https://images.unsplash.com/photo-1528756514091-dee5ecaa3278?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', savedAt: '2023-04-10', water: 'Scăzută', sun: 'Plin soare', color: 'Mov' },
-    { name: 'Garoafă', soilType: 'Loam', plantingDate: '2023-05-05', tempMax: 28, waterQuantity: 'Moderată', location: 'Grădina verticală', latin: 'Dianthus caryophyllus', image: 'https://images.unsplash.com/photo-1617265178200-facb3f9d8f37?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', savedAt: '2023-05-05', water: 'Moderată', sun: 'Parțial soare', color: 'Roz' },
-  ];
-
-  tips: UserTip[] = [
-    { title: 'Cum să îngrijești lavanda în sezonul rece', body: 'Lavanda este o plantă mediteraneană care rezistă bine la frig dacă este plantată în sol drenat. Toamna, tunde ușor plantele și mulcește rădăcinile pentru protecție.', tags: ['lavandă', 'iarnă', 'îngrijire'], likes: 47, date: '15 Oct 2025', image: 'https://images.unsplash.com/photo-1499578124509-1611b77778c8?w=600&q=80' },
-    { title: 'Secretul unui sol bogat: compostul de acasă', body: 'Un compost bun este cheia oricărei grădini prospere. Amestecă resturi vegetale, frunze și coji de ouă — în 6-8 săptămâni vei avea cel mai bun îngrășământ natural.', tags: ['sol', 'compost', 'organic'], likes: 83, date: '28 Sep 2025', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80' },
-    { title: 'Udatul corect al trandafirilor', body: 'Trandafirii urăsc apa pe frunze — aceasta favorizează ciupercile. Udă dimineața devreme direct la baza plantei și lasă apa să se infiltreze lent.', tags: ['trandafiri', 'udat', 'boli'], likes: 62, date: '10 Sep 2025', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&q=80' },
-  ];
-
-  constructor(private router: Router) {}
-
+  
   showAddModal = false;
   newFlower = {
     name: '',
@@ -88,24 +73,276 @@ export class MyAccountComponent {
     soilType: '',
     plantingDate: '',
     tempMax: null as number | null,
-    waterQuantity: '',
+    waterFrequency: '',
     location: '',
-    image: '',
+    difficulty: '',
   };
-  
+
+
+  selectedFile: File | null = null;
+  imagePreviewUrl: string | null = null;
+  selectedImageId: string | null = null;
+
+  // poza de profil
+  showPicturePicker = false;
+  availablePictures: string[] = [
+    '/profile-pictures/1.png',
+    '/profile-pictures/2.png',
+    '/profile-pictures/3.png',
+    '/profile-pictures/4.png',
+    '/profile-pictures/5.png',
+  ];
+
+  //lifecycle
+  ngOnInit(): void {
+    this.loadUserProfile();
+
+    this.route.queryParams.subscribe(params => {
+      if (params['openModal'] === 'addPlant') {
+        this.showAddModal = true;
+        this.router.navigate([], { relativeTo: this.route, queryParams: {}, replaceUrl: true });
+      }
+    });
+  }
+
+ 
+  private loadUserProfile(): void {
+    const userId = this.authService.getUserId();
+    if (!userId) return;
+
+    this.usersService.getUserById(userId).subscribe({
+      next: (user: UserModel) => {
+        this.currentUser = user;
+        this.username = user.username;
+        this.email = user.email;
+        this.draftName = user.username;
+        this.profileImage = this.loadProfilePicture();
+        this.memberSince = this.loadMemberSince();
+
+        this.flowers = user.plants ?? [];
+        this.tips = user.tips ?? [];
+        this.userImages = user.images ?? [];
+
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        console.error('Could not load user profile:', err);
+        this.username = this.authService.username() || 'Username';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+ 
+  getPlantImage(plant: PlantModel): string {
+    const img = this.userImages.find((i: ImageModel) => i.idPlant === plant.id);
+    if (img) {
+      return `${API_BASE_URL}${img.filePath}`;
+    }
+    return 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80';
+  }
+
+  getTipImage(tip: TipModel): string {
+    if (tip.idImage) {
+      const img = this.userImages.find((i: ImageModel) => i.id === tip.idImage);
+      if (img) {
+        return `${API_BASE_URL}${img.filePath}`;
+      }
+    }
+    return 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80';
+  }
 
   
+  private loadProfilePicture(): string {
+    const index = localStorage.getItem('profilePicture');
+    if (index !== null) {
+      return this.availablePictures[parseInt(index, 10)] || this.availablePictures[0];
+    }
+    return this.availablePictures[0];
+  }
 
+  private loadMemberSince(): string {
+    const iso = localStorage.getItem('memberSince');
+    if (iso) {
+      const date = new Date(iso);
+      const months = ['January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'];
+      return `${months[date.getMonth()]} ${date.getFullYear()}`;
+    }
+    return '';
+  }
+
+  changeProfilePicture(index: number): void {
+    this.profileImage = this.availablePictures[index];
+    localStorage.setItem('profilePicture', index.toString());
+    this.showPicturePicker = false;
+    this.cdr.detectChanges();
+  }
+
+ 
+  openAddModal(): void {
+    this.showAddModal = true;
+  }
+
+  closeAddModal(): void {
+    this.resetAndCloseModal();
+  }
+
+
+  onFlowerImage(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+      this.selectedImageId = null;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.imagePreviewUrl = reader.result as string;
+      };
+      reader.readAsDataURL(this.selectedFile);
+    }
+  }
+
+  
+  openGalleryModal(): void {
+    const dialogRef = this.dialog.open(GalleryModal, {
+      width: '600px',
+      data: {
+        images: this.userImages,
+        baseUrl: API_BASE_URL,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((selectedImage: ImageModel | null) => {
+      if (selectedImage) {
+        this.selectedImageId = selectedImage.id;
+        this.selectedFile = null;
+        this.imagePreviewUrl = `${API_BASE_URL}${selectedImage.filePath}`;
+      }
+    });
+  }
+
+
+ saveFlower(): void {
+  if (!this.newFlower.name.trim()) {
+    return;
+  }
+
+  const userId = this.authService.getUserId();
+  if (!userId) return;
+
+  const plantName = this.newFlower.name.trim();
+
+  const plant = {
+    idUser: userId,
+    name: plantName,
+    soilType: this.newFlower.soilType || 'Clay',
+    plantingDate: this.newFlower.plantingDate || new Date().toISOString().split('T')[0],
+    tempMax: this.newFlower.tempMax ?? 25,
+    waterFrequency: this.newFlower.waterFrequency || 'TwiceAWeek',
+    location: this.newFlower.location || 'Outdoor',
+    plantType: this.newFlower.plantType || 'Flower',
+    difficulty: this.newFlower.difficulty || 'Easy',
+  };
+
+  this.plantService.createPlant(plant as any).subscribe({
+    next: () => {
+      
+      this.usersService.getUserById(userId).subscribe({
+        next: (user: UserModel) => {
+          this.flowers = user.plants ?? [];
+          this.userImages = user.images ?? [];
+          this.tips = user.tips ?? [];
+
+          
+          if (this.selectedFile) {
+            const newPlant = this.flowers.find((p: PlantModel) => p.name === plantName);
+            if (newPlant && newPlant.id) {
+              this.imageService.uploadImage(this.selectedFile!, userId, newPlant.id).subscribe({
+                next: () => {
+                  console.log('image uploaded for plant:', newPlant.id);
+                  this.loadUserProfile();
+                  this.resetAndCloseModal();
+                },
+                error: (err: any) => {
+                  console.error('Image upload failed:', err);
+                  this.resetAndCloseModal();
+                }
+              });
+            } else {
+              console.warn('Could not find newly created plant by name');
+              this.resetAndCloseModal();
+            }
+          } else {
+            this.resetAndCloseModal();
+          }
+
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.resetAndCloseModal();
+        }
+      });
+    },
+    error: (err: any) => {
+      console.error('Could not save plant:', err);
+    }
+  });
+}
+  private resetAndCloseModal(): void {
+    this.newFlower = {
+      name: '',
+      plantType: '',
+      soilType: '',
+      plantingDate: '',
+      tempMax: null,
+      waterFrequency: '',
+      location: '',
+      difficulty: '',
+    };
+    this.selectedFile = null;
+    this.imagePreviewUrl = null;
+    this.selectedImageId = null;
+    this.showAddModal = false;
+    this.cdr.detectChanges();
+  }
+
+  //profile editing
   startEditName(): void {
     this.draftName = this.username;
     this.editName = true;
   }
 
   saveName(): void {
-    if (this.draftName.trim()) {
-      this.username = this.draftName.trim();
+    if (this.draftName.trim() && this.currentUser) {
+      const newName = this.draftName.trim();
+      const userId = this.authService.getUserId();
+
+      if (userId) {
+        const updatedUser = {
+          email: this.currentUser.email,
+          passwordHash: this.currentUser.passwordHash,
+          username: newName,
+          profilePicture: this.currentUser.profilePicture,
+        };
+
+        this.usersService.updateUser(userId as any, updatedUser).subscribe({
+          next: () => {
+            this.username = newName;
+            this.currentUser!.username = newName;
+            this.authService.overrideUsername(newName);
+            this.editName = false;
+            this.cdr.detectChanges();
+          },
+          error: (err: any) => {
+            console.error('Failed to update username:', err);
+            this.editName = false;
+          }
+        });
+      }
+    } else {
+      this.editName = false;
     }
-    this.editName = false;
   }
 
   cancelEditName(): void {
@@ -126,47 +363,4 @@ export class MyAccountComponent {
   writeTip(): void {
     this.router.navigate(['/create-tip']);
   }
-  openAddModal(): void {
-    this.showAddModal = true;
-  }
-
-  closeAddModal(): void {
-    this.showAddModal = false;
-  }
-
- saveFlower(): void {
-    if (!this.newFlower.name.trim()) {
-      return;
-    }
-    this.flowers.unshift({
-      name: this.newFlower.name.trim(),
-      plantType: this.newFlower.plantType,
-      soilType: this.newFlower.soilType,
-      plantingDate: this.newFlower.plantingDate,
-      tempMax: this.newFlower.tempMax,
-      waterQuantity: this.newFlower.waterQuantity,
-      location: this.newFlower.location,
-      latin: '',
-      image: this.newFlower.image || 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80',
-      savedAt: new Date().toLocaleDateString('en-US'),
-      water: this.newFlower.waterQuantity || 'Medium',
-      sun: 'Full',
-      color: '#7d9169',
-    });
-    this.newFlower = { name: '', plantType: '', soilType: '', plantingDate: '', tempMax: null, waterQuantity: '', location: '', image: '' };
-    this.showAddModal = false;
-  }
-  onFlowerImage(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        this.newFlower.image = reader.result as string;
-      };
-      reader.readAsDataURL(input.files[0]);
-    }
-  }
-    
-   
-   
 }

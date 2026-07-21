@@ -1,11 +1,15 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink,Router  } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../shared/components/header/header';
-
+import { TipService } from '../../services/tips.service';
+import { TipModel } from '../models';
+import { FormsModule } from '@angular/forms';
+import { ImageService } from '../../services/images.service';
+import { UsersService } from '../../services/users.service';
 
 interface PremadeTip {
   theme: string;
@@ -14,26 +18,30 @@ interface PremadeTip {
   flipped: boolean;
 }
 
-interface UserTip {
-  id:number
-  username: string;
-  title: string;
-  category: string;
-  image: string;
+interface UserTip extends TipModel {
+  imageUrl: string;
+  username?: string;
 }
 
 @Component({
   selector: 'app-tips',
   standalone: true,
-  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule , HeaderComponent], 
+  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent,FormsModule],
   templateUrl: './tips.html',
   styleUrls: ['./tips.scss'],
 })
-export class TipsComponent  {
+export class TipsComponent implements OnInit {
+  private readonly apiBaseUrl = 'https://localhost:7294';
+  placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
 
-  constructor(private router: Router) {}
-  
+  constructor(
+    private router: Router,
+    private tipsService: TipService,
+    private imageService: ImageService,
+    private userService: UsersService,
+    private cdr: ChangeDetectorRef
 
+  ) {}
 
   premadeTips: PremadeTip[] = [
     { theme: 'Watering', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80', tip: 'Water your plants early in the morning to reduce evaporation and prevent fungal growth.', flipped: false },
@@ -48,25 +56,90 @@ export class TipsComponent  {
     { theme: 'Watering Cans', image: 'https://images.unsplash.com/photo-1524055988636-436cfa46e59e?w=600&q=80', tip: 'Deep, infrequent watering encourages stronger, deeper root systems.', flipped: false },
   ];
 
-  userTips: UserTip[] = [
-    { id:1, username: 'Ana Popescu', title: 'How I saved my tomatoes', category: 'Vegetables', image: 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=800&q=80' },
-    { id:2,username: 'Mihai Ionescu', title: 'Rose care in summer', category: 'Flowers', image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800&q=80' },
-  ];
+  userTips: UserTip[] = [];
   isPaused = false;
+  searchTerm = '';
+
+ngOnInit(): void {
+  this.loadAllTips();
+}
+
+private loadAllTips(): void {
+  this.tipsService.getAll().subscribe({
+    next: (tips) => this.enrichAndSetTips(tips),
+    error: (err) => console.error('Eroare la încărcarea tips', err),
+  });
+}
+
+onSearch(): void {
+  const keyword = this.searchTerm.trim();
+
+  if (!keyword) {
+    this.loadAllTips();
+    return;
+  }
+
+  this.tipsService.searchByKeyword(keyword).subscribe({
+    next: (results) => this.enrichAndSetTips(results),
+    error: (err) => {
+      console.error('Eroare la căutare', err);
+    },
+  });
+}
+
+private enrichAndSetTips(tips: TipModel[]): void {
+  const sortedTips = [...tips].sort((a, b) => {
+    // Înlocuiește `createdAt` cu numele exact al proprietății din TipModel (ex: a.date, a.createdDate etc.)
+    const dateA = new Date(a.date || 0).getTime();
+    const dateB = new Date(b.date || 0).getTime();
+    return dateB - dateA; // Ordine descrescătoare
+  });
+  this.userTips = sortedTips.map((tip) => ({
+    ...tip,
+    imageUrl: this.placeholderImage,
+    username: 'Loading...',
+  }));
+
+  this.cdr.detectChanges();
+
+  this.userTips.forEach((tip) => {
+    const imgId = tip.idImage || (tip as any).imageId;
+    if (imgId) {
+      this.imageService.getImageById(imgId).subscribe({
+        next: (img) => {
+          if (img?.filePath) {
+            const cleanPath = img.filePath.replace(/\\/g, '/');
+            const formattedPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+            tip.imageUrl = `${this.apiBaseUrl}${formattedPath}`;
+            this.cdr.detectChanges();
+          }
+        },
+      });
+    }
+
+    const userId = tip.idUser || (tip as any).userId;
+    if (userId) {
+      this.userService.getUsernameById(userId).subscribe({
+        next: (username) => {
+          tip.username = username;
+          this.cdr.detectChanges();
+        },
+      });
+    }
+  });
+}
 
   flipCard(tip: PremadeTip): void {
     tip.flipped = !tip.flipped;
-    this.isPaused = this.premadeTips.some(t => t.flipped);
+    this.isPaused = this.premadeTips.some((t) => t.flipped);
   }
+
   get loopedTips(): PremadeTip[] {
     return [...this.premadeTips, ...this.premadeTips];
   }
+  
 
-
-
-    addTip(): void {
-   
+  addTip(): void {
     this.router.navigate(['/create-tip']);
   }
-  
 }

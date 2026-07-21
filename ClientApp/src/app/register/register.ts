@@ -78,19 +78,24 @@ export class Register {
     const pictureIndex = this.profilePictures.indexOf(this.selectedProfilePicture);
 
     const registerData = {
-      Email: this.email,
-      Username: this.username,
-      Password: this.password,
-      Picture: pictureIndex,
-      ConfirmPassword: this.confirmPassword
+      email: this.email,
+      username: this.username,
+      password: this.password,
+      picture: pictureIndex,
+      confirmPassword: this.confirmPassword
     };
 
    
     this.authService.register(registerData).subscribe({
       next: (response) => {
         this.isLoading = false;
+//incerc sa vad daca pot sa schimb poza de profil si member since
+        const pictureIndex = this.profilePictures.indexOf(this.selectedProfilePicture!);
+        localStorage.setItem('profilePicture', pictureIndex.toString());
+        localStorage.setItem('memberSince', new Date().toISOString());
+
         console.log('Înregistrare reușită!', response);
-        this.router.navigate(['/dashboard']); 
+        this.router.navigate(['/welcome-page']); 
       },
       error: (err) => {
         this.isLoading = false;

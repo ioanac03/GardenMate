@@ -2,17 +2,17 @@ import { CommentModel } from './comment.interface';
 import { PlantModel } from './plant.interface';
 
 export interface TipModel {
-    Id: string;
-    IdUser: string;
-    IdImage?: string | null;
-    IdPlant: string;
-    Title: string;
-    Category: number; // enum -> number
-    Date: string; // DateOnly -> ISO date string
-    Season: number; // enum -> number
-    Instructions: string;
-    Tools?: string | null;
-    BestTiming?: string | null;
-    CommonMistakes?: string | null;
-    Comments?: CommentModel[] | null;
+    id: string;
+    idUser: string;
+    idImage?: string | null;
+    idPlant: string;
+    title: string;
+    category: number; // enum -> number
+    date: string; // DateOnly -> ISO date string
+    season: number; // enum -> number
+    instructions: string;
+    tools?: string | null;
+    bestTiming?: string | null;
+    commonMistakes?: string | null;
+    comments?: CommentModel[] | null;
 }

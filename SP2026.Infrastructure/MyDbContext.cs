@@ -85,8 +85,8 @@ public class MyDbContext : DbContext
         builder.Entity<UserEntity>().HasData(new UserEntity
         {
             Id = userId,
-            Email = "seeduser@example.com",
-            PasswordHash = "673d190b758967621da243f06c350ce68be4276174dc886560239fea923d4a5a", //the password is hash123
+            Email = "seeduser@gmail.com",
+            PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=", //the password is hash123
             Username = "SeedUser",
             ProfilePicture = ProfilePictures.Poza1
         });

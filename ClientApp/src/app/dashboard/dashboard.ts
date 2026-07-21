@@ -1,11 +1,17 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef,  ViewChild, inject, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink,Router  } from '@angular/router';
+import { Router  } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from '../shared/components/header/header';
+import { MatDialog } from '@angular/material/dialog';
+import { SelectPlantDialogComponent } from '../shared/components/select-plant-dialog/select-plant-dialog';
+import { ImageService } from '../../services/images.service';
+import { UsersService } from '../../services/users.service';
+import { ImageModel } from '../models';
+import { forkJoin } from 'rxjs';
 
 
 
@@ -23,7 +29,7 @@ interface ActionCard {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
+  imports: [CommonModule,  MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.scss'],
 })
@@ -32,7 +38,29 @@ export class DashboardComponent implements OnInit, OnDestroy {
   isAuthenticated = true;
   username = 'Username';
   protected readonly authService = inject(AuthService);
-  constructor(private router: Router,private cdr: ChangeDetectorRef) {}
+  constructor(private router: Router,private cdr: ChangeDetectorRef,private dialog: MatDialog,private imageService: ImageService,private userService: UsersService) {}
+
+  // ca sa poti face upload direct de pe cardul 'Upload'
+  @ViewChild('photoInput') photoInputRef!: ElementRef<HTMLInputElement>;
+
+  onCardClick(action: ActionCard): void {
+  if (action.title === 'Add a photo') {
+    this.photoInputRef.nativeElement.click();
+    return;
+  }
+
+  const routeMap: Record<string, string> = {
+    'See tips': '/tips',
+    'My garden': '/my-account',
+    'Community': '/community',
+  };
+
+  const route = routeMap[action.title];
+  if (route) {
+    this.router.navigate([route]);
+  }
+}
+  images: ImageModel[] = [];
 
   actions: ActionCard[] = [
     { title: 'See tips', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80' },
@@ -68,6 +96,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.loadImages();
     this.startAutoSlide();
   }
 
@@ -83,8 +112,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.currentIndex = 0;
     }
   }
-
- 
 
   next(): void {
     this.stopAutoSlide(); 
@@ -109,27 +136,87 @@ export class DashboardComponent implements OnInit, OnDestroy {
   toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
   }
-  
- 
 
-  logout(): void {
-   
-   
-    this.router.navigate(['/']);
-  }
-  
-  
 
-  onAddPhoto(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const file = input.files[0];
-      const reader = new FileReader();
-      reader.onload = () => {
-        this.photos.unshift({ image: reader.result as string, username: this.username });
+//loads the latest 3 images from the server and updates the photos array for the carousel.
+private loadImages(): void {
+  this.imageService.getAllImages().subscribe({
+    next: (images) => {
+      this.images = images;
+
+      const lastThree = [...images]
+        .sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime())
+        .slice(0, 3);
+
+      if (lastThree.length === 0) {
+        this.photos = [];
         this.currentIndex = 0;
-      };
-      reader.readAsDataURL(file);
-    }
+        this.cdr.detectChanges();
+        return;
+      }
+      this.photos = lastThree.map((img) => ({
+        image: `https://localhost:7294${img.filePath}`,
+        username: '...',  // showing the placeholder usernames first
+      }));
+      this.currentIndex = 0;
+      this.cdr.detectChanges();
+      //usernames for the last three images
+      lastThree.forEach((img, index) => {
+        this.userService.getUsernameById(img.idUser).subscribe({
+          next: (username) => {
+            if (this.photos[index]) {
+              this.photos[index].username = username;
+              this.cdr.detectChanges(); // Actualizăm doar numele
+            }
+          },
+          error: () => {
+            if (this.photos[index]) {
+              this.photos[index].username = 'Anonymous';
+            }
+          }
+        });
+      });
+    },
+    error: (err) => {
+      console.error('Eroare la încărcarea imaginilor', err);
+    },
+  });
+}
+  onAddPhoto(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  if (!input.files || input.files.length === 0) return;
+
+  const file = input.files[0];
+  input.value = ''; // reset, ca userul sa poata reselecta acelasi fisier ulterior daca anuleaza
+
+  const userId = this.authService.getUserId();
+  if (!userId) {
+    console.error('Trebuie să fii autentificat pentru a adăuga o poză');
+    return;
   }
+
+  const dialogRef = this.dialog.open(SelectPlantDialogComponent, {
+    width: '400px',
+    data: { userId },
+  });
+
+  dialogRef.afterClosed().subscribe((plantId: string | undefined) => {
+    if (!plantId) return; // userul a anulat modalul
+
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('userId', userId);
+    formData.append('plantId', plantId);
+
+    this.imageService.createImage(formData).subscribe({
+      next: (savedImage) => {
+        console.log('Imagine salvată cu succes', savedImage);
+        this.loadImages();
+      },
+      error: (err) => {
+        console.error('Eroare la adăugarea pozei', err);
+      },
+    });
+  });
+}
 }
