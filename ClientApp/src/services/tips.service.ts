@@ -51,8 +51,8 @@ export class TipService {
 
   // GET /api/Tip/search?keyword= — flat TipModel
   searchByKeyword(keyword: string): Observable<TipModel[]> {
-    const params = new HttpParams().set('keyword', keyword);
-    return this.http.get<TipModel[]>(`${this.apiUrl}/search`, { params });
+    //const params = new HttpParams().set('keyword', keyword);
+    return this.http.get<TipModel[]>(`${this.apiUrl}/search/${ keyword }`);
   }
 
   // POST /api/Tip
