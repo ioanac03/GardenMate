@@ -24,7 +24,9 @@ public class MyDbContext : DbContext
         builder.Entity<ImageEntity>()
             .HasOne(i => i.User)
             .WithMany(u => u.Images)
-            .HasForeignKey("IdUser");
+            .HasForeignKey("IdUser"); 
+        // Sunt adaugate aici aceste linii de HasForeignKey pentru 
+        // a fi sigur da EFCore va folosi aceleasi nume pentru FK
 
         builder.Entity<ImageEntity>()
             .HasOne(i => i.Plant)
@@ -39,22 +41,22 @@ public class MyDbContext : DbContext
             .HasForeignKey(p => p.IdUser);
 
         builder.Entity<TipEntity>()
-            .HasOne<UserEntity>()
-            .WithMany(t => t.Tips)
-            .HasForeignKey(t => t.IdUser)
+            .HasOne(t => t.User)
+            .WithMany()
+            .HasForeignKey("IdUser")
             .OnDelete(DeleteBehavior.NoAction);
 
         // A plant references to a single plant, but a plant can be reffered to many tips
         builder.Entity<TipEntity>()
             .HasOne(t => t.Plant)
             .WithMany()
-            .HasForeignKey(t => t.IdPlant)
+            .HasForeignKey("IdPlant")
             .OnDelete(DeleteBehavior.NoAction);
 
         builder.Entity<TipEntity>()
-            .HasOne<ImageEntity>()
+            .HasOne(t => t.Image)
             .WithMany()
-            .HasForeignKey(t => t.IdImage)
+            .HasForeignKey("IdImage")
             .OnDelete(DeleteBehavior.NoAction);
 
         builder.Entity<CommentEntity>()
@@ -110,11 +112,11 @@ public class MyDbContext : DbContext
             UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
         });
 
-        builder.Entity<TipEntity>().HasData(new TipEntity
+        builder.Entity<TipEntity>().HasData(new
         {
             Id = Guid.Parse("a1b2c3d4-e5f6-4789-a123-456789abcdef"),
             IdUser = Guid.Parse("11111111-1111-1111-1111-111111111111"),
-            IdImage = null,
+            IdImage = Guid.Parse("33333333-3333-3333-3333-333333333333"),
             IdPlant = Guid.Parse("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
             Title = "How to water your tomatoes",
             Category = CategoryType.Watering,

@@ -49,7 +49,7 @@ namespace SP2026.Infrastructure.Repositories
         public async Task<List<TipEntity>> GetByPlantIdAsync(Guid plantId)
         {
             return await _context.Tips
-                .Where(tip => tip.IdPlant == plantId)
+                .Where(tip => tip.Plant.Id == plantId)
                 .ToListAsync();
         }
 
@@ -75,16 +75,19 @@ namespace SP2026.Infrastructure.Repositories
         public async Task<List<TipEntity>> GetAllThePlantAsync()
         {
             return await _context.Tips
+                .Include(t => t.User)
                 .Include(tip => tip.Plant)
+                .Include(t => t.Image)
                 .ToListAsync();
         }
 
         public async Task<TipEntity?> GetByIdAllThePlantAsync(Guid id)
         {
             return await _context.Tips
+                .Include(t => t.User)
                 .Include(tip => tip.Plant)
+                .Include(t => t.Image)
                 .FirstOrDefaultAsync(tip => tip.Id == id);
         }
-
     }
 }

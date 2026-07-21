@@ -40,9 +40,9 @@ public class TipService : ITipService
         var result = tips.Select(tip => new TipWithPlantModel
         {
             Id = tip.Id,
-            IdUser = tip.IdUser,
-            IdImage = tip.IdImage,
-            IdPlant = tip.IdPlant,
+            IdUser = tip.User.Id,
+            IdImage = tip.Image?.Id,
+            IdPlant = tip.Plant.Id,
             Title = tip.Title,
             Category = tip.Category,
             Date = tip.Date,
@@ -94,9 +94,9 @@ public class TipService : ITipService
         return new TipWithPlantModel
         {
             Id = tip.Id,
-            IdUser = tip.IdUser,
-            IdImage = tip.IdImage,
-            IdPlant = tip.IdPlant,
+            IdUser = tip.User.Id,
+            IdImage = tip.Image?.Id,
+            IdPlant = tip.Plant.Id,
             Title = tip.Title,
             Category = tip.Category,
             Date = tip.Date,
@@ -134,7 +134,7 @@ public class TipService : ITipService
         {
             throw new KeyNotFoundException("Entity not found");
         }
-        return entity.Adapt<List<TipModel>>();
+        return entity.Select(TipMapper.ToModel).ToList();
     }
 
     public async Task<List<TipModel>> GetBySeason(SeasonType season)
@@ -145,7 +145,7 @@ public class TipService : ITipService
         {
             throw new KeyNotFoundException("Entity not found");
         }
-        return entity.Adapt<List<TipModel>>();
+        return entity.Select(TipMapper.ToModel).ToList();
     }
 
     public async Task<List<TipWithPlantModel>> GetByType(PlantType plantType)
@@ -155,9 +155,9 @@ public class TipService : ITipService
         return tips.Select(tip => new TipWithPlantModel
         {
             Id = tip.Id,
-            IdUser = tip.IdUser,
-            IdImage = tip.IdImage,
-            IdPlant = tip.IdPlant,
+            IdUser = tip.User.Id,
+            IdImage = tip.Image?.Id,
+            IdPlant = tip.Plant.Id,
             Title = tip.Title,
             Category = tip.Category,
             Date = tip.Date,
@@ -189,9 +189,9 @@ public class TipService : ITipService
         return tips.Select(tip => new TipWithPlantModel
         {
             Id = tip.Id,
-            IdUser = tip.IdUser,
-            IdImage = tip.IdImage,
-            IdPlant = tip.IdPlant,
+            IdUser = tip.User.Id,
+            IdImage = tip.Image?.Id,
+            IdPlant = tip.Plant.Id,
             Title = tip.Title,
             Category = tip.Category,
             Date = tip.Date,
@@ -224,7 +224,7 @@ public class TipService : ITipService
         {
             throw new KeyNotFoundException("Entity not found");
         }
-        return entity.Adapt<List<TipModel>>();
+        return entity.Select(TipMapper.ToModel).ToList();
     }
 
     public async Task<List<TipModel>> SearchByKeyword(string keyword)
@@ -234,7 +234,7 @@ public class TipService : ITipService
         {
             throw new KeyNotFoundException("Entity not found");
         }
-        return entity.Adapt<List<TipModel>>();
+        return entity.Select(TipMapper.ToModel).ToList();
     }
 
     /*public async Task<List<TipWithPlantModel>> FilterTips(TipEntity.CategoryType? category, TipEntity.SeasonType? season, Difficulty? difficulty, PlantType? plantType, string? keyword)
@@ -282,8 +282,6 @@ public class TipService : ITipService
             throw new ValidationException(validationResult.Errors);
         }
 
-        var entity = model.Adapt<TipEntity>();
-
         var user = await _userRepository.GetByIdAsync(model.IdUser);
         if (user == null)
         {
@@ -296,23 +294,28 @@ public class TipService : ITipService
             throw new KeyNotFoundException("Plant not found");
         }
 
-        var image = await _imageRepository.GetByIdAsync(model.IdImage);
-        if (image == null)
+        ImageEntity? image = null;
+        if (model.IdImage.HasValue)
         {
-            throw new KeyNotFoundException("Image not found");
+            image = await _imageRepository.GetByIdAsync(model.IdImage.Value);
+            if (image == null) throw new KeyNotFoundException("Image not found");
         }
 
-        entity.Id = Guid.NewGuid();
-        entity.IdUser = model.IdUser;
-        entity.IdImage = model.IdImage;
-        entity.Title = model.Title;
-        entity.Category = model.Category;
-        entity.Date = DateOnly.FromDateTime(DateTime.Now);
-        entity.Season = model.Season;
-        entity.Instructions = model.Instructions;
-        entity.Tools = model.Tools;
-        entity.BestTiming = model.BestTiming;
-        entity.CommonMistakes = model.CommonMistakes;
+        var entity = new TipEntity
+        {
+            Id = Guid.NewGuid(),
+            User = user,
+            Plant = plant,
+            Image = image, 
+            Title = model.Title,
+            Category = model.Category,
+            Date = DateOnly.FromDateTime(DateTime.Now),
+            Season = model.Season,
+            Instructions = model.Instructions,
+            Tools = model.Tools,
+            BestTiming = model.BestTiming,
+            CommonMistakes = model.CommonMistakes
+        };
 
         _tipRepository.Add(entity);
 

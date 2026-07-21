@@ -4,7 +4,7 @@ namespace SP2026.Business.Models
     public class TipCreateModel
     {
         public required Guid IdUser { get; set; }
-        public Guid IdImage { get; set; }
+        public Guid? IdImage { get; set; }
         public required Guid IdPlant { get; set; }
         public required string Title { get; set; }
         public required CategoryType Category { get; set; }

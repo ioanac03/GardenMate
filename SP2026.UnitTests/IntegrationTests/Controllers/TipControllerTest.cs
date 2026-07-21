@@ -68,9 +68,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var tip1 = new TipEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
+                User = user,
+                Image = image,
+                Plant = plant,
                 Title = "How to water your tomatoes",
                 Category = CategoryType.Watering,
                 Date = new DateOnly(2026, 7, 4),
@@ -84,9 +84,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var tip2 = new TipEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
+                User = user,
+                Image = image,
+                Plant = plant,
                 Title = "How to fight bugs",
                 Category = CategoryType.Watering,
                 Date = new DateOnly(2026, 7, 4),
@@ -170,9 +170,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
+                User = user,
+                Image = image,
+                Plant = plant,
                 Title = "How to water your tomatoes",
                 Category = CategoryType.Watering,
                 Date = new DateOnly(2026, 7, 4),
@@ -250,9 +250,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
+                User = user,
+                Image = image,
+                Plant = plant,
                 Title = "How to water your tomatoes",
                 Category = CategoryType.Watering,
                 Date = new DateOnly(2026, 7, 4),
@@ -330,9 +330,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
+                User = user,
+                Image = image,
+                Plant = plant,
                 Title = "How to water your tomatoes",
                 Category = CategoryType.Watering,
                 Date = new DateOnly(2026, 7, 4),
@@ -427,9 +427,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
+                User = user,
+                Image = image,
+                Plant = plant,
                 Title = "How to water your tomatoes",
                 Category = CategoryType.Watering,
                 Date = new DateOnly(2026, 7, 4),
@@ -522,9 +522,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
+                User = user,
+                Image = image,
+                Plant = plant,
                 Title = "How to water your tomatoes",
                 Category = CategoryType.Watering,
                 Date = new DateOnly(2026, 7, 4),
@@ -617,9 +617,9 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var tip = new TipEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdImage = idImage,
-                IdPlant = idPlant,
+                User = user,
+                Image = image,
+                Plant = plant,
                 Title = "How to water your tomatoes",
                 Category = CategoryType.Watering,
                 Date = new DateOnly(2026, 7, 4),

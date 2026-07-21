@@ -38,7 +38,7 @@ public class UserService : IUserService
         {
             entity.Plants = _plantRepository.Find(p => p.IdUser == entity.Id).ToList();
             entity.Images = _imageRepository.Find(i => i.User.Id == entity.Id).ToList();
-            entity.Tips = _tipRepository.Find(t => t.IdUser == entity.Id).ToList();
+            entity.Tips = _tipRepository.Find(t => t.User.Id == entity.Id).ToList();
         }
 
         return entities.Adapt<IEnumerable<UserModel>>();
@@ -58,7 +58,7 @@ public class UserService : IUserService
         var model = entity.Adapt<UserModel>();
         model.Plants = _plantRepository.Find(p => p.IdUser == id).ToList();
         model.Images = _imageRepository.Find(i => i.User.Id == id).ToList();
-        model.Tips = _tipRepository.Find(t => t.IdUser == id).ToList();
+        model.Tips = _tipRepository.Find(t => t.User.Id == id).ToList();
 
         return model.Adapt<UserModel>();
     }
@@ -107,7 +107,7 @@ public class UserService : IUserService
 
         entity.Plants = _plantRepository.Find(p => p.IdUser == id).ToList();
         entity.Images = _imageRepository.Find(i => i.User.Id == id).ToList();
-        entity.Tips = _tipRepository.Find(t => t.IdUser == id).ToList();
+        entity.Tips = _tipRepository.Find(t => t.User.Id == id).ToList();
 
         _repository.Update(entity);
         await _repository.SaveChangesAsync();
@@ -121,7 +121,7 @@ public class UserService : IUserService
             throw new KeyNotFoundException("Entity not found");
         }
 
-        var tips = _tipRepository.Find(t => t.IdUser == id);
+        var tips = _tipRepository.Find(t => t.User.Id == id);
         foreach (var tip in tips)
         {
             await _tipService.Delete(tip.Id);
