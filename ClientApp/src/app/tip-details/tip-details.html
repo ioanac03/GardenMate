@@ -1,13 +1,15 @@
-
-<div class="page">
+<div class="page" *ngIf="tip">
   <app-header></app-header>
+
   <main class="main">
     <div class="tip-card">
+      
+      <!-- HEADER TIP (Avatar + Username + Menu) -->
       <div class="tip-head">
         <span class="user-avatar-sm"></span>
-        <span class="tip-username">{{ userTip.username }}</span>
+        <span class="tip-username">{{ tip.username }}</span>
 
-        <button class="dots-btn" [matMenuTriggerFor]="menu" aria-label="Opțiuni">
+        <button class="dots-btn" [matMenuTriggerFor]="menu" aria-label="Opțiuni" *ngIf="tip.idUser === authService.getUserId()">
           <mat-icon>more_vert</mat-icon>
         </button>
         <mat-menu #menu="matMenu">
@@ -22,46 +24,57 @@
         </mat-menu>
       </div>
 
+      <!-- TIP INFO (Titlu, Instrucțiuni, Meta) -->
       <div class="tip-info">
-        <h1 class="tip-title">{{ userTip.title }}</h1>
-        <p class="tip-instructions">{{ userTip.instructions }}</p>
+        <h1 class="tip-title">{{ tip.title }}</h1>
+        <p class="tip-instructions">{{ tip.instructions }}</p>
 
         <div class="tip-meta">
-          <span class="tip-category" *ngIf="userTip.category">{{ userTip.category }}</span>
-          <span class="dot" *ngIf="userTip.category && userTip.season">·</span>
-          <span class="tip-season" *ngIf="userTip.season">{{ userTip.season }}</span>
-          <span class="dot" *ngIf="(userTip.category || userTip.season) && userTip.date">·</span>
-          <span class="tip-date" *ngIf="userTip.date">{{ userTip.date }}</span>
+          <span class="tip-category" *ngIf="hasValue(tip.category)">{{ tip.category }}</span>
+          <span class="dot" *ngIf="hasValue(tip.category) && hasValue(tip.season)">·</span>
+
+          <span class="tip-season" *ngIf="hasValue(tip.season)">{{ tip.season }}</span>
+          <span class="dot" *ngIf="(hasValue(tip.category) || hasValue(tip.season)) && tip.date">·</span>
+
+          <span class="tip-date" *ngIf="tip.date">{{ tip.date }}</span>
         </div>
       </div>
 
-      <div class="plant-section" *ngIf="userTip.plant">
-        <h3 class="plant-title" *ngIf="userTip.plant.name">
+      <!-- PLANT SECTION -->
+      <div class="plant-section" *ngIf="tip.plant">
+        <h3 class="plant-title" *ngIf="tip.plant.name">
           <mat-icon class="plant-icon">local_florist</mat-icon>
-          {{ userTip.plant.name }}
+          {{ tip.plant.name }}
         </h3>
 
         <div class="plant-facts">
-          <span class="fact" *ngIf="userTip.plant.plantType">{{ userTip.plant.plantType }}</span>
-          <span class="dot" *ngIf="userTip.plant.plantType && userTip.plant.soilType">·</span>
-          <span class="fact" *ngIf="userTip.plant.soilType">Sol {{ userTip.plant.soilType }}</span>
-          <span class="dot" *ngIf="userTip.plant.soilType && userTip.plant.waterFrequency">·</span>
-          <span class="fact" *ngIf="userTip.plant.waterFrequency">{{ userTip.plant.waterFrequency }}</span>
-          <span class="dot" *ngIf="userTip.plant.waterFrequency && userTip.plant.location">·</span>
-          <span class="fact" *ngIf="userTip.plant.location">{{ userTip.plant.location }}</span>
-          <span class="dot" *ngIf="userTip.plant.location && userTip.plant.difficulty">·</span>
+          <span class="fact" *ngIf="hasValue(tip.plant.plantType)">{{ tip.plant.plantType }}</span>
+          <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)">·</span>
+
+          <span class="fact" *ngIf="hasValue(tip.plant.soilType)">Sol {{ tip.plant.soilType }}</span>
+          <span class="dot" *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)">·</span>
+
+          <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">{{ tip.plant.waterFrequency }}</span>
+          <span class="dot" *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)">·</span>
+
+          <span class="fact" *ngIf="hasValue(tip.plant.location)">{{ tip.plant.location }}</span>
+          <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)">·</span>
+
           <span
             class="fact difficulty"
-            *ngIf="userTip.plant.difficulty"
-            [ngClass]="userTip.plant.difficulty.toLowerCase()"
-          >{{ userTip.plant.difficulty }}</span>
+            *ngIf="hasValue(tip.plant.difficulty)"
+            [ngClass]="tip.plant.difficulty.toString().toLowerCase()"
+          >
+            {{ tip.plant.difficulty }}
+          </span>
         </div>
       </div>
 
+      <!-- DETAILS TOGGLE BUTTON -->
       <div
         class="details-toggle-btn"
         (click)="toggleDetails()"
-        *ngIf="userTip.tools || userTip.bestTiming || userTip.commonMistakes"
+        *ngIf="tip.tools || tip.bestTiming || tip.commonMistakes"
       >
         <span>{{ isExpanded ? 'Hide' : 'See more' }}</span>
         <mat-icon class="arrow-icon">
@@ -69,41 +82,44 @@
         </mat-icon>
       </div>
 
-      <div class="extra-details" *ngIf="isExpanded && (userTip.tools || userTip.bestTiming || userTip.commonMistakes)">
-        <div class="detail-row" *ngIf="userTip.tools">
+      <!-- EXTRA DETAILS SECTION -->
+      <div class="extra-details" *ngIf="isExpanded && (tip.tools || tip.bestTiming || tip.commonMistakes)">
+        <div class="detail-row" *ngIf="tip.tools">
           <mat-icon class="detail-icon">construction</mat-icon>
           <div class="detail-text">
             <span class="detail-label">Tools</span>
-            <span class="detail-value">{{ userTip.tools }}</span>
+            <span class="detail-value">{{ tip.tools }}</span>
           </div>
         </div>
 
-        <div class="detail-row" *ngIf="userTip.bestTiming">
+        <div class="detail-row" *ngIf="tip.bestTiming">
           <mat-icon class="detail-icon">schedule</mat-icon>
           <div class="detail-text">
             <span class="detail-label">Best timing</span>
-            <span class="detail-value">{{ userTip.bestTiming }}</span>
+            <span class="detail-value">{{ tip.bestTiming }}</span>
           </div>
         </div>
 
-        <div class="detail-row" *ngIf="userTip.commonMistakes">
+        <div class="detail-row" *ngIf="tip.commonMistakes">
           <mat-icon class="detail-icon">warning</mat-icon>
           <div class="detail-text">
             <span class="detail-label">Common mistakes</span>
-            <span class="detail-value">{{ userTip.commonMistakes }}</span>
+            <span class="detail-value">{{ tip.commonMistakes }}</span>
           </div>
         </div>
       </div>
 
+      <!-- IMAGE SECTION -->
       <div
         class="tip-image"
-        [style.backgroundImage]="'url(https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHRvbWF0b2VzfGVufDB8fDB8fHww)'"
+        [style.backgroundImage]="'url(' + (tip.imageUrl || 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&auto=format&fit=crop&q=60') + ')'"
       ></div>
 
+      <!-- COMMENTS SECTION -->
       <div class="comment-section">
         <h3 class="comment-title">Comment Section</h3>
 
-        <div class="comment" *ngFor="let comment of userTip.comments">
+        <div class="comment" *ngFor="let comment of tip.comments">
           <span class="user-avatar-sm"></span>
           <div class="comment-body">
             <span class="comment-user">{{ comment.username }}</span>
@@ -123,6 +139,7 @@
           </button>
         </div>
       </div>
+
     </div>
   </main>
 </div>

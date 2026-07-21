@@ -1,0 +1,22 @@
+<!-- gallery-modal/gallery-modal.html -->
+<h2 mat-dialog-title>Select an image</h2>
+
+<mat-dialog-content>
+  <div class="gallery-grid" *ngIf="data.images?.length; else noImages">
+    <div
+      class="gallery-item"
+      *ngFor="let image of data.images"
+      (click)="onSelectImage(image)"
+    >
+      <img [src]="getImageUrl(image)" [alt]="image.fileName" />
+    </div>
+  </div>
+
+  <ng-template #noImages>
+    <p>You don't have any uploaded images yet.</p>
+  </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onClose()">Cancel</button>
+</mat-dialog-actions>

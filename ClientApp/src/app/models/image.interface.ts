@@ -1,9 +1,9 @@
 export interface ImageModel {
-    Id: string;
-    IdUser: string;
-    IdPlant: string;
-    FileName: string;
-    FilePath: string;
-    ContentType: string;
-    UploadedAt: string; // DateTime -> ISO string
+    id: string;
+    idUser: string;
+    idPlant: string;
+    fileName: string;
+    filePath: string;
+    contentType: string;
+    uploadedAt: string; // DateTime -> ISO string
 }

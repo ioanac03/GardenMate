@@ -241,11 +241,12 @@ $ink: #2f3a2c;
 }
 
 .post-image {
-  height: 320px;
+  width: 100%;
+  height: 200px; 
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 }
-
 .post-body {
   padding: 18px;
 }
