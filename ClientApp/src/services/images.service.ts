@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Subject, tap } from 'rxjs';
 import { ImageModel } from '../app/models/image.interface';
+import { ImageCreateModel } from '../app/models';
 
 @Injectable({
   providedIn: 'root',
@@ -41,4 +42,11 @@ export class ImageService {
       .delete<void>(`${this.apiUrl}/${id}`)
       .pipe(tap(() => this.imagesChanged.next()));
   }
+  uploadImage(file: File, userId: string, plantId: string) {
+  const formData = new FormData();
+  formData.append('file', file, file.name);
+  formData.append('userId', userId);
+  formData.append('plantId', plantId);
+  return this.http.post<ImageCreateModel>(`${this.apiUrl}/upload`, formData);
+}
 }

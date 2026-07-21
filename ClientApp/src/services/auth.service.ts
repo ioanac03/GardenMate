@@ -27,6 +27,7 @@ export class AuthService {
   private readonly _userId = signal<string | null>(this.parseUserIdFromToken());
   public readonly userId = this._userId.asReadonly();
 
+
   constructor(private readonly http: HttpClient) {}
   // Returns the autenticated user's username from the JWT token stored in localStorage, or null if not logged in.
   public getUsername(): string | null {
@@ -36,6 +37,9 @@ export class AuthService {
   public getUserId(): string | null {
     return this._userId();
   }
+  public overrideUsername(newUsername: string): void {
+  this._username.set(newUsername);
+}
 
   // POST /login — send credentials, store the returned token on success.
   // withCredentials: true is required so the browser accepts the refreshToken cookie
