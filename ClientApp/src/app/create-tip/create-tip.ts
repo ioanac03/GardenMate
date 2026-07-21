@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -16,6 +16,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { GalleryModal } from '../shared/components/gallery-modal/gallery-modal';
 import { FormBuilder, FormGroup, Validators,ReactiveFormsModule} from '@angular/forms';
 import { Router } from '@angular/router';
+import { SelectPlantDialogComponent } from '../shared/components/select-plant-dialog/select-plant-dialog';
+import { ImageService } from '../../services/images.service';
 @Component({
   selector: 'app-create-tip',
   imports:[CommonModule,ReactiveFormsModule, MatMenuModule, MatButtonModule, MatIconModule,MatInputModule,MatFormFieldModule,MatSelectModule,HeaderComponent],
@@ -35,7 +37,7 @@ export class CreateTip {
   private readonly apiBaseUrl = 'https://localhost:7294';
 
 
-  constructor( private router: Router,private fb: FormBuilder,  private usersService: UsersService,private authService: AuthService,private dialog: MatDialog,private tipsService: TipService) {}
+  constructor( private cdr: ChangeDetectorRef,private router: Router,private fb: FormBuilder,  private usersService: UsersService,private authService: AuthService,private dialog: MatDialog,private tipsService: TipService,private imageService: ImageService) {}
   ngOnInit(): void {
     this.buildForm();   
     this.loadUserInfo();  
@@ -64,19 +66,47 @@ export class CreateTip {
   }
 
 
-  onAddPhoto(event: Event): void {
+   onAddPhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
-    
-    if (input.files && input.files.length > 0) {
-      this.selectedFile = input.files[0];
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        this.imagePreviewUrl = reader.result as string; 
-      };
-      reader.readAsDataURL(this.selectedFile);
+    if (!input.files || input.files.length === 0) return;
+  
+    const file = input.files[0];
+    input.value = ''; // reset, ca userul sa poata reselecta acelasi fisier ulterior daca anuleaza
+  
+    const userId = this.authService.getUserId();
+    if (!userId) {
+      console.error('Trebuie să fii autentificat pentru a adăuga o poză');
+      return;
     }
+  
+    const dialogRef = this.dialog.open(SelectPlantDialogComponent, {
+      width: '400px',
+      data: { userId },
+    });
+  
+    dialogRef.afterClosed().subscribe((plantId: string | undefined) => {
+      if (!plantId) return; // userul a anulat modalul
+  
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('userId', userId);
+      formData.append('plantId', plantId);
+  
+      this.imageService.createImage(formData).subscribe({
+        next: (savedImage) => {
+          console.log('Imagine salvată cu succes', savedImage);
+          this.userImages.push(savedImage);
+          this.selectedImageId = savedImage.id;
+          this.imagePreviewUrl = `${this.apiBaseUrl}${savedImage.filePath}`;
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          console.error('Eroare la adăugarea pozei', err);
+        },
+      });
+    });
   }
+
   openGalleryModal(): void {
     const dialogRef = this.dialog.open(GalleryModal, {
       width: '600px',
@@ -91,9 +121,12 @@ export class CreateTip {
         this.selectedImageId = selectedImage.id;
         this.selectedFile = null;
         this.imagePreviewUrl = `${this.apiBaseUrl}${selectedImage.filePath}`;
+        this.cdr.detectChanges();
       }
     });
   }
+
+
     private buildForm(): void {
     this.tipForm = this.fb.group({
       title: ['', [Validators.required, Validators.maxLength(200)]],
@@ -105,6 +138,8 @@ export class CreateTip {
       commonMistakes: ['', Validators.maxLength(2000)],
     });
   }
+
+
   onSubmit(): void {
     if (this.tipForm.invalid) {
       this.tipForm.markAllAsTouched();
