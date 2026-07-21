@@ -12,11 +12,9 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-<<<<<<<< HEAD:SP2026.Infrastructure/Migrations/20260721133200_Create db and tables.Designer.cs
-    [Migration("20260721133200_Create db and tables")]
-========
+
     [Migration("20260721111121_Create db and tables")]
->>>>>>>> origin/main:SP2026.Infrastructure/Migrations/20260721111121_Create db and tables.Designer.cs
+
     partial class Createdbandtables
     {
         /// <inheritdoc />
