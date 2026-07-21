@@ -137,13 +137,15 @@ ngOnInit() {
     });
   }
 
-  addComment(): void {
+addComment(): void {
   const text = this.newComment.trim();
   if (!text) return;
+
   const userId = this.authService.getUserId();
   if (!userId) return;
+
   const newComment: CommentCreateModel = {
-    idUser: userId, // în varianta reală, vine din auth service
+    idUser: userId,
     idTip: this.tip.id,
     description: text,
     date: new Date().toISOString().split('T')[0],
@@ -151,17 +153,34 @@ ngOnInit() {
 
   this.commentService.createComment(newComment).subscribe({
     next: (savedComment) => {
-      this.tip.comments.push(savedComment);
+      const enrichedComment: ExtendedCommentModel = {
+        ...savedComment,
+        username: this.tip.username, // fallback rapid, optional
+      };
+
+      this.tip.comments.push(enrichedComment);
       this.newComment = '';
+
+      // completezi cu username-ul REAL al userului curent (nu al autorului tip-ului)
+      this.userService.getUsernameById(userId).subscribe({
+        next: (username) => {
+          enrichedComment.username = username;
+          this.cdr.detectChanges();
+        },
+      });
     },
     error: (err) => {
       console.error('Eroare la adăugarea comentariului', err);
-      // aici poți afișa un mesaj de eroare userului (snackbar/toast)
     },
   });
 }
   private loadCommentUsernames(): void {
   if (!this.tip.comments || this.tip.comments.length === 0) return;
+  this.tip.comments.sort(
+    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+  );
+
+ 
   const usernameRequests = this.tip.comments.map((comment) =>
     this.userService.getUsernameById(comment.idUser)
   );
