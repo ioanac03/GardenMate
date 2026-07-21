@@ -6,6 +6,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from '../shared/components/header/header';
+import { MatDialog } from '@angular/material/dialog';
+import { SelectPlantDialogComponent } from '../shared/components/select-plant-dialog/select-plant-dialog';
+import { ImageService } from '../../services/images.service';
 
 
 
@@ -32,7 +35,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   isAuthenticated = true;
   username = 'Username';
   protected readonly authService = inject(AuthService);
-  constructor(private router: Router,private cdr: ChangeDetectorRef) {}
+  constructor(private router: Router,private cdr: ChangeDetectorRef,private dialog: MatDialog,private imageService: ImageService) {}
 
   actions: ActionCard[] = [
     { title: 'See tips', image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80' },
@@ -120,16 +123,40 @@ export class DashboardComponent implements OnInit, OnDestroy {
   
   
 
-  onAddPhoto(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const file = input.files[0];
-      const reader = new FileReader();
-      reader.onload = () => {
-        this.photos.unshift({ image: reader.result as string, username: this.username });
-        this.currentIndex = 0;
-      };
-      reader.readAsDataURL(file);
-    }
+onAddPhoto(event: Event): void {
+  const input = event.target as HTMLInputElement;
+  if (!input.files || input.files.length === 0) return;
+
+  const file = input.files[0];
+  input.value = ''; // reset, ca userul sa poata reselecta acelasi fisier ulterior daca anuleaza
+
+  const userId = this.authService.getUserId();
+  if (!userId) {
+    console.error('Trebuie să fii autentificat pentru a adăuga o poză');
+    return;
   }
+
+  const dialogRef = this.dialog.open(SelectPlantDialogComponent, {
+    width: '400px',
+    data: { userId },
+  });
+
+  dialogRef.afterClosed().subscribe((plantId: string | undefined) => {
+    if (!plantId) return; // userul a anulat modalul
+
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('userId', userId);
+    formData.append('plantId', plantId);
+
+    this.imageService.createImage(formData).subscribe({
+      next: (savedImage) => {
+        console.log('Imagine salvată cu succes', savedImage);
+      },
+      error: (err) => {
+        console.error('Eroare la adăugarea pozei', err);
+      },
+    });
+  });
+}
 }
