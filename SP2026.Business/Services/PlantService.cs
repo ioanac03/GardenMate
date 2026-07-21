@@ -14,13 +14,13 @@ namespace SP2026.Business.Services
 {
     public class PlantService : IPlantService
     {
-        private readonly IRepository<PlantEntity> _repository;
+        private readonly IPlantRepository _repository;
         private readonly IRepository<UserEntity> _userRepository;
         private readonly IRepository<ImageEntity> _imageRepository;
         private readonly IImageService _imageService;
         private readonly IValidator<PlantCreateModel> _validator;
 
-        public PlantService(IRepository<PlantEntity> repository, IRepository<UserEntity> userRepository, IRepository<ImageEntity> imageRepository, IImageService imageService, IValidator<PlantCreateModel> validator)
+        public PlantService(IPlantRepository repository, IRepository<UserEntity> userRepository, IRepository<ImageEntity> imageRepository, IImageService imageService, IValidator<PlantCreateModel> validator)
         {
             _repository = repository;
             _userRepository = userRepository;
@@ -31,18 +31,18 @@ namespace SP2026.Business.Services
 
         public async Task<IEnumerable<PlantModel>> GetAll()
         {
-            var entities = await _repository.GetAllAsync();
-            return entities.Adapt<IEnumerable<PlantModel>>();
+            var entities = await _repository.GetAllWithDetailsAsync();
+            return entities.Select(PlantMapper.ToModel);
         }
 
         public async Task<PlantModel> GetById(Guid id)
         {
-            var entity = await _repository.GetByIdAsync(id);
+            var entity = await _repository.GetByIdWithDetailsAsync(id);
             if (entity == null)
             {
                 throw new KeyNotFoundException("Entity not found");
             }
-                return entity.Adapt<PlantModel>();
+            return PlantMapper.ToModel(entity);
         }
 
         public async Task Create(PlantCreateModel model)
@@ -63,7 +63,7 @@ namespace SP2026.Business.Services
             var entity = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = model.IdUser,
+                User = user,
                 Name = model.Name,
                 SoilType = model.SoilType,
                 PlantingDate = model.PlantingDate,

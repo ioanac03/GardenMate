@@ -31,7 +31,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Test Planta",
                 SoilType = 0,
                 PlantType = 0,
@@ -90,7 +90,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Test Planta",
                 SoilType = 0,
                 PlantType = 0,
@@ -149,7 +149,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                            User = user,
                 Name = "Test Planta",
                 SoilType = 0,
                 PlantType = 0,
@@ -205,7 +205,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Test Planta",
                 SoilType = 0,
                 PlantType = 0,

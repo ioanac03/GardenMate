@@ -1,15 +1,18 @@
 ﻿using FluentValidation;
 using Mapster;
+using SP2026.Business.Mappers;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace SP2026.Business.Services;
 
 public class UserService : IUserService
 {
-    private readonly IRepository<UserEntity> _repository;
+    private readonly IUserRepository _repository;
     private readonly IRepository<PlantEntity> _plantRepository;
     private readonly IRepository<ImageEntity> _imageRepository;
     private readonly IRepository<TipEntity> _tipRepository;
@@ -18,7 +21,7 @@ public class UserService : IUserService
     private readonly IValidator<UserCreateModel> _validator;
 
     // Trebuie adaugate aceste 3 repositorys pentru a accesa tabelele de Plants,Images,Tips
-    public UserService(IRepository<UserEntity> repository, IRepository<PlantEntity> plantRepository, IRepository<ImageEntity> imageRepository, 
+    public UserService(IUserRepository repository, IRepository<PlantEntity> plantRepository, IRepository<ImageEntity> imageRepository,
         IRepository<TipEntity> tipRepository, IPlantService plantService, ITipService tipService,
         IValidator<UserCreateModel> validator)
     {
@@ -33,20 +36,13 @@ public class UserService : IUserService
 
     public async Task<IEnumerable<UserModel>> GetAll()
     {
-        var entities = await _repository.GetAllAsync();
-        foreach (var entity in entities)
-        {
-            entity.Plants = _plantRepository.Find(p => p.IdUser == entity.Id).ToList();
-            entity.Images = _imageRepository.Find(i => i.User.Id == entity.Id).ToList();
-            entity.Tips = _tipRepository.Find(t => t.User.Id == entity.Id).ToList();
-        }
-
-        return entities.Adapt<IEnumerable<UserModel>>();
+        var entities = await _repository.GetAllWithDetailsAsync();
+        return entities.Select(UserMapper.ToModel);
     }
 
     public async Task<UserModel> GetById(Guid id)
     {
-        var entity = await _repository.GetByIdAsync(id);
+        var entity = await _repository.GetByIdWithDetailsAsync(id);
 
         // Aici ar trebui sa verific entity == null nu model, pentru ca altfel nu intra pe if
         // Plus trebuia verificat inainte de popularea modelului
@@ -55,12 +51,7 @@ public class UserService : IUserService
             throw new KeyNotFoundException("Entity not found");
         }
 
-        var model = entity.Adapt<UserModel>();
-        model.Plants = _plantRepository.Find(p => p.IdUser == id).ToList();
-        model.Images = _imageRepository.Find(i => i.User.Id == id).ToList();
-        model.Tips = _tipRepository.Find(t => t.User.Id == id).ToList();
-
-        return model.Adapt<UserModel>();
+        return UserMapper.ToModel(entity);
     }
 
     public async Task Create(UserCreateModel model)
@@ -103,9 +94,10 @@ public class UserService : IUserService
         entity.Email = model.Email;
         entity.Username = model.Username;
         entity.ProfilePicture = model.Picture;
-        entity.PasswordHash = model.PasswordHash;
+        var password = GetHash(model.PasswordHash);
+        entity.PasswordHash = password;
 
-        entity.Plants = _plantRepository.Find(p => p.IdUser == id).ToList();
+        entity.Plants = _plantRepository.Find(p => p.User.Id == id).ToList();
         entity.Images = _imageRepository.Find(i => i.User.Id == id).ToList();
         entity.Tips = _tipRepository.Find(t => t.User.Id == id).ToList();
 
@@ -127,7 +119,7 @@ public class UserService : IUserService
             await _tipService.Delete(tip.Id);
         }
 
-        var plants = _plantRepository.Find(p => p.IdUser == id);
+        var plants = _plantRepository.Find(p => p.User.Id == id);
         foreach (var plant in plants)
         {
             await _plantService.Delete(plant.Id);
@@ -135,5 +127,11 @@ public class UserService : IUserService
 
         _repository.Remove(entity);
         await _repository.SaveChangesAsync();
+    }
+
+    private static string GetHash(string password)
+    {
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(password));
+        return Convert.ToBase64String(hash);
     }
 }

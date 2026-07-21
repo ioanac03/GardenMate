@@ -33,7 +33,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Ghiocel123",
                 SoilType = 0,
                 PlantingDate = new DateOnly(2022, 2, 4),
@@ -135,7 +135,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Ghiocel123",
                 SoilType = 0,
                 PlantingDate = new DateOnly(2022, 2, 4),
@@ -215,7 +215,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Ghiocel123",
                 SoilType = 0,
                 PlantingDate = new DateOnly(2022, 2, 4),
@@ -295,7 +295,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Ghiocel123",
                 SoilType = 0,
                 PlantingDate = new DateOnly(2022, 2, 4),
@@ -392,7 +392,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Ghiocel123",
                 SoilType = 0,
                 PlantingDate = new DateOnly(2022, 2, 4),
@@ -487,7 +487,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Ghiocel123",
                 SoilType = 0,
                 PlantingDate = new DateOnly(2022, 2, 4),
@@ -582,7 +582,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var plant = new PlantEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
+                User = user,
                 Name = "Ghiocel123",
                 SoilType = 0,
                 PlantingDate = new DateOnly(2022, 2, 4),

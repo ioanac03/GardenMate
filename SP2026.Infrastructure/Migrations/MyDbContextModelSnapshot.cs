@@ -154,13 +154,13 @@ namespace SP2026.Infrastructure.Migrations
                             Id = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
                             Difficulty = 0,
                             IdUser = new Guid("11111111-1111-1111-1111-111111111111"),
-                            Location = 0,
+                            Location = 1,
                             Name = "Test Planta",
-                            PlantType = 0,
+                            PlantType = 2,
                             PlantingDate = new DateOnly(2026, 7, 4),
                             SoilType = 0,
                             TempMax = 20.0,
-                            WaterFrequency = 0
+                            WaterFrequency = 2
                         });
                 });
 
@@ -231,9 +231,6 @@ namespace SP2026.Infrastructure.Migrations
                     b.Property<string>("Tools")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("UserEntityId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
 
                     b.HasIndex("IdImage");
@@ -241,8 +238,6 @@ namespace SP2026.Infrastructure.Migrations
                     b.HasIndex("IdPlant");
 
                     b.HasIndex("IdUser");
-
-                    b.HasIndex("UserEntityId");
 
                     b.ToTable("Tips");
 
@@ -336,11 +331,13 @@ namespace SP2026.Infrastructure.Migrations
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.PlantEntity", b =>
                 {
-                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
                         .WithMany("Plants")
                         .HasForeignKey("IdUser")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.RefreshHashTokenEntity", b =>
@@ -366,14 +363,10 @@ namespace SP2026.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
-                        .WithMany()
+                        .WithMany("Tips")
                         .HasForeignKey("IdUser")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
-
-                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", null)
-                        .WithMany("Tips")
-                        .HasForeignKey("UserEntityId");
 
                     b.Navigation("Image");
 

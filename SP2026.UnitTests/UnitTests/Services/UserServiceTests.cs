@@ -15,7 +15,7 @@ namespace SP2026.UnitTests.UnitTests.Services
 {
     public class UserServiceTests
     {
-        private readonly Mock<IRepository<UserEntity>> _repositoryMock = new();
+        private readonly Mock<IUserRepository> _repositoryMock = new();
         private readonly Mock<IRepository<PlantEntity>> _plantRepositoryMock = new();
         private readonly Mock<IRepository<ImageEntity>> _imageRepositoryMock = new();
         private readonly Mock<IRepository<TipEntity>> _tipRepositoryMock = new();
@@ -38,7 +38,7 @@ namespace SP2026.UnitTests.UnitTests.Services
                 new() {Id = Guid.NewGuid() , Email = "nustiu@gmail.com", PasswordHash = "parola@" , Username = "Grigore"}
             };
 
-            _repositoryMock.Setup(r => r.GetAllAsync()).ReturnsAsync(users);
+            _repositoryMock.Setup(r => r.GetAllWithDetailsAsync()).ReturnsAsync(users);
             _plantRepositoryMock.Setup(r => r.Find(It.IsAny<Expression<Func<PlantEntity, bool>>>()))
                 .Returns(new List<PlantEntity>());
 

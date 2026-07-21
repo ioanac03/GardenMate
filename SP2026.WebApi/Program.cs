@@ -55,11 +55,14 @@ public class Program
         builder.Services.AddScoped<ITipRepository, TipRepository>();
         builder.Services.AddScoped<ICommentRepository, CommentRepository>();
         builder.Services.AddScoped<IImageRepository, ImageRepository>();
+        builder.Services.AddScoped<IPlantRepository, PlantRepository>();
+        builder.Services.AddScoped<IUserRepository, UserRepository>();
         builder.Services.AddScoped<IRefreshHashTokenRepository, RefreshHashTokenRepository>();
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<ICommentService, CommentService>();
         builder.Services.AddScoped<ITipService, TipService>();
         builder.Services.AddScoped<IAuthService, AuthService>();
+        
 
         builder.Services.AddScoped<IFileService, FileService>();
         builder.Services.AddScoped<IImageService, ImageService>();

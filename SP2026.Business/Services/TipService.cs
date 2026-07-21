@@ -55,7 +55,7 @@ public class TipService : ITipService
             Plant = new PlantModel
             {
                 Id = tip.Plant!.Id,
-                IdUser = tip.Plant.IdUser,
+                IdUser = tip.Plant.User.Id,
                 Name = tip.Plant.Name,
                 SoilType = tip.Plant.SoilType,
                 PlantingDate = tip.Plant.PlantingDate,
@@ -109,7 +109,7 @@ public class TipService : ITipService
             Plant = new PlantModel
             {
                 Id = tip.Plant.Id,
-                IdUser = tip.Plant.IdUser,
+                IdUser = tip.Plant.User.Id,
                 Name = tip.Plant.Name,
                 SoilType = tip.Plant.SoilType,
                 PlantingDate = tip.Plant.PlantingDate,
@@ -170,7 +170,7 @@ public class TipService : ITipService
             Plant = new PlantModel
             {
                 Id = tip.Plant!.Id,
-                IdUser = tip.Plant.IdUser,
+                IdUser = tip.Plant.User.Id,
                 Name = tip.Plant.Name,
                 SoilType = tip.Plant.SoilType,
                 PlantingDate = tip.Plant.PlantingDate,
@@ -204,7 +204,7 @@ public class TipService : ITipService
             Plant = new PlantModel
             {
                 Id = tip.Plant!.Id,
-                IdUser = tip.Plant.IdUser,
+                IdUser = tip.Plant.User.Id,
                 Name = tip.Plant.Name,
                 SoilType = tip.Plant.SoilType,
                 PlantingDate = tip.Plant.PlantingDate,

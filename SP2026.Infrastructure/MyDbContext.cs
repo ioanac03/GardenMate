@@ -36,13 +36,13 @@ public class MyDbContext : DbContext
 
         // One user has many plants, and one plant belongs to one user
         builder.Entity<PlantEntity>()
-            .HasOne<UserEntity>()
+            .HasOne(p => p.User)
             .WithMany(u => u.Plants)
-            .HasForeignKey(p => p.IdUser);
+            .HasForeignKey("IdUser");
 
         builder.Entity<TipEntity>()
             .HasOne(t => t.User)
-            .WithMany()
+            .WithMany(u => u.Tips)
             .HasForeignKey("IdUser")
             .OnDelete(DeleteBehavior.NoAction);
 
@@ -87,18 +87,18 @@ public class MyDbContext : DbContext
             Username = "Lynx"
         });
 
-        builder.Entity<PlantEntity>().HasData(new PlantEntity
+        builder.Entity<PlantEntity>().HasData(new
         {
             Id = Guid.Parse("a1b2c3d4-e5f6-47ae-a8b1-1234567890ab"),
             IdUser = Guid.Parse("11111111-1111-1111-1111-111111111111"),
             Name = "Test Planta",
-            SoilType = 0,
-            PlantType = 0,
+            SoilType = SoilType.Clay,
+            PlantType = PlantType.Flower,
             PlantingDate = new DateOnly(2026, 7, 4),
             TempMax = 20.0,
-            WaterFrequency = 0,
-            Difficulty = 0,
-            Location = 0
+            WaterFrequency = Water.TwiceAWeek,
+            Difficulty = Difficulty.Easy,
+            Location = PlantLocation.Outdoor
         });
 
         builder.Entity<ImageEntity>().HasData(new
