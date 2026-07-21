@@ -90,7 +90,7 @@ export class Register {
       next: (response) => {
         this.isLoading = false;
         console.log('Înregistrare reușită!', response);
-        this.router.navigate(['/dashboard']); 
+        this.router.navigate(['/welcome-page']); 
       },
       error: (err) => {
         this.isLoading = false;
