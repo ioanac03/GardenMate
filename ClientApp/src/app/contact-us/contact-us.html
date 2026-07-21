@@ -1,0 +1,45 @@
+<div class="page">
+  <app-header></app-header>
+
+  <!-- decorative leaves -->
+  <svg class="leaf-deco leaf-1" viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/>
+  </svg>
+  <svg class="leaf-deco leaf-2" viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/>
+  </svg>
+  <svg class="leaf-deco leaf-3" viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/>
+  </svg>
+  <svg class="leaf-deco leaf-4" viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/>
+  </svg>
+
+  <main class="main">
+    <div class="contact-card">
+      <!-- header verde -->
+      <div class="contact-header">
+        <div class="contact-logo">
+         
+          <span class="logo-text">GARDENMATE</span>
+        </div>
+        <h1 class="contact-title">Get in Touch</h1>
+        <p class="contact-sub">A question about your garden? We're here to help things grow.</p>
+      </div>
+
+      <!-- Microsoft Forms embed -->
+      <div class="form-container">
+        <iframe
+          [src]="formsUrl | safe"
+          class="ms-form"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+    
+    </div>
+
+    <p class="tagline"><em>Tending gardens, one conversation at a time.</em></p>
+  </main>
+</div>

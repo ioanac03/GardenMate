@@ -1,0 +1,179 @@
+:host {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #3a4038;
+}
+
+$sage: #6b7d57;
+$sage-dark: #566647;
+$rose: #a5757c;
+$bg: #f1f3ec;
+$card: #ffffff;
+$ink: #2f3a2c;
+
+.page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: $bg;
+}
+
+// ============================================
+// Decorative leaves
+// ============================================
+.leaf-deco {
+  position: absolute;
+  color: rgba(107, 125, 87, 0.16);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leaf-1 {
+  top: 8%;
+  left: 3%;
+  width: 100px;
+  height: 120px;
+  transform: rotate(-20deg);
+}
+
+.leaf-2 {
+  top: 5%;
+  right: 4%;
+  width: 70px;
+  height: 84px;
+  transform: rotate(25deg);
+  color: rgba(165, 117, 124, 0.14);
+}
+
+.leaf-3 {
+  bottom: 8%;
+  left: 5%;
+  width: 80px;
+  height: 96px;
+  transform: rotate(15deg);
+}
+
+.leaf-4 {
+  bottom: 5%;
+  right: 3%;
+  width: 110px;
+  height: 132px;
+  transform: rotate(-12deg);
+}
+
+// ============================================
+// Main content
+// ============================================
+.main {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.contact-card {
+  width: 100%;
+  background: $card;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+// ============================================
+// Header verde
+// ============================================
+.contact-header {
+  background: $sage;
+  padding: 32px 36px;
+  color: #fff;
+}
+
+.contact-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.logo-text {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.contact-title {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #fff;
+}
+
+.contact-sub {
+  font-size: 14.5px;
+  margin: 0;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+// ============================================
+// Microsoft Forms iframe
+// ============================================
+.form-container {
+  padding: 32px 36px;
+}
+
+.ms-form {
+  width: 100%;
+  min-height: 600px;
+  border: none;
+  border-radius: 12px;
+}
+
+// ============================================
+// Footer
+// ============================================
+.contact-footer {
+  text-align: center;
+  font-size: 13px;
+  color: #8a9080;
+  padding: 0 36px 28px;
+  margin: 0;
+}
+
+.tagline {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  color: #8a9080;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .contact-header {
+    padding: 24px 20px;
+  }
+  .form-container {
+    padding: 20px;
+  }
+  .contact-title {
+    font-size: 26px;
+  }
+}
