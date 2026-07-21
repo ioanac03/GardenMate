@@ -1,6 +1,8 @@
-﻿using Mapster;
+﻿using FluentValidation;
+using Mapster;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using SP2026.Business.Mappers;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
@@ -14,43 +16,50 @@ namespace SP2026.Business.Services
 {
     public class ImageService : IImageService
     {
-        public readonly IRepository<ImageEntity> _imageRepository;
+        public readonly IImageRepository _imageRepository;
         public readonly IRepository<UserEntity> _userRepository;
         private readonly IWebHostEnvironment _webHostEnvironment; // WebHostEnviroment este folosit pentru a detecta unde sunt puse pozele si a le da delete
         private readonly IRepository<PlantEntity> _plantRepository;
         private readonly IFileService _fileService;
-        private readonly IRepository<TipEntity> _tipRepository;
+        private readonly IValidator<IFormFile> _fileValidator;
 
-        public ImageService(IRepository<ImageEntity> imageRepository, IRepository<UserEntity> userRepository, IWebHostEnvironment webHostEnvironment, IRepository<PlantEntity> plantRepository, IFileService fileService, IRepository<TipEntity> tipRepository)
+        public ImageService(IImageRepository imageRepository, IRepository<UserEntity> userRepository, IWebHostEnvironment webHostEnvironment, IRepository<PlantEntity> plantRepository, IFileService fileService, IRepository<TipEntity> tipRepository, IValidator<IFormFile> fileValidator)
         {
             _imageRepository = imageRepository;
             _userRepository = userRepository;
             _webHostEnvironment = webHostEnvironment;
             _plantRepository = plantRepository;
             _fileService = fileService;
-            _tipRepository = tipRepository;
+            _fileValidator = fileValidator;
         }
 
         //GET
         public async Task<IEnumerable<ImageModel>> GetAll()
         {
-            var entities = await _imageRepository.GetAllAsync();
-            return entities.Adapt<IEnumerable<ImageModel>>();
+            var entities = await _imageRepository.GetAllWithDetailsAsync();
+            return entities.Select(ImageMapper.ToModel);
         }
 
         public async Task<ImageModel> GetById(Guid id)
         {
-            var entity = await _imageRepository.GetByIdAsync(id);
+            var entity = await _imageRepository.GetByIdWithDetailsAsync(id);
             if (entity == null)
             {
                 throw new KeyNotFoundException("Entity not found");
             }
-            return entity.Adapt<ImageModel>();
+            return ImageMapper.ToModel(entity);
         }
 
         //POST
-        public async Task<ImageCreateModel> Create(IFormFile file, Guid userId, Guid plantId)
+        public async Task<ImageModel> Create(IFormFile file, Guid userId, Guid plantId)
         {
+            var validationResult = await _fileValidator.ValidateAsync(file);
+
+            if (!validationResult.IsValid)
+            {
+                throw new ValidationException(validationResult.Errors);
+            }
+
             var user = await _userRepository.GetByIdAsync(userId);
             if (user == null)
             {
@@ -71,8 +80,8 @@ namespace SP2026.Business.Services
 
             var entity = new ImageEntity
             {
-                IdUser = userId,
-                IdPlant = plantId,
+                User = user,
+                Plant = plant,
                 FileName = fileName,
                 FilePath = $"/uploads/images/{fileName}",
                 ContentType = file.ContentType,
@@ -83,7 +92,7 @@ namespace SP2026.Business.Services
             _imageRepository.Add(entity);
             await _imageRepository.SaveChangesAsync();
 
-            return entity.Adapt<ImageCreateModel>();
+            return ImageMapper.ToModel(entity);
         }
 
         //UPDATE
@@ -112,7 +121,7 @@ namespace SP2026.Business.Services
             var entity = await _imageRepository.GetByIdAsync(id);
             if (entity == null)
             {
-                return;
+                throw new KeyNotFoundException("Entity was not found");
             }
 
             string wwwRootPath = _webHostEnvironment.WebRootPath;

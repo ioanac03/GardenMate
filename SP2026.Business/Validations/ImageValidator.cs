@@ -11,7 +11,7 @@ namespace SP2026.Business.Validations
         //the image should not occupy more than x mb and to be a valid format
         public ImageValidator()
         {
-
+            // Este o clasa noua ImageFileValidator ce verifica MB si formatul imaginii
         }
     }
 }
