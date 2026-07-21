@@ -32,7 +32,7 @@ interface UserTip extends TipModel {
 })
 export class TipsComponent implements OnInit {
   private readonly apiBaseUrl = 'https://localhost:7294';
-  placeholderImage = 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80';
+  placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
 
   constructor(
     private router: Router,

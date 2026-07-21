@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Subject, tap } from 'rxjs';
 import { CommentModel } from '../app/models/comment.interface';
+import { CommentCreateModel } from '../app/models';
 
 @Injectable({
   providedIn: 'root',
@@ -26,7 +27,7 @@ export class CommentService {
   }
 
   //POST /api/Comment
-  createComment(comment: CommentModel) {
+  createComment(comment: CommentCreateModel) {
     return this.http.post<CommentModel>(this.apiUrl, comment);
   }
 
