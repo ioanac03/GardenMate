@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../shared/components/header/header';
 import { TipService } from '../../services/tips.service';
 import { TipModel } from '../models';
-
+import { FormsModule } from '@angular/forms';
 import { ImageService } from '../../services/images.service';
 import { UsersService } from '../../services/users.service';
 
@@ -26,7 +26,7 @@ interface UserTip extends TipModel {
 @Component({
   selector: 'app-tips',
   standalone: true,
-  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent],
+  imports: [CommonModule, RouterLink, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent,FormsModule],
   templateUrl: './tips.html',
   styleUrls: ['./tips.scss'],
 })
@@ -58,52 +58,72 @@ export class TipsComponent implements OnInit {
 
   userTips: UserTip[] = [];
   isPaused = false;
+  searchTerm = '';
 
 ngOnInit(): void {
+  this.loadAllTips();
+}
+
+private loadAllTips(): void {
   this.tipsService.getAll().subscribe({
-    next: (tips) => {
-      // Punem datele inițiale + un username default/placeholder
-      this.userTips = tips.map(tip => ({ 
-        ...tip, 
-        imageUrl: this.placeholderImage,
-        username: 'Loading...' 
-      }));
-      
-      this.cdr.detectChanges(); 
+    next: (tips) => this.enrichAndSetTips(tips),
+    error: (err) => console.error('Eroare la încărcarea tips', err),
+  });
+}
 
-      this.userTips.forEach(tip => {
-        // images
-        const imgId = tip.idImage || (tip as any).imageId;
-        if (imgId) {
-          this.imageService.getImageById(imgId).subscribe({
-            next: (img) => {
-              if (img?.filePath) {
-                const cleanPath = img.filePath.replace(/\\/g, '/');
-                const formattedPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
-                tip.imageUrl = `${this.apiBaseUrl}${formattedPath}`;
-                this.cdr.detectChanges(); 
-              }
-            }
-          });
-        }
+onSearch(): void {
+  const keyword = this.searchTerm.trim();
 
-        // (get user by id)
-        const userId = tip.idUser || (tip as any).userId;
-        if (userId) {
-          this.userService.getUserById(userId).subscribe({
-            next: (user) => {
-              if (user) {
-        
-                tip.username = user.username || 'Anonymous';
-                this.cdr.detectChanges();
-              }
-            },
-            error: () => {
-              tip.username = 'User Unknown';
-              this.cdr.detectChanges();
-            }
-          });
-        }
+  if (!keyword) {
+    this.loadAllTips();
+    return;
+  }
+
+  this.tipsService.searchByKeyword(keyword).subscribe({
+    next: (results) => this.enrichAndSetTips(results),
+    error: (err) => {
+      console.error('Eroare la căutare', err);
+    },
+  });
+}
+
+private enrichAndSetTips(tips: TipModel[]): void {
+  const sortedTips = [...tips].sort((a, b) => {
+    // Înlocuiește `createdAt` cu numele exact al proprietății din TipModel (ex: a.date, a.createdDate etc.)
+    const dateA = new Date(a.date || 0).getTime();
+    const dateB = new Date(b.date || 0).getTime();
+    return dateB - dateA; // Ordine descrescătoare
+  });
+  this.userTips = sortedTips.map((tip) => ({
+    ...tip,
+    imageUrl: this.placeholderImage,
+    username: 'Loading...',
+  }));
+
+  this.cdr.detectChanges();
+
+  this.userTips.forEach((tip) => {
+    const imgId = tip.idImage || (tip as any).imageId;
+    if (imgId) {
+      this.imageService.getImageById(imgId).subscribe({
+        next: (img) => {
+          if (img?.filePath) {
+            const cleanPath = img.filePath.replace(/\\/g, '/');
+            const formattedPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+            tip.imageUrl = `${this.apiBaseUrl}${formattedPath}`;
+            this.cdr.detectChanges();
+          }
+        },
+      });
+    }
+
+    const userId = tip.idUser || (tip as any).userId;
+    if (userId) {
+      this.userService.getUsernameById(userId).subscribe({
+        next: (username) => {
+          tip.username = username;
+          this.cdr.detectChanges();
+        },
       });
     }
   });
@@ -117,7 +137,7 @@ ngOnInit(): void {
   get loopedTips(): PremadeTip[] {
     return [...this.premadeTips, ...this.premadeTips];
   }
-
+  
 
   addTip(): void {
     this.router.navigate(['/create-tip']);
