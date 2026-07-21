@@ -113,7 +113,7 @@ namespace SP2026.Business.Services
                 throw new KeyNotFoundException("Entity not found");
             }
 
-            var imagine = _imageRepository.Find(i => i.IdPlant == id).FirstOrDefault();
+            var imagine = _imageRepository.Find(i => i.Plant.Id == id).FirstOrDefault();
             if (imagine != null)
             {
                 await _imageService.Delete(imagine.Id);

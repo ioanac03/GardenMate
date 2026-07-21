@@ -37,7 +37,7 @@ public class UserService : IUserService
         foreach (var entity in entities)
         {
             entity.Plants = _plantRepository.Find(p => p.IdUser == entity.Id).ToList();
-            entity.Images = _imageRepository.Find(i => i.IdUser == entity.Id).ToList();
+            entity.Images = _imageRepository.Find(i => i.User.Id == entity.Id).ToList();
             entity.Tips = _tipRepository.Find(t => t.IdUser == entity.Id).ToList();
         }
 
@@ -57,7 +57,7 @@ public class UserService : IUserService
 
         var model = entity.Adapt<UserModel>();
         model.Plants = _plantRepository.Find(p => p.IdUser == id).ToList();
-        model.Images = _imageRepository.Find(i => i.IdUser == id).ToList();
+        model.Images = _imageRepository.Find(i => i.User.Id == id).ToList();
         model.Tips = _tipRepository.Find(t => t.IdUser == id).ToList();
 
         return model.Adapt<UserModel>();
@@ -106,7 +106,7 @@ public class UserService : IUserService
         entity.PasswordHash = model.PasswordHash;
 
         entity.Plants = _plantRepository.Find(p => p.IdUser == id).ToList();
-        entity.Images = _imageRepository.Find(i => i.IdUser == id).ToList();
+        entity.Images = _imageRepository.Find(i => i.User.Id == id).ToList();
         entity.Tips = _tipRepository.Find(t => t.IdUser == id).ToList();
 
         _repository.Update(entity);

@@ -22,9 +22,15 @@ public class MyDbContext : DbContext
 
         // One user has many images, and one image belongs to one user
         builder.Entity<ImageEntity>()
-            .HasOne<UserEntity>()
+            .HasOne(i => i.User)
             .WithMany(u => u.Images)
-            .HasForeignKey(i => i.IdUser);
+            .HasForeignKey("IdUser");
+
+        builder.Entity<ImageEntity>()
+            .HasOne(i => i.Plant)
+            .WithMany()
+            .HasForeignKey("IdPlant")
+            .OnDelete(DeleteBehavior.NoAction);
 
         // One user has many plants, and one plant belongs to one user
         builder.Entity<PlantEntity>()
@@ -49,12 +55,6 @@ public class MyDbContext : DbContext
             .HasOne<ImageEntity>()
             .WithMany()
             .HasForeignKey(t => t.IdImage)
-            .OnDelete(DeleteBehavior.NoAction);
-
-        builder.Entity<ImageEntity>()
-            .HasOne<PlantEntity>()
-            .WithMany()
-            .HasForeignKey(i => i.IdPlant)
             .OnDelete(DeleteBehavior.NoAction);
 
         builder.Entity<CommentEntity>()
@@ -99,7 +99,7 @@ public class MyDbContext : DbContext
             Location = 0
         });
 
-        builder.Entity<ImageEntity>().HasData(new ImageEntity
+        builder.Entity<ImageEntity>().HasData(new
         {
             Id = Guid.Parse("33333333-3333-3333-3333-333333333333"),
             IdUser = Guid.Parse("11111111-1111-1111-1111-111111111111"),

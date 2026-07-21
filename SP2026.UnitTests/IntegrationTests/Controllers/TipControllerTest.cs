@@ -52,8 +52,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var image = new ImageEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdPlant = idPlant,
+                User = user,
+                Plant = plant,
                 FilePath = "/uploads/images/cactus1.jpg",
                 ContentType = "image/jpeg",
                 FileName = "cactus1.jpg",
@@ -154,8 +154,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var image = new ImageEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdPlant = idPlant,
+                User = user,
+                Plant = plant,
                 FilePath = "/uploads/images/cactus1.jpg",
                 ContentType = "image/jpeg",
                 FileName = "cactus1.jpg",
@@ -234,8 +234,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var image = new ImageEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdPlant = idPlant,
+                User = user,
+                Plant = plant,
                 FilePath = "/uploads/images/cactus1.jpg",
                 ContentType = "image/jpeg",
                 FileName = "cactus1.jpg",
@@ -314,8 +314,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var image = new ImageEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdPlant = idPlant,
+                User = user,
+                Plant = plant,
                 FilePath = "/uploads/images/cactus1.jpg",
                 ContentType = "image/jpeg",
                 FileName = "cactus1.jpg",
@@ -411,8 +411,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var image = new ImageEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdPlant = idPlant,
+                User = user,
+                Plant = plant,
                 FilePath = "/uploads/images/cactus1.jpg",
                 ContentType = "image/jpeg",
                 FileName = "cactus1.jpg",
@@ -506,8 +506,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var image = new ImageEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdPlant = idPlant,
+                User = user,
+                Plant = plant,
                 FilePath = "/uploads/images/cactus1.jpg",
                 ContentType = "image/jpeg",
                 FileName = "cactus1.jpg",
@@ -601,8 +601,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var image = new ImageEntity
             {
                 Id = Guid.NewGuid(),
-                IdUser = idUser,
-                IdPlant = idPlant,
+                User = user,
+                Plant = plant,
                 FilePath = "/uploads/images/cactus1.jpg",
                 ContentType = "image/jpeg",
                 FileName = "cactus1.jpg",

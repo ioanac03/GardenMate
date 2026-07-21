@@ -67,12 +67,14 @@ namespace SP2026.Business.Services
                 throw new KeyNotFoundException("Tip not found");
             }
 
-            var entity = model.Adapt<CommentEntity>();
-            entity.Id = Guid.NewGuid();
-            entity.Tip = tip;
-            entity.User = user;
-            entity.Description = model.Description;
-            entity.Date = DateOnly.FromDateTime(DateTime.Now);
+            var entity = new CommentEntity
+            {
+                Id = Guid.NewGuid(),
+                User = user,
+                Tip = tip,
+                Description = model.Description,
+                Date = DateOnly.FromDateTime(DateTime.Now) 
+            };
             _repository.Add(entity);
             await _repository.SaveChangesAsync();
 
