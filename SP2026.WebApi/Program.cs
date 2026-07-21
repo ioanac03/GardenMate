@@ -53,11 +53,16 @@ public class Program
 
         builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         builder.Services.AddScoped<ITipRepository, TipRepository>();
+        builder.Services.AddScoped<ICommentRepository, CommentRepository>();
+        builder.Services.AddScoped<IImageRepository, ImageRepository>();
+        builder.Services.AddScoped<IPlantRepository, PlantRepository>();
+        builder.Services.AddScoped<IUserRepository, UserRepository>();
         builder.Services.AddScoped<IRefreshHashTokenRepository, RefreshHashTokenRepository>();
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<ICommentService, CommentService>();
         builder.Services.AddScoped<ITipService, TipService>();
         builder.Services.AddScoped<IAuthService, AuthService>();
+        
 
         builder.Services.AddScoped<IFileService, FileService>();
         builder.Services.AddScoped<IImageService, ImageService>();
@@ -68,6 +73,7 @@ public class Program
         builder.Services.AddScoped<IValidator<CommentCreateModel>, CommentCreateValidator>();
         builder.Services.AddScoped<IValidator<PlantCreateModel>, PlantCreateModelValidator>();
         builder.Services.AddScoped<IValidator<RegisterRequestModel>, RegisterRequestValidator>();
+        builder.Services.AddScoped<IValidator<IFormFile>, ImageFileValidator>();
 
         // Pentru a putea face ca utilizatorul sa aleaga doar din elementele din Enum.
         builder.Services.AddSwaggerGen(options =>

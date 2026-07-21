@@ -13,10 +13,10 @@ namespace SP2026.Business.Models
 
         public required string Username { get; set; }
 
-        public List<PlantEntity>? Plants { get; set; }
+        public List<PlantModel>? Plants { get; set; }
 
-        public List<ImageEntity>? Images { get; set; }
+        public List<ImageModel>? Images { get; set; }
 
-        public List<TipEntity>? Tips { get; set; }
+        public List<TipModel>? Tips { get; set; }
     }
 }

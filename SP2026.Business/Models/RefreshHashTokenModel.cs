@@ -1,4 +1,5 @@
-﻿namespace SP2026.Business.Models;
+namespace SP2026.Business.Models;
+
 
 public class RefreshHashTokenModel
 {
