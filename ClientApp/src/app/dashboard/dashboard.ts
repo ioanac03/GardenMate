@@ -138,11 +138,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
 
-  logout(): void {
-   
-   
-    this.router.navigate(['/']);
-  }
 //loads the latest 3 images from the server and updates the photos array for the carousel.
 private loadImages(): void {
   this.imageService.getAllImages().subscribe({
@@ -156,24 +151,30 @@ private loadImages(): void {
       if (lastThree.length === 0) {
         this.photos = [];
         this.currentIndex = 0;
+        this.cdr.detectChanges();
         return;
       }
-
-      const usernameRequests = lastThree.map((img) =>
-        this.userService.getUsernameById(img.idUser)
-      );
-
-      forkJoin(usernameRequests).subscribe({
-        next: (usernames) => {
-          this.photos = lastThree.map((img, i) => ({
-            image: `https://localhost:7294${img.filePath}`,
-            username: usernames[i],
-          }));
-          this.currentIndex = 0;
-        },
-        error: (err) => {
-          console.error('Eroare la încărcarea username-urilor', err);
-        },
+      this.photos = lastThree.map((img) => ({
+        image: `https://localhost:7294${img.filePath}`,
+        username: '...',  // showing the placeholder usernames first
+      }));
+      this.currentIndex = 0;
+      this.cdr.detectChanges();
+      //usernames for the last three images
+      lastThree.forEach((img, index) => {
+        this.userService.getUsernameById(img.idUser).subscribe({
+          next: (username) => {
+            if (this.photos[index]) {
+              this.photos[index].username = username;
+              this.cdr.detectChanges(); // Actualizăm doar numele
+            }
+          },
+          error: () => {
+            if (this.photos[index]) {
+              this.photos[index].username = 'Anonymous';
+            }
+          }
+        });
       });
     },
     error: (err) => {
