@@ -3,21 +3,65 @@ import { Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { Router } from '@angular/router';
 import {MatInputModule} from '@angular/material/input';
 import { MatFormFieldModule} from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
 import { HeaderComponent } from '../shared/components/header/header';
+import {UsersService} from '../../services/users.service';
+import {TipService} from '../../services/tips.service';
+import {PlantModel} from '../models/plant.interface';
+import { AuthService } from '../../services/auth.service';
+import { ImageModel } from '../models';
+import { MatDialog } from '@angular/material/dialog';
+import { GalleryModal } from '../shared/components/gallery-modal/gallery-modal';
+import { FormBuilder, FormGroup, Validators,ReactiveFormsModule} from '@angular/forms';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-create-tip',
-  imports:[CommonModule, MatMenuModule, MatButtonModule, MatIconModule,MatInputModule,MatFormFieldModule,MatSelectModule,HeaderComponent ],
+  imports:[CommonModule,ReactiveFormsModule, MatMenuModule, MatButtonModule, MatIconModule,MatInputModule,MatFormFieldModule,MatSelectModule,HeaderComponent],
   templateUrl: './create-tip.html',
   styleUrl: './create-tip.scss',
 })
 export class CreateTip {
   imagePreviewUrl: string | null = null;
   selectedFile: File | null = null;
-  constructor(private router: Router) {}
+  plants: PlantModel[] = [];
+  selectedPlantId: string | null = null;
+  userImages: ImageModel[] = [];
+  selectedImageId: string | null = null;
+
+  tipForm!: FormGroup;
+  
+  private readonly apiBaseUrl = 'https://localhost:7294';
+
+
+  constructor( private router: Router,private fb: FormBuilder,  private usersService: UsersService,private authService: AuthService,private dialog: MatDialog,private tipsService: TipService) {}
+  ngOnInit(): void {
+    this.buildForm();   
+    this.loadUserInfo();  
+  }
+  private loadUserInfo(): void {
+    const userId = this.authService.getUserId(); 
+    if (!userId) {
+      console.error('No user ID found in local storage.');
+      return;
+    }
+
+    this.usersService.getUserById(userId).subscribe({
+      next: (user) => {
+        this.plants = user.plants ?? [];
+        this.userImages = user.images ?? [];
+      },
+      error: (err) => {
+        console.error('Error loading user plants:', err);
+      },
+    });
+  }
+
+  onPlantSelected(plantId: string): void {
+    this.selectedPlantId = plantId;
+    console.log('Selected plant ID:', this.selectedPlantId);
+  }
 
 
   onAddPhoto(event: Event): void {
@@ -26,7 +70,6 @@ export class CreateTip {
     if (input.files && input.files.length > 0) {
       this.selectedFile = input.files[0];
 
-      // Citim fișierul local pentru a genera un URL temporar de afișare în acel pătrat mic
       const reader = new FileReader();
       reader.onload = () => {
         this.imagePreviewUrl = reader.result as string; 
@@ -35,7 +78,85 @@ export class CreateTip {
     }
   }
   openGalleryModal(): void {
-    console.log('Fereastra pentru selectarea unei imagini existente din galerie...');
+    const dialogRef = this.dialog.open(GalleryModal, {
+      width: '600px',
+      data: {
+        images: this.userImages,
+        baseUrl: this.apiBaseUrl,
+      },
+    });
 
+    dialogRef.afterClosed().subscribe((selectedImage: ImageModel | null) => {
+      if (selectedImage) {
+        this.selectedImageId = selectedImage.id;
+        this.selectedFile = null;
+        this.imagePreviewUrl = `${this.apiBaseUrl}${selectedImage.filePath}`;
+      }
+    });
+  }
+    private buildForm(): void {
+    this.tipForm = this.fb.group({
+      title: ['', [Validators.required, Validators.maxLength(200)]],
+      category: ['', Validators.required],
+      season: ['', Validators.required],
+      instructions: ['', [Validators.required, Validators.maxLength(5000)]],
+      tools: ['', Validators.maxLength(1000)],
+      bestTiming: ['', Validators.maxLength(500)],
+      commonMistakes: ['', Validators.maxLength(2000)],
+    });
+  }
+  onSubmit(): void {
+    if (this.tipForm.invalid) {
+      this.tipForm.markAllAsTouched();
+      console.error('Form is invalid.');
+      return;
+    }
+
+    const userId = this.authService.getUserId();
+
+    if (!userId) {
+      console.error('No user ID found.');
+      return;
+    }
+
+    if (!this.selectedPlantId) {
+      console.error('No plant selected.');
+      return;
+    }
+
+    if (!this.selectedImageId) {
+      console.error('No image selected.');
+      return;
+    }
+
+    const formValue = this.tipForm.value;
+
+    const payload = {
+      idUser: userId,
+      idImage: this.selectedImageId,
+      idPlant: this.selectedPlantId,
+      title: formValue.title,
+      category: formValue.category,
+      date: new Date().toISOString().split('T')[0], // "2026-07-20"
+      season: formValue.season,
+      instructions: formValue.instructions,
+      tools: formValue.tools,
+      bestTiming: formValue.bestTiming,
+      commonMistakes: formValue.commonMistakes,
+    };
+
+    this.tipsService.createTip(payload).subscribe({
+      next: () => {
+        console.log('Tip created successfully!');
+        this.tipForm.reset();
+        this.selectedPlantId = null;
+        this.selectedImageId = null;
+        this.imagePreviewUrl = null;
+        this.router.navigate(['/tips']);
+      },
+      error: (err) => {
+        console.error('Error creating tip:', err);
+      },
+    });
   }
 }

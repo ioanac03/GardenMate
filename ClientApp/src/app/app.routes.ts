@@ -6,6 +6,9 @@ import { TipsComponent } from './tips/tips';
 import { CreateTip } from './create-tip/create-tip';
 import { MyAccountComponent } from './my-account/my-account';
 import { Register } from './register/register';
+import { Community } from './community/community';
+  
+
 import { TipDetailsComponent } from './tip-details/tip-details';
 import { authGuard } from './guards/auth.guard';
 
@@ -18,5 +21,6 @@ export const routes: Routes = [
   { path: 'create-tip', component:CreateTip,canActivate: [authGuard] },
   { path: 'my-account', component: MyAccountComponent,canActivate: [authGuard] },
   { path: 'register', component: Register },
+  {path: 'community', component: Community, canActivate: [authGuard]},
   { path: '**', redirectTo: '' },
 ];

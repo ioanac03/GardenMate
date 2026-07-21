@@ -9,7 +9,8 @@
         *ngFor="let action of actions"
         [routerLink]="
         action.title === 'See tips' ? '/tips' : 
-        action.title === 'My garden' ? '/my-account' : null"
+        action.title === 'My garden' ? '/my-account' :
+        action.title === 'Community' ? '/community' : null"
       >
         <div
           class="action-image"

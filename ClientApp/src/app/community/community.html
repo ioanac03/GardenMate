@@ -1,0 +1,72 @@
+<div class="page">
+<app-header></app-header>
+  <svg class="vine vine-top" viewBox="0 0 400 120" fill="none">
+    <path d="M0 20C60 60 120 0 180 30C240 60 300 10 400 40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M40 22c-6-14-24-16-30-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M120 12c4-16 22-20 30-14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M210 34c2-16 20-22 28-16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M320 22c6-14 24-18 32-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <svg class="leaf-deco leaf-1" viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/>
+  </svg>
+  <svg class="leaf-deco leaf-2" viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/>
+  </svg>
+  <svg class="leaf-deco leaf-3" viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/>
+  </svg>
+
+  <main class="main">
+    <section class="community-head">
+      <h1 class="community-title">Community tips</h1>
+      <p class="community-sub">Advice shared by fellow gardeners, straight from the community.</p>
+    </section>
+
+    <section class="tips-section">
+      <button
+        class="tips-arrow tips-arrow-left"
+        (click)="prevPage()"
+        [disabled]="isFirstPage"
+        aria-label="Previous tips">
+        &#8249;
+      </button>
+
+      <div class="tips-grid">
+        <article class="tip-card" *ngFor="let tip of pagedTips">
+          <div
+            class="tip-image"
+            [style.backgroundImage]="'url(' + tip.image + ')'"
+          ></div>
+          <div class="tip-body">
+            <span class="tip-category">{{ tip.category }}</span>
+            <h3 class="tip-title">{{ tip.title }}</h3>
+            <p class="tip-excerpt">{{ tip.excerpt }}</p>
+            <div class="tip-author">
+              <span class="tip-avatar"></span>
+              <span class="tip-author-name">{{ tip.author }}</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <button
+        class="tips-arrow tips-arrow-right"
+        (click)="nextPage()"
+        [disabled]="isLastPage"
+        aria-label="Next tips">
+        &#8250;
+      </button>
+    </section>
+
+    <div class="tips-pagination">
+      <span
+        class="page-dot"
+        *ngFor="let page of [].constructor(totalPages); let i = index"
+        [class.active]="i === currentPage"
+        (click)="goToPage(i)">
+      </span>
+    </div>
+  </main>
+</div>
