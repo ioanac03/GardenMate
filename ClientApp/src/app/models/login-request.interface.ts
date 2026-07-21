@@ -1,4 +1,4 @@
 export interface LoginRequestModel {
     email: string;
-    passwordHash: string;
+    password: string;
 }
