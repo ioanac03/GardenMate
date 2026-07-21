@@ -12,7 +12,7 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260721111121_Create db and tables")]
+    [Migration("20260721133200_Create db and tables")]
     partial class Createdbandtables
     {
         /// <inheritdoc />

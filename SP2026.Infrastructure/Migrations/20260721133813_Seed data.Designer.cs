@@ -12,7 +12,7 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260721111305_Seed data")]
+    [Migration("20260721133813_Seed data")]
     partial class Seeddata
     {
         /// <inheritdoc />
@@ -357,8 +357,8 @@ namespace SP2026.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
-                            Email = "seeduser@example.com",
-                            PasswordHash = "673d190b758967621da243f06c350ce68be4276174dc886560239fea923d4a5a",
+                            Email = "seeduser@gmail.com",
+                            PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=",
                             ProfilePicture = 0,
                             Username = "SeedUser"
                         });

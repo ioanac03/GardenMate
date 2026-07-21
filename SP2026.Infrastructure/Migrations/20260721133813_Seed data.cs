@@ -16,7 +16,7 @@ namespace SP2026.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "Users",
                 columns: new[] { "Id", "Email", "PasswordHash", "ProfilePicture", "Username" },
-                values: new object[] { new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), "seeduser@example.com", "673d190b758967621da243f06c350ce68be4276174dc886560239fea923d4a5a", 0, "SeedUser" });
+                values: new object[] { new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), "seeduser@gmail.com", "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=", 0, "SeedUser" });
 
             migrationBuilder.InsertData(
                 table: "Plants",
