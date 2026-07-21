@@ -23,8 +23,13 @@ export class AuthService {
 
   // Derived signal: true when a username is stored (user is logged in).
   public readonly isLoggedIn = computed(() => this._username() !== null);
+  private readonly _userId = signal<string | null>(this.parseUserIdFromToken());
+  public readonly userId = this._userId.asReadonly();
 
   constructor(private readonly http: HttpClient) {}
+  public getUserId(): string | null {
+    return this._userId();
+  }
 
   // POST /login — send credentials, store the returned token on success.
   // withCredentials: true is required so the browser accepts the refreshToken cookie
@@ -70,12 +75,14 @@ export class AuthService {
   private storeToken(token: string): void {
     localStorage.setItem(this.tokenKey, token);
     this._username.set(this.parseUsernameFromToken());
+    this._userId.set(this.parseUserIdFromToken());
   }
 
   // Remove the token and clear the username signal.
   clearToken(): void {
     localStorage.removeItem(this.tokenKey);
     this._username.set(null);
+    this._userId.set(null);
   }
 
   // Decode the JWT payload (middle segment) and read the username claim.
@@ -103,6 +110,26 @@ export class AuthService {
         return null;
     }
   }
+  private parseUserIdFromToken(): string | null {
+    const token = localStorage.getItem(this.tokenKey);
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(atob(base64));
+
+      return (
+        payload['nameid'] ??
+        payload['sub'] ??
+        payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] ??
+        null
+      );
+    } catch {
+        return null;
+    }
+  }
 
   //at the moment we do not need it
   public isUserRole(): boolean {
@@ -124,4 +151,5 @@ export class AuthService {
       return false;
     }
   }
+  
 }

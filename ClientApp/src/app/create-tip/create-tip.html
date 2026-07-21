@@ -14,29 +14,28 @@
           Share your gardening experience with the community.
         </p>
 
-        <form>
+        <form [formGroup]="tipForm" (ngSubmit)="onSubmit()">
 
           <div class="field">
             <mat-form-field appearance="outline" class="form-field">
             <mat-label>Title</mat-label>
-            <input matInput placeholder="How to..." />
+            <input matInput formControlName="title" placeholder="How to..." />
             </mat-form-field>
           </div>
-          <div class="field">
-            <mat-form-field appearance="outline" class="form-field">
-            <mat-label>Category</mat-label>
-            <mat-select>
-                <mat-option value="option">Watering</mat-option>
-                <mat-option value="option">Fertilizing</mat-option>
-                <mat-option value="option">Repotting</mat-option>
-                <mat-option value="option">PestControl</mat-option>
-                <mat-option value="option">GeneralCare</mat-option>
-            </mat-select>
-   
-            </mat-form-field>
-          </div>
+        <div class="field">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+              <mat-option value="Watering">Watering</mat-option>
+              <mat-option value="Fertilizing">Fertilizing</mat-option>
+              <mat-option value="Repotting">Repotting</mat-option>
+              <mat-option value="PestControl">PestControl</mat-option>
+              <mat-option value="GeneralCare">GeneralCare</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
 
-          <div class="image-upload-container">
+<div class="image-upload-container">
   <div
     class="image-preview"
     [style.background-image]="
@@ -79,15 +78,14 @@
   </div>
 </div>
 
-          <!-- Plant -->
+  <!-- Plant -->
 <div class="field">
   <mat-form-field appearance="outline" class="form-field">
     <mat-label>Plant</mat-label>
-    <mat-select>
-      <!-- Populezi din backend 
+    <mat-select [(value)]="selectedPlantId" (selectionChange)="onPlantSelected($event.value)">
       <mat-option *ngFor="let plant of plants" [value]="plant.id">
         {{ plant.name }}
-      </mat-option>-->
+      </mat-option>
     </mat-select>
   </mat-form-field>
 </div>
@@ -96,7 +94,7 @@
 <div class="field">
   <mat-form-field appearance="outline" class="form-field">
     <mat-label>Season</mat-label>
-    <mat-select>
+    <mat-select formControlName="season">
       <mat-option value="Spring">Spring</mat-option>
       <mat-option value="Summer">Summer</mat-option>
       <mat-option value="Autumn">Autumn</mat-option>
@@ -112,6 +110,7 @@
     <textarea
       matInput
       rows="5"
+      formControlName="instructions"
       placeholder="Describe the steps..."
     ></textarea>
   </mat-form-field>
@@ -124,6 +123,7 @@
     <textarea
       matInput
       rows="3"
+      formControlName="tools"
       placeholder="Example: watering can, pruning shears..."
     ></textarea>
   </mat-form-field>
@@ -135,6 +135,7 @@
     <mat-label>Best Timing</mat-label>
     <input
       matInput
+      formControlName="bestTiming"
       placeholder="Example: Early morning or late afternoon"
     />
   </mat-form-field>
@@ -147,6 +148,7 @@
     <textarea
       matInput
       rows="3"
+      formControlName="commonMistakes"
       placeholder="Describe mistakes to avoid..."
     ></textarea>
   </mat-form-field>
