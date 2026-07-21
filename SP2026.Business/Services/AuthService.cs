@@ -74,7 +74,7 @@ namespace SP2026.Business.Services
                 return null;
             }
 
-            var password = GetHash(request.PasswordHash);
+            var password = GetHash(request.Password);
 
             if (user.PasswordHash != password)
             {
