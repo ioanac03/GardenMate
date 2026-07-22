@@ -7,8 +7,6 @@ import { CreateTip } from './create-tip/create-tip';
 import { MyAccountComponent } from './my-account/my-account';
 import { Register } from './register/register';
 import { Community } from './community/community';
-  
-
 import { TipDetailsComponent } from './tip-details/tip-details';
 import { authGuard } from './guards/auth.guard';
 import { WelcomeComponent } from './welcome-page/welcome-page';
