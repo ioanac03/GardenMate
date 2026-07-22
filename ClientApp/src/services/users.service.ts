@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import  { Injectable } from '@angular/core';
 import { catchError, map, Observable, of, Subject, tap } from 'rxjs';
-import { UserModel } from '../app/models/user.model.interface'; 
+import { UserModel } from '../models/user.model.interface'; 
 @Injectable({
     providedIn : 'root'
 })

@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../shared/components/header/header';
 import { TipService } from '../../services/tips.service';
-import { TipModel } from '../models';
+import { TipModel } from '../../models';
 import { FormsModule } from '@angular/forms';
 import { ImageService } from '../../services/images.service';
 import { UsersService } from '../../services/users.service';

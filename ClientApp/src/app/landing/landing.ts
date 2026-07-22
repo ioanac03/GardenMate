@@ -97,7 +97,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.showPassword = !this.showPassword;
   }
   onLoginSubmit(emailValue: string, passwordValue: string): void {
-  const credentials = { email: emailValue, passwordHash: passwordValue};
+  const credentials = { email: emailValue, password: passwordValue};
 
   this.authService.login(credentials).subscribe({
     next: (response) => {

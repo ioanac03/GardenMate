@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, Subject, tap } from 'rxjs';
-import { TipModel, TipWithPlantModel, TipCreateModel } from '../app/models';
+import { TipModel, TipWithPlantModel, TipCreateModel } from '../models';
 
 @Injectable({
   providedIn: 'root',

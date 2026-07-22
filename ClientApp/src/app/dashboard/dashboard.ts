@@ -10,7 +10,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SelectPlantDialogComponent } from '../shared/components/select-plant-dialog/select-plant-dialog';
 import { ImageService } from '../../services/images.service';
 import { UsersService } from '../../services/users.service';
-import { ImageModel } from '../models';
+import { ImageModel } from '../../models';
 import { forkJoin } from 'rxjs';
 
 

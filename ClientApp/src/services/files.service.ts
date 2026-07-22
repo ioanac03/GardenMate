@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { FileDownloadResult } from '../app/models/file-download-result.interface';
+import { FileDownloadResult } from '../models/file-download-result.interface';
 
 @Injectable({
   providedIn: 'root',
