@@ -15,5 +15,6 @@ namespace SP2026.Business.Models
         public string? BestTiming { get; set; }
         public string? CommonMistakes { get; set; }
         public List<CommentModel>? Comments { get; set; }
+        public UserModel? User { get; set; }
     }
 }
