@@ -323,7 +323,7 @@ export class MyAccountComponent implements OnInit {
           email: this.currentUser.email,
           passwordHash: this.currentUser.passwordHash,
           username: newName,
-          profilePicture: this.currentUser.profilePicture,
+          picture: this.currentUser.profilePicture,
         };
 
         this.usersService.updateUser(userId as any, updatedUser).subscribe({

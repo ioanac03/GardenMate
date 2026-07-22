@@ -25,6 +25,12 @@
             <mat-form-field appearance="outline" class="form-field">
             <mat-label>Title</mat-label>
             <input matInput formControlName="title" placeholder="How to..." />
+            <mat-error *ngIf="tipForm.get('title')?.hasError('required')">
+              Title is required.
+            </mat-error>
+            <mat-error *ngIf="tipForm.get('title')?.hasError('maxlength')">
+              Title can be at most 100 characters.
+            </mat-error>
             </mat-form-field>
           </div>
         <div class="field">
@@ -37,6 +43,9 @@
               <mat-option value="PestControl">PestControl</mat-option>
               <mat-option value="GeneralCare">GeneralCare</mat-option>
           </mat-select>
+          <mat-error *ngIf="tipForm.get('category')?.hasError('required')">
+              Please select a category.
+          </mat-error>
         </mat-form-field>
       </div>
 
@@ -87,11 +96,14 @@
 <div class="field">
   <mat-form-field appearance="outline" class="form-field">
     <mat-label>Plant</mat-label>
-    <mat-select [(value)]="selectedPlantId" (selectionChange)="onPlantSelected($event.value)">
+    <mat-select formControlName="plantId" (selectionChange)="onPlantSelected($event.value)">
       <mat-option *ngFor="let plant of plants" [value]="plant.id">
         {{ plant.name }}
       </mat-option>
     </mat-select>
+    <mat-error *ngIf="tipForm.get('plantId')?.hasError('required')">
+      Please select a plant.
+    </mat-error>
   </mat-form-field>
 </div>
 
@@ -105,6 +117,9 @@
       <mat-option value="Autumn">Autumn</mat-option>
       <mat-option value="Winter">Winter</mat-option>
     </mat-select>
+    <mat-error *ngIf="tipForm.get('season')?.hasError('required')">
+    Please select a season.
+  </mat-error>
   </mat-form-field>
 </div>
 
@@ -118,6 +133,12 @@
       formControlName="instructions"
       placeholder="Describe the steps..."
     ></textarea>
+    <mat-error *ngIf="tipForm.get('instructions')?.hasError('required')">
+      Instructions are required.
+    </mat-error>
+    <mat-error *ngIf="tipForm.get('instructions')?.hasError('maxlength')">
+      Instructions can be at most 5000 characters.
+    </mat-error>
   </mat-form-field>
 </div>
 
@@ -131,6 +152,9 @@
       formControlName="tools"
       placeholder="Example: watering can, pruning shears..."
     ></textarea>
+    <mat-error *ngIf="tipForm.get('tools')?.hasError('maxlength')">
+      Maximum 1000 characters.
+    </mat-error>
   </mat-form-field>
 </div>
 
@@ -144,6 +168,9 @@
       placeholder="Example: Early morning or late afternoon"
     />
   </mat-form-field>
+  <mat-error *ngIf="tipForm.get('bestTiming')?.hasError('maxlength')">
+    Maximum 500 characters.
+  </mat-error>
 </div>
 
 <!-- Common Mistakes -->
@@ -156,6 +183,9 @@
       formControlName="commonMistakes"
       placeholder="Describe mistakes to avoid..."
     ></textarea>
+    <mat-error *ngIf="tipForm.get('commonMistakes')?.hasError('maxlength')">
+    Maximum 2000 characters.
+  </mat-error>
   </mat-form-field>
 </div>
 
