@@ -4,13 +4,26 @@
     <section class="profile-card">
       <div class="banner"></div>
       <div class="profile-body">
-        <div class="avatar-row">
-          <div class="avatar-wrap">
-            <div class="avatar" [style.backgroundImage]="'url(' + profileImage + ')'"></div>
-            <button class="avatar-btn" (click)="showPicturePicker = !showPicturePicker">&#9998;</button>
-          </div>
-          <div class="garden-chip">&#127807; {{ gardenName }}</div>
+      
+       <div class="avatar-row">
+        <div class="avatar-wrap">
+          <div class="avatar" [style.backgroundImage]="'url(' + profileImage + ')'"></div>
+          <button class="avatar-btn" (click)="showPicturePicker = !showPicturePicker">&#9998;</button>
         </div>
+      <div class="garden-chip">&#127807; {{ gardenName }}</div>
+    </div>
+
+<!-- picker de poze predefinite -->
+    <div class="picture-picker" *ngIf="showPicturePicker">
+       <button
+        *ngFor="let pic of availablePictures; let i = index"
+        class="pick-option"
+        [class.selected]="profileImage === pic"
+        (click)="changeProfilePicture(i)">
+        <img [src]="pic" alt="Avatar option">
+       </button>
+    </div>
+    <!--pana aici-->
 
         <div class="picture-picker" *ngIf="showPicturePicker">
           <button
@@ -44,7 +57,8 @@
             <p class="stat-value">{{ tips.length }}</p>
             <p class="stat-label">Posted Tips</p>
           </div>
-          <div class="stat" *ngIf="memberSince">
+          <!--adaugat inapoii member since-->
+           <div class="stat" *ngIf="memberSince">
             <p class="stat-value">{{ memberSince }}</p>
             <p class="stat-label">Member Since</p>
           </div>
@@ -61,6 +75,7 @@
       </button>
     </div>
 
+    <!-- 👇 MODIFICAT — cardurile de plante folosesc acum PlantModel (camelCase) -->
     <section *ngIf="activeTab === 'garden'">
       <div class="section-head">
         <div>
@@ -71,18 +86,23 @@
       </div>
 
       <div class="grid">
-        <div class="flower-card" *ngFor="let flower of flowers" [routerLink]="['/plant', flower.id]">
+        <div class="flower-card" *ngFor="let flower of flowers">
           <div class="flower-image" [style.backgroundImage]="'url(' + getPlantImage(flower) + ')'">
             <button class="heart-btn">&#10084;</button>
           </div>
           <div class="flower-body">
+           
             <h3 class="flower-name">{{ flower.name }}</h3>
+       
             <p class="flower-latin">{{ flower.plantType }}</p>
             <div class="care-row">
+            
               <span class="care">&#128167; {{ flower.waterFrequency }}</span>
+            
               <span class="care">&#9728; {{ flower.location }}</span>
             </div>
             <div class="flower-foot">
+            
               <span class="date">&#128197; {{ flower.plantingDate }}</span>
             </div>
           </div>
@@ -90,6 +110,7 @@
       </div>
     </section>
 
+   
     <section *ngIf="activeTab === 'tips'">
       <div class="section-head">
         <div>
@@ -101,16 +122,22 @@
 
       <div class="grid">
         <article class="tip-card" *ngFor="let tip of tips">
+         
           <div class="tip-image" [style.backgroundImage]="'url(' + getTipImage(tip) + ')'">
             <div class="tip-tags">
+           
               <span class="tag">#{{ tip.category }}</span>
             </div>
           </div>
           <div class="tip-body">
+         
             <h3 class="tip-title">{{ tip.title }}</h3>
+        
             <p class="tip-text">{{ tip.instructions }}</p>
             <div class="tip-foot">
+            
               <span class="date">&#128197; {{ tip.date }}</span>
+             
             </div>
           </div>
         </article>
@@ -118,6 +145,7 @@
     </section>
   </main>
 
+ 
   <div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
     <div class="modal" (click)="$event.stopPropagation()">
       <div class="modal-head">
@@ -140,7 +168,7 @@
         </label>
 
         <label class="field">
-          <span class="field-label">Soil Type</span>
+          <span class="field-label">Soil type</span>
           <select class="field-input" [(ngModel)]="newFlower.soilType">
             <option value="" disabled selected>Select soil type</option>
             <option *ngFor="let soil of soilTypes" [value]="soil">{{ soil }}</option>

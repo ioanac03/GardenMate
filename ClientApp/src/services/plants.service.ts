@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Subject, tap } from 'rxjs';
-import { PlantModel } from '../app/models/plant.interface';
+import { PlantModel } from '../models/plant.interface';
 
 @Injectable({
   providedIn: 'root',

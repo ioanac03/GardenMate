@@ -12,10 +12,10 @@ import { UsersService } from '../../services/users.service';
 import { AuthService } from '../../services/auth.service';
 import { PlantService } from '../../services/plants.service';
 import { ImageService } from '../../services/images.service';
-import { PlantModel } from '../models/plant.interface';
-import { TipModel } from '../models/tip.interface';
-import { ImageModel } from '../models/image.interface';
-import { UserModel } from '../models/user.model.interface';
+import { PlantModel } from '../../models/plant.interface';
+import { TipModel } from '../../models/tip.interface';
+import { ImageModel } from '../../models/image.interface';
+import { UserModel } from '../../models/user.model.interface';
 
 const IMAGE_DOWNLOAD_URL = 'https://localhost:7294/api/Image/download';
 const API_BASE_URL = 'https://localhost:7294';

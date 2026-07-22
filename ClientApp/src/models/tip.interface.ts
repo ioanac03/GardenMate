@@ -1,7 +1,8 @@
 import { CommentModel } from './comment.interface';
 import { PlantModel } from './plant.interface';
+import { UserModel } from './user.model.interface';
 
-export interface TipWithPlantModel {
+export interface TipModel {
     id: string;
     idUser: string;
     idImage?: string | null;
@@ -14,6 +15,6 @@ export interface TipWithPlantModel {
     tools?: string | null;
     bestTiming?: string | null;
     commonMistakes?: string | null;
-    plant: PlantModel;
-    comments: CommentModel[];
+    comments?: CommentModel[] | null;
+    user?: UserModel | null;
 }

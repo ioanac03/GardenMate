@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, signal } from '@angular/core';
 import { tap } from 'rxjs';
-import { AuthResponseModel } from '../app/models/auth-response.interface';
-import { LoginRequestModel } from '../app/models/login-request.interface';
+import { AuthResponseModel } from '../models/auth-response.interface';
+import { LoginRequestModel } from '../models/login-request.interface';
 
-import { RegisterRequestModel } from '../app/models';
+import { RegisterRequestModel } from '../models';
 
 @Injectable({
   providedIn: 'root'

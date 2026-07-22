@@ -17,6 +17,7 @@ import { PlantDetailsComponent } from './plant-details/plant-details';
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
+  { path: 'login', component: LandingComponent },
   { path: 'about', component: AboutUs },
   { path: 'dashboard', component: DashboardComponent,canActivate: [authGuard] },
   { path: 'tips', component: TipsComponent,canActivate: [authGuard] },

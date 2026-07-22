@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Subject, tap } from 'rxjs';
-import { CommentModel } from '../app/models/comment.interface';
-import { CommentCreateModel } from '../app/models';
+import { CommentModel } from '../models/comment.interface';
+import { CommentCreateModel } from '../models';
 
 @Injectable({
   providedIn: 'root',
