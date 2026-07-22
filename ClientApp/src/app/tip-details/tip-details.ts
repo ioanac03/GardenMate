@@ -73,13 +73,13 @@ ngOnInit(): void {
 }
 
 private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
-  const username = tip.user?.username ?? this.authService.getUsername() ?? 'Anonymous';
+  const username = tip.user?.username ??  'Anonymous';
 
   return {
     ...tip,
     comments: (tip.comments ?? []).map((comment) => ({
       ...comment,
-      username: comment.user?.username ?? this.authService.getUsername() ?? 'Anonymous',
+      username: comment.user?.username ?? 'Anonymous',
     })),
     username,
     imageUrl: this.placeholderImage,
