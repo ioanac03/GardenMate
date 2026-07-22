@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, signal } from '@angular/core';
 import { tap } from 'rxjs';
-import { AuthResponseModel } from '../app/models/auth-response.interface';
-import { LoginRequestModel } from '../app/models/login-request.interface';
+import { AuthResponseModel } from '../models/auth-response.interface';
+import { LoginRequestModel } from '../models/login-request.interface';
 
-import { RegisterRequestModel } from '../app/models';
+import { RegisterRequestModel } from '../models';
 
 @Injectable({
   providedIn: 'root'
@@ -44,21 +44,19 @@ export class AuthService {
   // POST /login — send credentials, store the returned token on success.
   // withCredentials: true is required so the browser accepts the refreshToken cookie
   // that the API sets in the response (Set-Cookie header).
-  // corect
-login(loginRequestModel: LoginRequestModel) {
-  return this.http.post<AuthResponseModel>(`${this.apiUrl}/login`, loginRequestModel, { withCredentials: true }).pipe(
-    tap(response => this.storeToken(response.accessToken))
-  );
-}
+  login(loginRequestModel: LoginRequestModel) {
+    return this.http.post<AuthResponseModel>(`${this.apiUrl}/login`, loginRequestModel, { withCredentials: true }).pipe(
+      tap(response => this.storeToken(response.accessToken))
+    );
+  }
 
   // POST /register — create an account and immediately log in with the returned token.
   // withCredentials: true is needed here for the same reason as login.
- // corect
-register(registerRequestModel: RegisterRequestModel) {
-  return this.http.post<AuthResponseModel>(`${this.apiUrl}/register`, registerRequestModel, { withCredentials: true }).pipe(
-    tap(response => this.storeToken(response.accessToken))
-  );
-}
+  register(registerRequestModel: RegisterRequestModel) {
+    return this.http.post<AuthResponseModel>(`${this.apiUrl}/register`, registerRequestModel, { withCredentials: true }).pipe(
+      tap(response => this.storeToken(response.accessToken))
+    );
+  }
 
   // POST /logout — tell the API to invalidate the refresh token cookie.
   // The Authorization header is added automatically by the auth interceptor.
