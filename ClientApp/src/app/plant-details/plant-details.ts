@@ -10,8 +10,8 @@ import { PlantService } from '../../services/plants.service';
 import { ImageService } from '../../services/images.service';
 import { AuthService } from '../../services/auth.service';
 import { UsersService } from '../../services/users.service';
-import { PlantModel } from '../models/plant.interface';
-import { ImageModel } from '../models/image.interface';
+import { PlantModel } from '../../models/plant.interface';
+import { ImageModel } from '../../models/image.interface';
 
 const API_BASE_URL = 'https://localhost:7294';
 
