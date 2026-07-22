@@ -12,6 +12,7 @@ import { Community } from './community/community';
 import { TipDetailsComponent } from './tip-details/tip-details';
 import { authGuard } from './guards/auth.guard';
 import { WelcomeComponent } from './welcome-page/welcome-page';
+import { ContactComponent } from './contact-us/contact-us';
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -25,5 +26,6 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   {path: 'community', component: Community, canActivate: [authGuard]},
   {path: 'welcome-page', component: WelcomeComponent},
+  {path: 'contact-us', component: ContactComponent},
   { path: '**', redirectTo: '' },
 ];

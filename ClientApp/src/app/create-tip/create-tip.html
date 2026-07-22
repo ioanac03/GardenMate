@@ -15,6 +15,11 @@
         </p>
 
         <form [formGroup]="tipForm" (ngSubmit)="onSubmit()">
+          @if (errorMessage) {
+            <div class="error-banner">
+              {{ errorMessage }}
+            </div>
+          }
 
           <div class="field">
             <mat-form-field appearance="outline" class="form-field">
