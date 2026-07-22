@@ -16,6 +16,7 @@ interface Slide {
   styleUrls: ['./landing.scss'],
 })
 export class LandingComponent implements OnInit, OnDestroy {
+  errorMessage: string | null = null;
   slides: Slide[] = [
     { image: 'https://images.unsplash.com/photo-1526397751294-331021109fbd?w=1200&q=80' },
     { image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1600&q=80' },
@@ -30,7 +31,6 @@ export class LandingComponent implements OnInit, OnDestroy {
   showPassword = false;
   protected readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-  
   private intervalId?: ReturnType<typeof setInterval>;
 
   constructor(private cdr: ChangeDetectorRef) {}
@@ -97,6 +97,7 @@ export class LandingComponent implements OnInit, OnDestroy {
     this.showPassword = !this.showPassword;
   }
   onLoginSubmit(emailValue: string, passwordValue: string): void {
+  this.errorMessage = null;
   const credentials = { email: emailValue, password: passwordValue};
 
   this.authService.login(credentials).subscribe({
@@ -105,7 +106,14 @@ export class LandingComponent implements OnInit, OnDestroy {
       this.router.navigate(['/dashboard']);
     },
     error: (err) => {
-      console.error('Invalid email or password!', err);
+        console.error('Invalid email or password!', err);
+
+        if (err.status === 0) {
+          this.errorMessage = 'Serverul este oprit sau indisponibil.';
+        } else {
+          this.errorMessage = err.error?.message || 'Email sau parolă incorectă!';
+        }
+        this.cdr.markForCheck();
     }
   });
 }

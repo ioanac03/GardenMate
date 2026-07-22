@@ -21,9 +21,9 @@ export class PlantService {
   }
 
   //Get /api/Plant/id
-  getPlantById(id: number) {
-    return this.http.get<PlantModel>(`${this.apiUrl}/${id}`);
-  }
+  getPlantById(id: string) {
+  return this.http.get<PlantModel>(`${this.apiUrl}/${id}`);
+}
 
   //POST /api/Plant
   createPlant(plant: PlantModel) {
@@ -31,14 +31,13 @@ export class PlantService {
   }
 
   //PUT /api/Plant/id
-  updatePlant(id: number, plant: Partial<PlantModel>) {
-    return this.http.put<PlantModel>(`${this.apiUrl}/${id}`, plant);
-  }
-
-  //DELETE /api/Plant/id
-  deletePlant(id: number) {
-    return this.http
-      .delete<void>(`${this.apiUrl}/${id}`)
-      .pipe(tap(() => this.plantsChanged.next()));
-  }
+  updatePlant(id: string, plant: Partial<PlantModel>) {
+  return this.http.put<PlantModel>(`${this.apiUrl}/${id}`, plant);
+}
+  //DELETE /api/Plant/id  
+deletePlant(id: string) {
+  return this.http
+    .delete<void>(`${this.apiUrl}/${id}`)
+    .pipe(tap(() => this.plantsChanged.next()));
+}
 }

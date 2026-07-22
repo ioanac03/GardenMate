@@ -1,0 +1,172 @@
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { HeaderComponent } from '../shared/components/header/header';
+import { PlantService } from '../../services/plants.service';
+import { ImageService } from '../../services/images.service';
+import { AuthService } from '../../services/auth.service';
+import { UsersService } from '../../services/users.service';
+import { PlantModel } from '../../models/plant.interface';
+import { ImageModel } from '../../models/image.interface';
+
+const API_BASE_URL = 'https://localhost:7294';
+
+@Component({
+  selector: 'app-plant-details',
+  standalone: true,
+  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent],
+  templateUrl: './plant-details.html',
+  styleUrl: './plant-details.scss',
+})
+export class PlantDetailsComponent implements OnInit {
+  plant: PlantModel | null = null;
+  plantImageUrl = '';
+  isEditing = false;
+  isSaving = false;
+  placeholderImage = 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80';
+
+  soilTypes = ['Clay', 'Silt', 'Peat', 'Chalk', 'Loam'];
+  plantLocations = ['Indoor', 'Outdoor'];
+  plantTypes = ['Succulent', 'Cactus', 'Flower', 'Vegetable', 'Herb', 'Tree', 'Shrub', 'Fern', 'Vine', 'Other'];
+  waterFrequencies = ['Daily', 'FourTimesAWeek', 'TwiceAWeek', 'Monthly'];
+  difficulties = ['Easy', 'Medium', 'Hard'];
+
+  editDraft = {
+    name: '',
+    plantType: 0,
+    soilType: 0,
+    plantingDate: '',
+    tempMax: null as number | null,
+    waterFrequency: 0,
+    location: 0,
+    difficulty: 0,
+  };
+
+  private userImages: ImageModel[] = [];
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private plantService: PlantService,
+    private imageService: ImageService,
+    private usersService: UsersService,
+    public authService: AuthService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  hasValue(val: any): boolean {
+    return val !== undefined && val !== null && val !== '';
+  }
+
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (!id) return;
+    this.loadPlant(id);
+  }
+
+  private loadPlant(plantId: string): void {
+    this.plantService.getPlantById(plantId as any).subscribe({
+      next: (plant: PlantModel) => {
+        this.plant = plant;
+        this.loadPlantImage(plant);
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        console.error('Could not load plant:', err);
+      }
+    });
+  }
+
+  private loadPlantImage(plant: PlantModel): void {
+    const userId = this.authService.getUserId();
+    if (!userId) return;
+
+    this.usersService.getUserById(userId).subscribe({
+      next: (user: any) => {
+        this.userImages = user.images ?? [];
+        const img = this.userImages.find((i: ImageModel) => i.idPlant === plant.id);
+        if (img) {
+          const cleanPath = img.filePath.replace(/\\/g, '/');
+          const formattedPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+          this.plantImageUrl = `${API_BASE_URL}${formattedPath}`;
+        } else {
+          this.plantImageUrl = this.placeholderImage;
+        }
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.plantImageUrl = this.placeholderImage;
+      }
+    });
+  }
+
+  startEdit(): void {
+    if (!this.plant) return;
+    this.editDraft = {
+      name: this.plant.name,
+      plantType: this.plant.plantType,
+      soilType: this.plant.soilType,
+      plantingDate: this.plant.plantingDate,
+      tempMax: this.plant.tempMax,
+      waterFrequency: this.plant.waterFrequency,
+      location: this.plant.location,
+      difficulty: this.plant.difficulty,
+    };
+    this.isEditing = true;
+  }
+
+  cancelEdit(): void {
+    this.isEditing = false;
+  }
+
+  saveEdit(): void {
+    if (!this.plant || !this.editDraft.name.trim()) return;
+
+    this.isSaving = true;
+
+    const updated = {
+      idUser: this.plant.idUser,
+      name: this.editDraft.name.trim(),
+      soilType: this.editDraft.soilType || this.plant.soilType,
+      plantingDate: this.editDraft.plantingDate || this.plant.plantingDate,
+      tempMax: this.editDraft.tempMax ?? this.plant.tempMax,
+      waterFrequency: this.editDraft.waterFrequency || this.plant.waterFrequency,
+      location: this.editDraft.location || this.plant.location,
+      plantType: this.editDraft.plantType || this.plant.plantType,
+      difficulty: this.editDraft.difficulty || this.plant.difficulty,
+    };
+
+    this.plantService.updatePlant(this.plant.id as any, updated).subscribe({
+      next: (saved: any) => {
+        this.plant = saved;
+        this.isEditing = false;
+        this.isSaving = false;
+        this.cdr.detectChanges();
+        this.router.navigate(['/my-account']);   
+      },
+      error: (err: any) => {
+        console.error('Could not update plant:', err);
+        this.isSaving = false;
+      }
+    });
+  }
+
+  deletePlant(): void {
+    if (!this.plant) return;
+    if (!confirm('Are you sure you want to delete this plant?')) return;
+
+    this.plantService.deletePlant(this.plant.id as any).subscribe({
+      next: () => {
+        console.log('Plant deleted');
+        this.router.navigate(['/my-account']);
+      },
+      error: (err: any) => {
+        console.error('Could not delete plant:', err);
+      }
+    });
+  }
+}
