@@ -31,6 +31,7 @@ export class CreateTip {
   selectedPlantId: string | null = null;
   userImages: ImageModel[] = [];
   selectedImageId: string | null = null;
+  errorMessage: string | null = null;
 
   tipForm!: FormGroup;
   
@@ -141,9 +142,12 @@ export class CreateTip {
 
 
   onSubmit(): void {
+    this.errorMessage = null;
     if (this.tipForm.invalid) {
       this.tipForm.markAllAsTouched();
       console.error('Form is invalid.');
+      this.errorMessage = 'Completează toate câmpurile obligatorii.';
+      this.cdr.markForCheck();
       return;
     }
 
@@ -191,6 +195,8 @@ export class CreateTip {
       },
       error: (err) => {
         console.error('Error creating tip:', err);
+         this.errorMessage = 'A apărut o eroare la salvarea sfatului. Încearcă din nou.';
+          this.cdr.markForCheck();
       },
     });
   }
