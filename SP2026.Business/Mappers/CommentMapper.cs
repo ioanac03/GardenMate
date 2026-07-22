@@ -11,6 +11,14 @@ public static class CommentMapper
         IdUser = entity.User.Id,
         IdTip = entity.Tip.Id,
         Description = entity.Description,
-        Date = entity.Date
+        Date = entity.Date,
+        User = new UserModel
+        {
+            Id = entity.User.Id,
+            PasswordHash = entity.User.PasswordHash,
+            Email = entity.User.Email,
+            Username = entity.User.Username,
+            ProfilePicture = entity.User.ProfilePicture
+        }
     };
 }
