@@ -62,7 +62,7 @@ $ink: #2f3a2c;
   color: rgba(165, 117, 124, 0.14);
 }
 
-.main{ 
+.main { 
   position: relative;
   z-index: 2;
   max-width: 1240px;
@@ -93,27 +93,24 @@ $ink: #2f3a2c;
   margin: 0;
 }
 
-
 .tips-section {
   position: relative;
   padding: 0 64px;
 }
 
-.tips-grid {
+/* Stilurile preluate din pagina Tips pentru cardurile comunității */
+.posts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 1fr;
-  gap: 24px;
+  gap: 28px;
 }
 
-.tip-card {
-  height: 340px;
-  display: flex;
-  flex-direction: column;
+.post {
   background: $card;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
@@ -122,75 +119,56 @@ $ink: #2f3a2c;
   }
 }
 
-.tip-image {
-  height: 150px;
+.post-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.post-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #d5d9cd;
   flex-shrink: 0;
+}
+
+.post-user {
+  font-weight: 600;
+  font-size: 15px;
+  color: $ink;
+}
+
+.post-image {
+  width: 100%;
+  height: 200px; 
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   background-color: #e4e6d9;
 }
 
-.tip-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 18px 20px;
+.post-body {
+  padding: 18px;
 }
 
-.tip-category {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: $sage-dark;
-  margin-bottom: 6px;
-}
-
-.tip-title {
+.post-title {
   font-family: 'Fraunces', serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
   color: $ink;
-  margin: 0 0 6px;
-  line-height: 1.3;
-  display: -webkit-box;
-  
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  margin: 0 0 8px;
 }
 
-.tip-excerpt {
-  font-size: 13px;
-  color: #6a705f;
-  line-height: 1.5;
-  margin: 0 0 auto;
-  display: -webkit-box;
- 
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.tip-author {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.tip-avatar {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #d5d9cd;
+.post-category {
   display: inline-block;
-  flex-shrink: 0;
-}
-
-.tip-author-name {
-  font-size: 12.5px;
+  background: #eef0e9;
+  color: $sage-dark;
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 13px;
   font-weight: 600;
-  color: $ink;
 }
 
 .tips-arrow {
@@ -245,7 +223,7 @@ $ink: #2f3a2c;
 }
 
 @media (max-width: 900px) {
-  .tips-grid {
+  .posts {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -254,7 +232,7 @@ $ink: #2f3a2c;
   .tips-section {
     padding: 0 44px;
   }
-  .tips-grid {
+  .posts {
     grid-template-columns: 1fr;
   }
   .tips-arrow {
