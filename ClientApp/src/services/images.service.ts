@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Subject, tap } from 'rxjs';
-import { ImageModel } from '../app/models/image.interface';
-import { ImageCreateModel } from '../app/models';
+import { ImageModel } from '../models/image.interface';
+import { ImageCreateModel } from '../models';
 
 @Injectable({
   providedIn: 'root',

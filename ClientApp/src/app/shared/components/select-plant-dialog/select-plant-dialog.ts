@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { UsersService } from '../../../../services/users.service'; // ajustează calea
-import { PlantModel } from '../../../models/plant.interface'; // ajustează calea
+import { PlantModel } from '../../../../models/plant.interface'; // ajustează calea
 
 @Component({
   selector: 'app-select-plant-dialog',
