@@ -13,6 +13,7 @@ import { TipDetailsComponent } from './tip-details/tip-details';
 import { authGuard } from './guards/auth.guard';
 import { WelcomeComponent } from './welcome-page/welcome-page';
 import { ContactComponent } from './contact-us/contact-us';
+import { PlantDetailsComponent } from './plant-details/plant-details';
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -22,6 +23,7 @@ export const routes: Routes = [
   { path: 'tips/:id', component: TipDetailsComponent },
   { path: 'create-tip', component:CreateTip,canActivate: [authGuard] },
   { path: 'my-account', component: MyAccountComponent,canActivate: [authGuard] },
+  {path: 'plant/:id', component:PlantDetailsComponent, canActivate: [authGuard]},
   { path: 'register', component: Register },
   {path: 'community', component: Community, canActivate: [authGuard]},
   {path: 'welcome-page', component: WelcomeComponent},
