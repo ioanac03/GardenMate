@@ -142,6 +142,7 @@ export class CreateTip {
 
 
   onSubmit(): void {
+    this.errorMessage = null;
     if (this.tipForm.invalid) {
       this.tipForm.markAllAsTouched();
       console.error('Form is invalid.');
@@ -194,6 +195,8 @@ export class CreateTip {
       },
       error: (err) => {
         console.error('Error creating tip:', err);
+         this.errorMessage = 'A apărut o eroare la salvarea sfatului. Încearcă din nou.';
+          this.cdr.markForCheck();
       },
     });
   }
