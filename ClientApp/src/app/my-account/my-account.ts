@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router ,RouterLink} from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,7 +23,7 @@ const API_BASE_URL = 'https://localhost:7294';
 @Component({
   selector: 'app-my-account',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent, RouterLink],
+  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent,RouterLink],
   templateUrl: './my-account.html',
   styleUrls: ['./my-account.scss'],
 })
@@ -348,7 +348,7 @@ export class MyAccountComponent implements OnInit {
   cancelEditName(): void {
     this.editName = false;
   }
-
+ // nu cred ca mai trebuie daca nu schimb poza la planta
   onChangePhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
