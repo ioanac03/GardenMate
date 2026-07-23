@@ -207,10 +207,13 @@ $ink: #2f3a2c;
   }
 }
 
-.user-avatar {
+  .user-avatar {
   width: 28px;
   height: 28px;
   border-radius: 50%;
   background: $sage;
   display: inline-block;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }

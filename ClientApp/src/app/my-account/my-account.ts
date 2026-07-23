@@ -154,11 +154,17 @@ export class MyAccountComponent implements OnInit {
 
   
   private loadProfilePicture(): string {
-    const index = localStorage.getItem('profilePicture');
-    if (index !== null) {
-      return this.availablePictures[parseInt(index, 10)] || this.availablePictures[0];
+    const stored = localStorage.getItem('profilePicture');
+    if (!stored) {
+      return this.availablePictures[0];
     }
-    return this.availablePictures[0];
+
+    if (/^\d+$/.test(stored)) {
+      const index = parseInt(stored, 10);
+      return this.availablePictures[index] ?? this.availablePictures[0];
+    }
+
+    return this.availablePictures.includes(stored) ? stored : this.availablePictures[0];
   }
 
   private loadMemberSince(): string {
@@ -174,7 +180,7 @@ export class MyAccountComponent implements OnInit {
 
   changeProfilePicture(index: number): void {
     this.profileImage = this.availablePictures[index];
-    localStorage.setItem('profilePicture', index.toString());
+    localStorage.setItem('profilePicture', this.availablePictures[index]);
     this.showPicturePicker = false;
     this.cdr.detectChanges();
   }
@@ -323,7 +329,7 @@ export class MyAccountComponent implements OnInit {
           email: this.currentUser.email,
           passwordHash: this.currentUser.passwordHash,
           username: newName,
-          profilePicture: this.currentUser.profilePicture,
+          picture: this.currentUser.profilePicture,
         };
 
         this.usersService.updateUser(userId as any, updatedUser).subscribe({
