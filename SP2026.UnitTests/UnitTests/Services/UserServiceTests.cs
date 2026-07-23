@@ -22,13 +22,13 @@ namespace SP2026.UnitTests.UnitTests.Services
         private readonly Mock<IRepository<ImageEntity>> _imageRepositoryMock = new();
         private readonly Mock<IRepository<TipEntity>> _tipRepositoryMock = new();
         private readonly Mock<IPlantService> _plantServiceMock = new();
-        private readonly Mock<ITipService> _tipServiceMock = new()   ;
+        private readonly Mock<ITipService> _tipServiceMock = new();
         private readonly Mock<IValidator<UserCreateModel>> _validatorMock = new();
         private readonly UserService _sut;
 
         public UserServiceTests()
         {
-            _sut = new UserService(_repositoryMock.Object,_plantRepositoryMock.Object,_imageRepositoryMock.Object,_tipRepositoryMock.Object,_plantServiceMock.Object,_tipServiceMock.Object, _validatorMock.Object);
+            _sut = new UserService(_repositoryMock.Object, _plantRepositoryMock.Object, _imageRepositoryMock.Object, _tipRepositoryMock.Object, _plantServiceMock.Object, _tipServiceMock.Object, _validatorMock.Object);
         }
 
         [Fact]
@@ -79,15 +79,16 @@ namespace SP2026.UnitTests.UnitTests.Services
         }
 
         [Fact]
-        public async Task GetById_WhenUserDoesNotExist_ShouldReturnNull()
+        public async Task GetById_WhenUserDoesNotExist_ShouldThrowKeyNotFoundException()
         {
             var id = Guid.NewGuid();
 
             _repositoryMock.Setup(r => r.GetByIdWithDetailsAsync(id)).ReturnsAsync((UserEntity?)null);
 
-            var result = await _sut.GetById(id);
+            var result = async () => await _sut.GetById(id);
 
-            result.Should().BeNull();
+            await result.Should().ThrowAsync<KeyNotFoundException>()
+             .WithMessage("Entity not found");
 
         }
 
@@ -102,7 +103,8 @@ namespace SP2026.UnitTests.UnitTests.Services
                 Picture = ProfilePictures.Poza5
             };
 
-            _validatorMock.Setup(v => v.Validate(userModel)).Returns(new ValidationResult());
+            _validatorMock.Setup(v => v.ValidateAsync(userModel, It.IsAny<CancellationToken>()))
+        .ReturnsAsync(new ValidationResult());
 
             await _sut.Create(userModel);
 
