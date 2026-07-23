@@ -8,12 +8,9 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.VisualStudio.TestPlatform.TestHost;
 using Moq;
 using Respawn;
 using SP2026.Infrastructure;
-using SP2026.Infrastructure.Entities;
-using SP2026.Infrastructure.Enums;
 using System.Data.Common;
 using System.Security.Claims;
 

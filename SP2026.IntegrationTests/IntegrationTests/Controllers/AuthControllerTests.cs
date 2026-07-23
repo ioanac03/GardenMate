@@ -185,7 +185,6 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         }
 
-
         private static string GetHash(string value)
         {
             var hash = SHA256.HashData(Encoding.UTF8.GetBytes(value));
