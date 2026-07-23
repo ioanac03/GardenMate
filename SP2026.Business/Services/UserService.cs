@@ -44,8 +44,6 @@ public class UserService : IUserService
     {
         var entity = await _repository.GetByIdWithDetailsAsync(id);
 
-        // Aici ar trebui sa verific entity == null nu model, pentru ca altfel nu intra pe if
-        // Plus trebuia verificat inainte de popularea modelului
         if (entity == null)
         {
             throw new KeyNotFoundException("Entity not found");

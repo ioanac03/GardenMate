@@ -1,10 +1,12 @@
 ﻿using FluentAssertions;
 using FluentValidation;
+using FluentValidation.Results;
 using Moq;
 using SP2026.Business.Models;
 using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Enums;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -53,5 +55,62 @@ namespace SP2026.UnitTests.UnitTests.Services
             result.Should().NotBeNull();
             result.Should().HaveCount(2);
         }
+
+        [Fact]
+        public async Task GetById_WhenUserExistsAndIdIsValid_ShouldReturnUserModel()
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Email = "gold@gmail.com",
+                Username = "Tywin",
+                PasswordHash = "lannister",
+                ProfilePicture = ProfilePictures.Poza5
+            };
+
+            _repositoryMock.Setup(r => r.GetByIdWithDetailsAsync(user.Id)).ReturnsAsync(user);
+
+            var result = await _sut.GetById(user.Id);
+
+            result.Should().NotBeNull();
+            result.Email.Should().Be("gold@gmail.com");
+            result.Username.Should().Be("Tywin");
+
+        }
+
+        [Fact]
+        public async Task GetById_WhenUserDoesNotExist_ShouldReturnNull()
+        {
+            var id = Guid.NewGuid();
+
+            _repositoryMock.Setup(r => r.GetByIdWithDetailsAsync(id)).ReturnsAsync((UserEntity?)null);
+
+            var result = await _sut.GetById(id);
+
+            result.Should().BeNull();
+
+        }
+
+        [Fact]
+        public async Task Create_WhenModelIsValid_ShouldAddUserAndReturnModel()
+        {
+            var userModel = new UserCreateModel
+            {
+                Email = "gold@gmail.com",
+                Username = "Tywin",
+                PasswordHash = "lannister",
+                Picture = ProfilePictures.Poza5
+            };
+
+            _validatorMock.Setup(v => v.Validate(userModel)).Returns(new ValidationResult());
+
+            await _sut.Create(userModel);
+
+            _repositoryMock.Verify(r => r.Add(It.Is<UserEntity>(u => u.Email == userModel.Email)), Times.Once);
+
+            _repositoryMock.Verify(r => r.SaveChangesAsync(), Times.Once);
+
+        }
+
     }
 }
