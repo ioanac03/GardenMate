@@ -18,6 +18,10 @@ import { FormBuilder, FormGroup, Validators,ReactiveFormsModule} from '@angular/
 import { Router } from '@angular/router';
 import { SelectPlantDialogComponent } from '../shared/components/select-plant-dialog/select-plant-dialog';
 import { ImageService } from '../../services/images.service';
+import { PlantRequiredModal
+
+ } from '../shared/components/plant-required-modal/plant-required-modal';
+import { PlantService } from '../../services/plants.service';
 @Component({
   selector: 'app-create-tip',
   imports:[CommonModule,ReactiveFormsModule, MatMenuModule, MatButtonModule, MatIconModule,MatInputModule,MatFormFieldModule,MatSelectModule,HeaderComponent],
@@ -38,11 +42,33 @@ export class CreateTip {
   private readonly apiBaseUrl = 'https://localhost:7294';
 
 
-  constructor( private cdr: ChangeDetectorRef,private router: Router,private fb: FormBuilder,  private usersService: UsersService,private authService: AuthService,private dialog: MatDialog,private tipsService: TipService,private imageService: ImageService) {}
+  constructor( private cdr: ChangeDetectorRef,
+               private router: Router,
+               private fb: FormBuilder,
+               private usersService: UsersService,
+               private authService: AuthService,
+               private dialog: MatDialog,
+               private tipsService: TipService,
+               private imageService: ImageService,
+               private plantService: PlantService) {}
+
+  
+
   ngOnInit(): void {
     this.buildForm();   
     this.loadUserInfo();  
+
+    const userId = this.authService.getUserId();
+  this.plantService.getAllPlants().subscribe({
+    next: (plants) => {
+      const userPlants = plants.filter((p: any) => p.idUser === userId);
+      if (userPlants.length === 0) {
+        this.dialog.open(PlantRequiredModal, { width: '400px' });
+      }
+    }
+  });
   }
+
   private loadUserInfo(): void {
     const userId = this.authService.getUserId(); 
     if (!userId) {

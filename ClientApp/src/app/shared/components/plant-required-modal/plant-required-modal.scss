@@ -1,0 +1,90 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 35, 28, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #f8f4e9;
+  border-radius: 18px;
+  padding: 36px 32px 28px;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(44, 42, 30, 0.2);
+}
+
+.modal-icon {
+  font-size: 40px;
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2f3a2c;
+  margin: 0 0 10px;
+}
+
+.modal-text {
+  font-size: 14px;
+  color: #5a5646;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;   // era 10px
+}
+
+.modal-icon {
+  margin-bottom: 14px;
+
+  img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+}
+
+.btn-add {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #6b7d57;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #566647;
+  }
+}
+
+.btn-cancel {
+  margin-top : 6px;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d9d0b8;
+  border-radius: 10px;
+  background: #c4a97d;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.02);
+  }
+}
