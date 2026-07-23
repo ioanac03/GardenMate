@@ -1,14 +1,10 @@
 ﻿using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using SP2026.Business.Models;
-using SP2026.Infrastructure.Entities;
-using System;
-using System.Collections.Generic;
 using System.Net;
 using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text;
-using SP2026.Infrastructure.Entities;
 
 namespace SP2026.UnitTests.IntegrationTests.Controllers
 {

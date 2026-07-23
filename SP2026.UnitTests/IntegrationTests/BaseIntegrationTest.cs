@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SP2026.Infrastructure;
+using System.Linq.Expressions;
 
 namespace SP2026.UnitTests.IntegrationTests
 {
@@ -34,13 +35,16 @@ namespace SP2026.UnitTests.IntegrationTests
             Scope.Dispose();
         }
 
-        protected async Task AddEntities(Action<MyDbContext> addEntitiesAction)
+        // Adaugare date prin alt DbContext, pentru a avea 3 instante
+        protected async Task<T> AddEntities<T>(Func<MyDbContext,T> addEntitiesAction)
         {
             var dbContext = Scope.ServiceProvider.GetRequiredService<MyDbContext>();
-            addEntitiesAction(dbContext);
+            var result = addEntitiesAction(dbContext);
             await DbContext.SaveChangesAsync();
+            return result;
         }
 
+        // Toate entitatile 
         protected async Task<List<TEntity>> GetEntities<TEntity>() where TEntity : class
         {
             var dbContext = Scope.ServiceProvider.GetRequiredService<MyDbContext>();
@@ -48,11 +52,19 @@ namespace SP2026.UnitTests.IntegrationTests
             return entities;
         }
 
+        // Gaseste primul rand din Db sau null
         protected async Task<TEntity> GetEntity<TEntity>() where TEntity : class
         {
             var dbContext = Scope.ServiceProvider.GetRequiredService<MyDbContext>();
             var entity = await dbContext.Set<TEntity>().FirstOrDefaultAsync();
             return entity;
+        }
+
+        // Cauti cu Id
+        protected async Task<TEntity?> GetEntity<TEntity>(Expression<Func<TEntity, bool>> predicate) where TEntity : class
+        {
+            var dbContext = Scope.ServiceProvider.GetRequiredService<MyDbContext>();
+            return await dbContext.Set<TEntity>().FirstOrDefaultAsync(predicate);
         }
     }
 }

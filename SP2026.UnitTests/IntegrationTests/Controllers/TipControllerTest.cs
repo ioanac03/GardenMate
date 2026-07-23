@@ -3,11 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using SP2026.Business.Models;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Enums;
-using System;
-using System.Collections.Generic;
 using System.Net;
 using System.Net.Http.Json;
-using System.Text;
 
 namespace SP2026.UnitTests.IntegrationTests.Controllers
 {
