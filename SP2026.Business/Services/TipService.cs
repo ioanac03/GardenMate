@@ -129,8 +129,9 @@ public class TipService : ITipService
             },
 
             Comments = _commentRepository
-                .Find(comment => comment.Tip.Id == tip.Id)
-                .Adapt<List<CommentModel>>(),
+            .Find(comment => comment.Tip.Id == tip.Id, c => c.Tip, c => c.User)
+              .Select(CommentMapper.ToModel)
+              .ToList(),
             User = new UserModel
             {
                 Id = tip.User.Id,
