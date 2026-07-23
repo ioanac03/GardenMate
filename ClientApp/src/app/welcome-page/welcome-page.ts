@@ -15,4 +15,7 @@ export class WelcomeComponent {
   goToAddPlant(): void {
     this.router.navigate(['/my-account'], { queryParams: { openModal: 'addPlant' } });
   }
+  goToDashboard(): void {
+  this.router.navigate(['/dashboard']);
+}
 }
