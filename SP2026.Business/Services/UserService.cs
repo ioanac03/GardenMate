@@ -89,11 +89,11 @@ public class UserService : IUserService
             throw new KeyNotFoundException("Entity not found");
         }
 
-        entity.Email = model.Email;
+        //entity.Email = model.Email;
         entity.Username = model.Username;
         entity.ProfilePicture = model.Picture;
-        var password = GetHash(model.PasswordHash);
-        entity.PasswordHash = password;
+        //var password = GetHash(model.PasswordHash);
+        //entity.PasswordHash = password;
 
         entity.Plants = _plantRepository.Find(p => p.User.Id == id).ToList();
         entity.Images = _imageRepository.Find(i => i.User.Id == id).ToList();
