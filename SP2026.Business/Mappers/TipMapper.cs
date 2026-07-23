@@ -18,6 +18,14 @@ public static class TipMapper
         Instructions = entity.Instructions,
         Tools = entity.Tools,
         BestTiming = entity.BestTiming,
-        CommonMistakes = entity.CommonMistakes
+        CommonMistakes = entity.CommonMistakes,
+        User = new UserModel
+        {
+            Id = entity.User.Id,
+            PasswordHash = entity.User.PasswordHash,
+            Email = entity.User.Email,
+            Username = entity.User.Username,
+            ProfilePicture = entity.User.ProfilePicture
+        }
     };
 }

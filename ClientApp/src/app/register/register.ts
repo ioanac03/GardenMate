@@ -24,8 +24,7 @@ export class Register {
   errorMessage = '';
   isLoading = false;
 
-  readonly profilePictures: ProfilePictures[] =
-  Object.values(ProfilePictures);
+  readonly profilePictures: ProfilePictures[] = Object.values(ProfilePictures);
   selectedProfilePicture: ProfilePictures | null = null;
   
 
@@ -77,7 +76,7 @@ export class Register {
       username: this.username,
       password: this.password,
       confirmPassword: this.confirmPassword,
-      picture: this.selectedProfilePicture
+      profilePicture: this.selectedProfilePicture
     };
 
    

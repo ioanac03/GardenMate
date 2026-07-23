@@ -10,19 +10,9 @@ namespace SP2026.Business.Services.Interfaces
 
         Task<TipWithPlantModel> GetById(Guid id);
 
-        Task<List<TipModel>> GetByCategory(CategoryType category);
+        Task<List<TipWithPlantModel>> GetByPlantId(Guid plantId);
 
-        Task<List<TipModel>> GetBySeason(SeasonType category);
-
-        Task<List<TipWithPlantModel>> GetByType(PlantType plantType);
-
-        Task<List<TipWithPlantModel>> GetByDifficulty(Difficulty difficulty);
-
-        Task<List<TipModel>> GetByPlantId(Guid plantId);
-
-        Task<List<TipModel>> SearchByKeyword(string keyword);
-
-        //Task<List<TipWithPlantModel>> FilterTips(TipEntity.CategoryType? category, TipEntity.SeasonType? season, Difficulty? difficulty, PlantType? plantType, string? keyword);
+        Task<List<TipWithPlantModel>> SearchByKeyword(string keyword);
 
         Task Create(TipCreateModel model);
 
