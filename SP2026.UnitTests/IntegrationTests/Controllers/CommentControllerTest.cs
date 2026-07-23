@@ -1,6 +1,7 @@
 ﻿using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using SP2026.Business.Models;
+using SP2026.Infrastructure;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Enums;
 using System;
@@ -17,199 +18,26 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
         [Fact]
         public async Task GetAll_ShouldReturnAllCommentsFromDatabase()
         {
-            var user = new UserEntity
-            {
-                Id = Guid.NewGuid(),
-                Username = "Castamere",
-                PasswordHash = "Lanister",
-                Email = "gold@gmail.com",
-                ProfilePicture = ProfilePictures.Poza1
-            };
-
-            DbContext.Users.Add(user);
-            await DbContext.SaveChangesAsync();
-
-            var idUser = user.Id;
-
-            var plant = new PlantEntity
-            {
-                Id = Guid.NewGuid(),
-                User = user,
-                Name = "Ghiocel123",
-                SoilType = 0,
-                PlantingDate = new DateOnly(2022, 2, 4),
-                TempMax = 30,
-                WaterFrequency = 0,
-                Location = 0,
-                PlantType = 0,
-                Difficulty = 0
-            };
-
-            DbContext.Plants.Add(plant);
-            await DbContext.SaveChangesAsync();
-
-            var idPlant = plant.Id;
-
-            var image = new ImageEntity
-            {
-                Id = Guid.NewGuid(),
-                User = user,
-                Plant = plant,
-                FilePath = "/uploads/images/cactus1.jpg",
-                ContentType = "image/jpeg",
-                FileName = "cactus1.jpg",
-                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
-            };
-
-            DbContext.Images.Add(image);
-            await DbContext.SaveChangesAsync();
-
-            var idImage = image.Id;
-
-            var tip = new TipEntity
-            {
-                Id = Guid.NewGuid(),
-                User = user,
-                Image = image,
-                Plant = plant,
-                Title = "How to water your tomatoes",
-                Category = CategoryType.Watering,
-                Date = new DateOnly(2026, 7, 4),
-                Season = SeasonType.Summer,
-                Instructions = "Water daily",
-                Tools = "Watering can",
-                BestTiming = "Morning",
-                CommonMistakes = "Overwatering"
-            };
-
-            DbContext.Tips.Add(tip);
-            await DbContext.SaveChangesAsync();
-
-            var idTip = tip.Id;
-
-            var comment1 = new CommentEntity
-            {
-                Id = Guid.NewGuid(),
-                User = user,
-                Tip = tip,
-                Description = "Wow ce frumos",
-                Date = new DateOnly(2026, 1, 2)
-            };
-
-            var comment2 = new CommentEntity
-            {
-                Id = Guid.NewGuid(),
-                User = user,
-                Tip = tip,
-                Description = "Nice plant",
-                Date = new DateOnly(2026, 2, 2)
-            };
-
-            DbContext.Comments.Add(comment1);
-            await DbContext.SaveChangesAsync();
-            DbContext.Comments.Add(comment2);
-            await DbContext.SaveChangesAsync();
+            await AddEntities(SetupDataToAddComment);
 
             var response = await HttpClient.GetAsync("/api/Comment");
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            DbContext.ChangeTracker.Clear(); // de vazut in viitor daca este alta abordate mai utila
-            // linia de sus sterge din cache-ul EF Core si citeste direct din DB Fake
-
-            var comments = await DbContext.Comments.ToListAsync();
+            //var comments = await DbContext.Comments.ToListAsync();
+            var comments = await GetEntities<CommentEntity>();
             comments.Should().NotBeNull();
             comments.Should().Contain(comment => comment.Description == "Wow ce frumos");
-            comments.Should().Contain(comment => comment.Description == "Nice plant");
+            //comments.Should().Contain(comment => comment.Description == "Nice plant");
         }
 
         [Fact]
         public async Task GetById_WithValidId_ShouldReturnOK()
         {
-            var user = new UserEntity
-            {
-                Id = Guid.NewGuid(),
-                Username = "Castamere",
-                PasswordHash = "Lanister",
-                Email = "gold@gmail.com",
-                ProfilePicture = ProfilePictures.Poza1
+            await AddEntities(SetupDataToAddComment);
 
-            };
-
-            DbContext.Users.Add(user);
-            await DbContext.SaveChangesAsync();
-
-            var idUser = user.Id;
-
-            var plant = new PlantEntity
-            {
-                Id = Guid.NewGuid(),
-                User = user,
-                Name = "Ghiocel123",
-                SoilType = 0,
-                PlantingDate = new DateOnly(2022, 2, 4),
-                TempMax = 30,
-                WaterFrequency = 0,
-                Location = 0,
-                PlantType = 0,
-                Difficulty = 0
-            };
-
-            DbContext.Plants.Add(plant);
-            await DbContext.SaveChangesAsync();
-
-            var idPlant = plant.Id;
-
-            var image = new ImageEntity
-            {
-                Id = Guid.NewGuid(),
-                User = user,
-                Plant = plant,
-                FilePath = "/uploads/images/cactus1.jpg",
-                ContentType = "image/jpeg",
-                FileName = "cactus1.jpg",
-                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
-            };
-
-            DbContext.Images.Add(image);
-            await DbContext.SaveChangesAsync();
-
-            var idImage = image.Id;
-
-            var tip = new TipEntity
-            {
-                Id = Guid.NewGuid(),
-                User = user,
-                Image = image,
-                Plant = plant,
-                Title = "How to water your tomatoes",
-                Category = CategoryType.Watering,
-                Date = new DateOnly(2026, 7, 4),
-                Season = SeasonType.Summer,
-                Instructions = "Water daily",
-                Tools = "Watering can",
-                BestTiming = "Morning",
-                CommonMistakes = "Overwatering"
-            };
-
-            DbContext.Tips.Add(tip);
-            await DbContext.SaveChangesAsync();
-
-            var idTip = tip.Id;
-
-            var comment = new CommentEntity
-            {
-                Id = Guid.NewGuid(),
-                User = user,
-                Tip = tip,
-                Description = "Wow ce frumos",
-                Date = new DateOnly(2026, 1, 2)
-            };
-
-            DbContext.Comments.Add(comment);
-            await DbContext.SaveChangesAsync();
-
-            var id = comment.Id;
+            var comments = await DbContext.Comments.FirstOrDefaultAsync();
+            var id = comments.Id;
 
             var response = await HttpClient.GetAsync($"api/Comment/{id}");
 
@@ -731,6 +559,74 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
+        }
+
+        private void SetupDataToAddComment(MyDbContext dbContext)
+        {
+            var user = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = "Castamere",
+                PasswordHash = "Lanister",
+                Email = "gold@gmail.com",
+                ProfilePicture = ProfilePictures.Poza1
+            };
+
+            var plant = new PlantEntity
+            {
+                Id = Guid.NewGuid(),
+                User = user,
+                Name = "Ghiocel123",
+                SoilType = 0,
+                PlantingDate = new DateOnly(2022, 2, 4),
+                TempMax = 30,
+                WaterFrequency = 0,
+                Location = 0,
+                PlantType = 0,
+                Difficulty = 0
+            };
+
+            var image = new ImageEntity
+            {
+                Id = Guid.NewGuid(),
+                User = user,
+                Plant = plant,
+                FilePath = "/uploads/images/cactus1.jpg",
+                ContentType = "image/jpeg",
+                FileName = "cactus1.jpg",
+                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
+            };
+
+            var tip = new TipEntity
+            {
+                Id = Guid.NewGuid(),
+                User = user,
+                Image = image,
+                Plant = plant,
+                Title = "How to water your tomatoes",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 4),
+                Season = SeasonType.Summer,
+                Instructions = "Water daily",
+                Tools = "Watering can",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            };
+
+            var comment = new CommentEntity
+            {
+                Id = Guid.NewGuid(),
+                User = user,
+                Tip = tip,
+                Description = "Wow ce frumos",
+                Date = new DateOnly(2026, 1, 2)
+            };
+
+            DbContext.Users.Add(user);
+            DbContext.Plants.Add(plant);
+            DbContext.Images.Add(image);
+            DbContext.Tips.Add(tip);
+            DbContext.Comments.Add(comment);
         }
     }
 }

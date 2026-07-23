@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SP2026.Infrastructure;
 
@@ -31,6 +32,27 @@ namespace SP2026.UnitTests.IntegrationTests
         {
             await Factory.ResetDatabaseAsync();
             Scope.Dispose();
+        }
+
+        protected async Task AddEntities(Action<MyDbContext> addEntitiesAction)
+        {
+            var dbContext = Scope.ServiceProvider.GetRequiredService<MyDbContext>();
+            addEntitiesAction(dbContext);
+            await DbContext.SaveChangesAsync();
+        }
+
+        protected async Task<List<TEntity>> GetEntities<TEntity>() where TEntity : class
+        {
+            var dbContext = Scope.ServiceProvider.GetRequiredService<MyDbContext>();
+            var entities = await dbContext.Set<TEntity>().ToListAsync();
+            return entities;
+        }
+
+        protected async Task<TEntity> GetEntity<TEntity>() where TEntity : class
+        {
+            var dbContext = Scope.ServiceProvider.GetRequiredService<MyDbContext>();
+            var entity = await dbContext.Set<TEntity>().FirstOrDefaultAsync();
+            return entity;
         }
     }
 }
