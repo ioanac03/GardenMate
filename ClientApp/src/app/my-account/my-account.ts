@@ -16,6 +16,7 @@ import { PlantModel } from '../../models/plant.interface';
 import { TipModel } from '../../models/tip.interface';
 import { ImageModel } from '../../models/image.interface';
 import { UserModel } from '../../models/user.model.interface';
+import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 
 const IMAGE_DOWNLOAD_URL = 'https://localhost:7294/api/Image/download';
 const API_BASE_URL = 'https://localhost:7294';
@@ -23,12 +24,19 @@ const API_BASE_URL = 'https://localhost:7294';
 @Component({
   selector: 'app-my-account',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent,RouterLink],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatMenuModule,
+    MatButtonModule,
+    MatIconModule,
+    HeaderComponent,
+    RouterLink,
+  ],
   templateUrl: './my-account.html',
   styleUrls: ['./my-account.scss'],
 })
 export class MyAccountComponent implements OnInit {
-
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -37,10 +45,9 @@ export class MyAccountComponent implements OnInit {
     private plantService: PlantService,
     private imageService: ImageService,
     private dialog: MatDialog,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
- 
   // profil
 
   username = '';
@@ -53,19 +60,27 @@ export class MyAccountComponent implements OnInit {
   activeTab: 'garden' | 'tips' = 'garden';
   private currentUser: UserModel | null = null;
 
-
   flowers: PlantModel[] = [];
   tips: TipModel[] = [];
   userImages: ImageModel[] = [];
 
-
   soilTypes = ['Clay', 'Silt', 'Peat', 'Chalk', 'Loam'];
   plantLocations = ['Indoor', 'Outdoor'];
-  plantTypes = ['Succulent', 'Cactus', 'Flower', 'Vegetable', 'Herb', 'Tree', 'Shrub', 'Fern', 'Vine', 'Other'];
+  plantTypes = [
+    'Succulent',
+    'Cactus',
+    'Flower',
+    'Vegetable',
+    'Herb',
+    'Tree',
+    'Shrub',
+    'Fern',
+    'Vine',
+    'Other',
+  ];
   waterFrequencies = ['Daily', 'FourTimesAWeek', 'TwiceAWeek', 'Monthly'];
   difficulties = ['Easy', 'Medium', 'Hard'];
 
-  
   showAddModal = false;
   newFlower = {
     name: '',
@@ -78,26 +93,19 @@ export class MyAccountComponent implements OnInit {
     difficulty: '',
   };
 
-
   selectedFile: File | null = null;
   imagePreviewUrl: string | null = null;
   selectedImageId: string | null = null;
 
   // poza de profil
   showPicturePicker = false;
-  availablePictures: string[] = [
-    '/profile-pictures/1.png',
-    '/profile-pictures/2.png',
-    '/profile-pictures/3.png',
-    '/profile-pictures/4.png',
-    '/profile-pictures/5.png',
-  ];
+  availablePictures: string[] = Object.values(ProfilePictures);
 
   //lifecycle
   ngOnInit(): void {
     this.loadUserProfile();
 
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.subscribe((params) => {
       if (params['openModal'] === 'addPlant') {
         this.showAddModal = true;
         this.router.navigate([], { relativeTo: this.route, queryParams: {}, replaceUrl: true });
@@ -105,7 +113,6 @@ export class MyAccountComponent implements OnInit {
     });
   }
 
- 
   private loadUserProfile(): void {
     const userId = this.authService.getUserId();
     if (!userId) return;
@@ -129,11 +136,10 @@ export class MyAccountComponent implements OnInit {
         console.error('Could not load user profile:', err);
         this.username = this.authService.username() || 'Username';
         this.cdr.detectChanges();
-      }
+      },
     });
   }
 
- 
   getPlantImage(plant: PlantModel): string {
     const img = this.userImages.find((i: ImageModel) => i.idPlant === plant.id);
     if (img) {
@@ -152,21 +158,33 @@ export class MyAccountComponent implements OnInit {
     return 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80';
   }
 
-  
   private loadProfilePicture(): string {
-    const index = localStorage.getItem('profilePicture');
-    if (index !== null) {
-      return this.availablePictures[parseInt(index, 10)] || this.availablePictures[0];
+    const stored = localStorage.getItem('profilePicture');
+    if (!stored) {
+      return this.availablePictures[0];
     }
-    return this.availablePictures[0];
+
+    return this.availablePictures.includes(stored) ? stored : this.availablePictures[0];
   }
 
   private loadMemberSince(): string {
     const iso = localStorage.getItem('memberSince');
     if (iso) {
       const date = new Date(iso);
-      const months = ['January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'];
+      const months = [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+      ];
       return `${months[date.getMonth()]} ${date.getFullYear()}`;
     }
     return '';
@@ -174,12 +192,11 @@ export class MyAccountComponent implements OnInit {
 
   changeProfilePicture(index: number): void {
     this.profileImage = this.availablePictures[index];
-    localStorage.setItem('profilePicture', index.toString());
+    localStorage.setItem('profilePicture', this.availablePictures[index]);
     this.showPicturePicker = false;
     this.cdr.detectChanges();
   }
 
- 
   openAddModal(): void {
     this.showAddModal = true;
   }
@@ -187,7 +204,6 @@ export class MyAccountComponent implements OnInit {
   closeAddModal(): void {
     this.resetAndCloseModal();
   }
-
 
   onFlowerImage(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -203,7 +219,6 @@ export class MyAccountComponent implements OnInit {
     }
   }
 
-  
   openGalleryModal(): void {
     const dialogRef = this.dialog.open(GalleryModal, {
       width: '600px',
@@ -222,73 +237,70 @@ export class MyAccountComponent implements OnInit {
     });
   }
 
+  saveFlower(): void {
+    if (!this.newFlower.name.trim()) {
+      return;
+    }
 
- saveFlower(): void {
-  if (!this.newFlower.name.trim()) {
-    return;
-  }
+    const userId = this.authService.getUserId();
+    if (!userId) return;
 
-  const userId = this.authService.getUserId();
-  if (!userId) return;
+    const plantName = this.newFlower.name.trim();
 
-  const plantName = this.newFlower.name.trim();
+    const plant = {
+      idUser: userId,
+      name: plantName,
+      soilType: this.newFlower.soilType || 'Clay',
+      plantingDate: this.newFlower.plantingDate || new Date().toISOString().split('T')[0],
+      tempMax: this.newFlower.tempMax ?? 25,
+      waterFrequency: this.newFlower.waterFrequency || 'TwiceAWeek',
+      location: this.newFlower.location || 'Outdoor',
+      plantType: this.newFlower.plantType || 'Flower',
+      difficulty: this.newFlower.difficulty || 'Easy',
+    };
 
-  const plant = {
-    idUser: userId,
-    name: plantName,
-    soilType: this.newFlower.soilType || 'Clay',
-    plantingDate: this.newFlower.plantingDate || new Date().toISOString().split('T')[0],
-    tempMax: this.newFlower.tempMax ?? 25,
-    waterFrequency: this.newFlower.waterFrequency || 'TwiceAWeek',
-    location: this.newFlower.location || 'Outdoor',
-    plantType: this.newFlower.plantType || 'Flower',
-    difficulty: this.newFlower.difficulty || 'Easy',
-  };
+    this.plantService.createPlant(plant as any).subscribe({
+      next: () => {
+        this.usersService.getUserById(userId).subscribe({
+          next: (user: UserModel) => {
+            this.flowers = user.plants ?? [];
+            this.userImages = user.images ?? [];
+            this.tips = user.tips ?? [];
 
-  this.plantService.createPlant(plant as any).subscribe({
-    next: () => {
-      
-      this.usersService.getUserById(userId).subscribe({
-        next: (user: UserModel) => {
-          this.flowers = user.plants ?? [];
-          this.userImages = user.images ?? [];
-          this.tips = user.tips ?? [];
-
-          
-          if (this.selectedFile) {
-            const newPlant = this.flowers.find((p: PlantModel) => p.name === plantName);
-            if (newPlant && newPlant.id) {
-              this.imageService.uploadImage(this.selectedFile!, userId, newPlant.id).subscribe({
-                next: () => {
-                  console.log('image uploaded for plant:', newPlant.id);
-                  this.loadUserProfile();
-                  this.resetAndCloseModal();
-                },
-                error: (err: any) => {
-                  console.error('Image upload failed:', err);
-                  this.resetAndCloseModal();
-                }
-              });
+            if (this.selectedFile) {
+              const newPlant = this.flowers.find((p: PlantModel) => p.name === plantName);
+              if (newPlant && newPlant.id) {
+                this.imageService.uploadImage(this.selectedFile!, userId, newPlant.id).subscribe({
+                  next: () => {
+                    console.log('image uploaded for plant:', newPlant.id);
+                    this.loadUserProfile();
+                    this.resetAndCloseModal();
+                  },
+                  error: (err: any) => {
+                    console.error('Image upload failed:', err);
+                    this.resetAndCloseModal();
+                  },
+                });
+              } else {
+                console.warn('Could not find newly created plant by name');
+                this.resetAndCloseModal();
+              }
             } else {
-              console.warn('Could not find newly created plant by name');
               this.resetAndCloseModal();
             }
-          } else {
-            this.resetAndCloseModal();
-          }
 
-          this.cdr.detectChanges();
-        },
-        error: () => {
-          this.resetAndCloseModal();
-        }
-      });
-    },
-    error: (err: any) => {
-      console.error('Could not save plant:', err);
-    }
-  });
-}
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.resetAndCloseModal();
+          },
+        });
+      },
+      error: (err: any) => {
+        console.error('Could not save plant:', err);
+      },
+    });
+  }
   private resetAndCloseModal(): void {
     this.newFlower = {
       name: '',
@@ -323,7 +335,7 @@ export class MyAccountComponent implements OnInit {
           email: this.currentUser.email,
           passwordHash: this.currentUser.passwordHash,
           username: newName,
-          profilePicture: this.currentUser.profilePicture,
+          picture: this.currentUser.profilePicture,
         };
 
         this.usersService.updateUser(userId as any, updatedUser).subscribe({
@@ -337,7 +349,7 @@ export class MyAccountComponent implements OnInit {
           error: (err: any) => {
             console.error('Failed to update username:', err);
             this.editName = false;
-          }
+          },
         });
       }
     } else {
@@ -348,7 +360,7 @@ export class MyAccountComponent implements OnInit {
   cancelEditName(): void {
     this.editName = false;
   }
- // nu cred ca mai trebuie daca nu schimb poza la planta
+  // nu cred ca mai trebuie daca nu schimb poza la planta
   onChangePhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {

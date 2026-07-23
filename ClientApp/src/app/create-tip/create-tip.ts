@@ -31,7 +31,7 @@ export class CreateTip {
   selectedPlantId: string | null = null;
   userImages: ImageModel[] = [];
   selectedImageId: string | null = null;
-  errorMessage: string | null = null;
+  errorMessage: string | null = null
 
   tipForm!: FormGroup;
   
@@ -130,7 +130,8 @@ export class CreateTip {
 
     private buildForm(): void {
     this.tipForm = this.fb.group({
-      title: ['', [Validators.required, Validators.maxLength(200)]],
+      plantId: ['', Validators.required],
+      title: ['', [Validators.required, Validators.maxLength(100)]],
       category: ['', Validators.required],
       season: ['', Validators.required],
       instructions: ['', [Validators.required, Validators.maxLength(5000)]],
@@ -140,64 +141,57 @@ export class CreateTip {
     });
   }
 
-
-  onSubmit(): void {
-    this.errorMessage = null;
-    if (this.tipForm.invalid) {
-      this.tipForm.markAllAsTouched();
-      console.error('Form is invalid.');
-      this.errorMessage = 'Completează toate câmpurile obligatorii.';
-      this.cdr.markForCheck();
-      return;
-    }
-
-    const userId = this.authService.getUserId();
-
-    if (!userId) {
-      console.error('No user ID found.');
-      return;
-    }
-
-    if (!this.selectedPlantId) {
-      console.error('No plant selected.');
-      return;
-    }
-
-    if (!this.selectedImageId) {
-      console.error('No image selected.');
-      return;
-    }
-
-    const formValue = this.tipForm.value;
-
-    const payload = {
-      idUser: userId,
-      idImage: this.selectedImageId,
-      idPlant: this.selectedPlantId,
-      title: formValue.title,
-      category: formValue.category,
-      date: new Date().toISOString().split('T')[0], // "2026-07-20"
-      season: formValue.season,
-      instructions: formValue.instructions,
-      tools: formValue.tools,
-      bestTiming: formValue.bestTiming,
-      commonMistakes: formValue.commonMistakes,
-    };
-
-    this.tipsService.createTip(payload).subscribe({
-      next: () => {
-        console.log('Tip created successfully!');
-        this.tipForm.reset();
-        this.selectedPlantId = null;
-        this.selectedImageId = null;
-        this.imagePreviewUrl = null;
-        this.router.navigate(['/tips']);
-      },
-      error: (err) => {
-        console.error('Error creating tip:', err);
-         this.errorMessage = 'A apărut o eroare la salvarea sfatului. Încearcă din nou.';
-          this.cdr.markForCheck();
-      },
-    });
+onSubmit(): void {
+  this.errorMessage = null;
+  if (this.tipForm.invalid) {
+    this.tipForm.markAllAsTouched();
+    console.error('Form is invalid.');
+    this.errorMessage = 'Completează toate câmpurile obligatorii.';
+    this.cdr.markForCheck();
+    return;
   }
+
+  const userId = this.authService.getUserId();
+
+  if (!userId) {
+    console.error('No user ID found.');
+    return;
+  }
+
+  if (!this.selectedImageId) {
+    console.error('No image selected.');
+    return;
+  }
+
+  const formValue = this.tipForm.value;
+
+  const payload = {
+    idUser: userId,
+    idImage: this.selectedImageId,
+    idPlant: formValue.plantId,
+    title: formValue.title,
+    category: formValue.category,
+    date: new Date().toISOString().split('T')[0],
+    season: formValue.season,
+    instructions: formValue.instructions,
+    tools: formValue.tools,
+    bestTiming: formValue.bestTiming,
+    commonMistakes: formValue.commonMistakes,
+  };
+
+  this.tipsService.createTip(payload).subscribe({
+    next: () => {
+      console.log('Tip created successfully!');
+      this.tipForm.reset();
+      this.selectedImageId = null;
+      this.imagePreviewUrl = null;
+      this.router.navigate(['/tips']);
+    },
+    error: (err) => {
+      console.error('Error creating tip:', err);
+      this.errorMessage = 'A apărut o eroare la salvarea sfatului. Încearcă din nou.';
+      this.cdr.markForCheck();
+    },
+  });
+}
 }
