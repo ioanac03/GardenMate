@@ -33,7 +33,9 @@ namespace SP2026.Infrastructure.Repositories
         public async Task<List<TipEntity>> GetByTypeAsync(PlantType plantType)
         {
             return await _context.Tips
+                 .Include(t => t.User)
                  .Include(t => t.Plant)
+                 .Include(t => t.Image)
                  .Where(t => t.Plant != null && t.Plant.PlantType == plantType)
                  .ToListAsync();
         }
@@ -41,7 +43,9 @@ namespace SP2026.Infrastructure.Repositories
         public async Task<List<TipEntity>> GetByDifficultyAsync(Difficulty difficulty)
         {
             return await _context.Tips
+                 .Include(t => t.User)
                  .Include(t => t.Plant)
+                 .Include(t => t.Image)
                  .Where(t => t.Plant != null && t.Plant.Difficulty == difficulty)
                  .ToListAsync();
         }

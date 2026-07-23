@@ -1,6 +1,8 @@
+import { ProfilePictures } from "../shared/enums/profile-picture.enum";
+
 export interface UserCreateModel {
     email: string;
     passwordHash: string;
-    profilePicture?: number; // enum -> number (field in C#)
+    profilePicture?: ProfilePictures; // enum -> number (field in C#)
     username: string;
 }

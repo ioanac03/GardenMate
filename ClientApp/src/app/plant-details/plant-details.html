@@ -1,0 +1,149 @@
+<div class="page" *ngIf="plant">
+  <app-header></app-header>
+
+  <main class="main">
+    <div class="plant-card">
+
+      <div class="plant-head">
+        <span class="plant-avatar">&#127793;</span>
+        <span class="plant-head-name">{{ plant.name }}</span>
+
+        <button class="dots-btn" [matMenuTriggerFor]="menu" aria-label="Options"
+          *ngIf="plant.idUser === authService.getUserId()">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item (click)="startEdit()">
+            <mat-icon>edit</mat-icon>
+            <span>Edit</span>
+          </button>
+          <button mat-menu-item (click)="deletePlant()">
+            <mat-icon>delete</mat-icon>
+            <span>Delete</span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <div
+        class="plant-image"
+        [style.backgroundImage]="'url(' + (plantImageUrl || placeholderImage) + ')'">
+      </div>
+
+      <div class="plant-info" *ngIf="!isEditing">
+        <h1 class="plant-title">{{ plant.name }}</h1>
+
+        <div class="plant-meta">
+          <span class="plant-type-badge" *ngIf="hasValue(plant.plantType)">{{ plant.plantType }}</span>
+          <span class="dot" *ngIf="hasValue(plant.plantType) && hasValue(plant.soilType)">·</span>
+          <span class="meta-text" *ngIf="hasValue(plant.soilType)">{{ plant.soilType }} soil</span>
+        </div>
+
+        <div class="plant-facts">
+          <div class="fact-row" *ngIf="hasValue(plant.waterFrequency)">
+            <mat-icon class="fact-icon">water_drop</mat-icon>
+            <div class="fact-text">
+              <span class="fact-label">Water Frequency</span>
+              <span class="fact-value">{{ plant.waterFrequency }}</span>
+            </div>
+          </div>
+
+          <div class="fact-row" *ngIf="hasValue(plant.location)">
+            <mat-icon class="fact-icon">place</mat-icon>
+            <div class="fact-text">
+              <span class="fact-label">Location</span>
+              <span class="fact-value">{{ plant.location }}</span>
+            </div>
+          </div>
+
+          <div class="fact-row" *ngIf="plant.tempMax">
+            <mat-icon class="fact-icon">thermostat</mat-icon>
+            <div class="fact-text">
+              <span class="fact-label">Max Temperature</span>
+              <span class="fact-value">{{ plant.tempMax }}°C</span>
+            </div>
+          </div>
+
+          <div class="fact-row" *ngIf="hasValue(plant.plantingDate)">
+            <mat-icon class="fact-icon">calendar_today</mat-icon>
+            <div class="fact-text">
+              <span class="fact-label">Planting Date</span>
+              <span class="fact-value">{{ plant.plantingDate }}</span>
+            </div>
+          </div>
+
+          <div class="fact-row" *ngIf="hasValue(plant.difficulty)">
+            <mat-icon class="fact-icon">signal_cellular_alt</mat-icon>
+            <div class="fact-text">
+              <span class="fact-label">Difficulty</span>
+              <span class="fact-value difficulty" [ngClass]="plant.difficulty.toString().toLowerCase()">
+                {{ plant.difficulty }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="plant-edit" *ngIf="isEditing">
+        <h2 class="edit-title">Edit Plant</h2>
+
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input class="field-input" [(ngModel)]="editDraft.name" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Plant Type</span>
+          <select class="field-input" [(ngModel)]="editDraft.plantType">
+            <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Soil Type</span>
+          <select class="field-input" [(ngModel)]="editDraft.soilType">
+            <option *ngFor="let soil of soilTypes" [value]="soil">{{ soil }}</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Planting Date</span>
+          <input type="date" class="field-input" [(ngModel)]="editDraft.plantingDate" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Max Temperature (°C)</span>
+          <input type="number" class="field-input" [(ngModel)]="editDraft.tempMax" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Water Frequency</span>
+          <select class="field-input" [(ngModel)]="editDraft.waterFrequency">
+            <option *ngFor="let w of waterFrequencies" [value]="w">{{ w }}</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Location</span>
+          <select class="field-input" [(ngModel)]="editDraft.location">
+            <option *ngFor="let loc of plantLocations" [value]="loc">{{ loc }}</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Difficulty</span>
+          <select class="field-input" [(ngModel)]="editDraft.difficulty">
+            <option *ngFor="let d of difficulties" [value]="d">{{ d }}</option>
+          </select>
+        </label>
+
+        <div class="edit-actions">
+          <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+          <button class="btn-save" (click)="saveEdit()" [disabled]="isSaving">
+            {{ isSaving ? 'Saving...' : 'Save' }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>

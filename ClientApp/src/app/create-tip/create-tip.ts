@@ -32,6 +32,7 @@ export class CreateTip {
   userImages: ImageModel[] = [];
   selectedImageId: string | null = null;
   errorMessage: string | null = null;
+  errorMessage: string | null = null;
 
   tipForm!: FormGroup;
   

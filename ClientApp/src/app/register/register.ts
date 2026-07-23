@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service'; 
+import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 
 
 @Component({
@@ -23,14 +24,9 @@ export class Register {
   errorMessage = '';
   isLoading = false;
 
-  profilePictures: string[] = [
-    '/profile-pictures/1.png',
-    '/profile-pictures/2.png',
-    '/profile-pictures/3.png',
-    '/profile-pictures/4.png',
-    '/profile-pictures/5.png',
-  ];
-  selectedProfilePicture: string | null = null;
+  readonly profilePictures: ProfilePictures[] =
+  Object.values(ProfilePictures);
+  selectedProfilePicture: ProfilePictures | null = null;
   
 
   private readonly allowedDomains = ['gmail.com', 'yahoo.com', 'centric.eu'];
@@ -42,7 +38,7 @@ export class Register {
     return this.allowedDomains.includes(domain);
   }
 
-  selectProfilePicture(pic: string): void {
+  selectProfilePicture(pic: ProfilePictures): void {
     this.selectedProfilePicture = pic;
   }
 
@@ -75,23 +71,20 @@ export class Register {
 
     this.errorMessage = '';
     this.isLoading = true; 
-    const pictureIndex = this.profilePictures.indexOf(this.selectedProfilePicture);
 
     const registerData = {
       email: this.email,
       username: this.username,
       password: this.password,
-      picture: pictureIndex,
-      confirmPassword: this.confirmPassword
+      confirmPassword: this.confirmPassword,
+      picture: this.selectedProfilePicture
     };
 
    
     this.authService.register(registerData).subscribe({
       next: (response) => {
         this.isLoading = false;
-//incerc sa vad daca pot sa schimb poza de profil si member since
-        const pictureIndex = this.profilePictures.indexOf(this.selectedProfilePicture!);
-        localStorage.setItem('profilePicture', pictureIndex.toString());
+        localStorage.setItem('profilePicture', this.selectedProfilePicture?.toString() || '');
         localStorage.setItem('memberSince', new Date().toISOString());
 
         console.log('Înregistrare reușită!', response);

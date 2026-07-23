@@ -70,7 +70,15 @@ public class TipService : ITipService
             Comments = _commentRepository
             .Find(comment => comment.Tip.Id == tip.Id, c => c.Tip, c => c.User)
               .Select(CommentMapper.ToModel)
-              .ToList()
+              .ToList(),
+            User = new UserModel
+            {
+                Id = tip.User.Id,
+                Email = tip.User.Email,
+                PasswordHash = tip.User.PasswordHash,
+                ProfilePicture = tip.User.ProfilePicture,
+                Username = tip.User.Username
+            }
         }).ToList();
 
         return result.AsQueryable();
@@ -121,8 +129,17 @@ public class TipService : ITipService
             },
 
             Comments = _commentRepository
-                .Find(comment => comment.Tip.Id == tip.Id)
-                .Adapt<List<CommentModel>>()
+            .Find(comment => comment.Tip.Id == tip.Id, c => c.Tip, c => c.User)
+              .Select(CommentMapper.ToModel)
+              .ToList(),
+            User = new UserModel
+            {
+                Id = tip.User.Id,
+                Email = tip.User.Email,
+                PasswordHash = tip.User.PasswordHash,
+                ProfilePicture = tip.User.ProfilePicture,
+                Username = tip.User.Username
+            }
         };
     }
 
@@ -180,6 +197,19 @@ public class TipService : ITipService
                 PlantType = tip.Plant.PlantType,
                 Difficulty = tip.Plant.Difficulty
             }
+                ,
+                Comments = _commentRepository
+                    .Find(comment => comment.Tip.Id == tip.Id, c => c.Tip, c => c.User)
+                    .Select(CommentMapper.ToModel)
+                    .ToList(),
+            User = new UserModel
+            {
+                Id = tip.User.Id,
+                Email = tip.User.Email,
+                PasswordHash = tip.User.PasswordHash,
+                ProfilePicture = tip.User.ProfilePicture,
+                Username = tip.User.Username
+            }
         }).ToList();
     }
     public async Task<List<TipWithPlantModel>> GetByDifficulty(Difficulty difficulty)
@@ -213,6 +243,20 @@ public class TipService : ITipService
                 Location = tip.Plant.Location,
                 PlantType = tip.Plant.PlantType,
                 Difficulty = tip.Plant.Difficulty
+            }
+            ,
+            Comments = _commentRepository
+                .Find(comment => comment.Tip.Id == tip.Id, c => c.Tip, c => c.User)
+                .Select(CommentMapper.ToModel)
+                .ToList(),
+            //i don't do user = tip.user because it's redundant, i only need the required fields for now
+            User = new UserModel
+            {
+                Id = tip.User.Id,
+                Email = tip.User.Email,
+                PasswordHash = tip.User.PasswordHash,
+                ProfilePicture = tip.User.ProfilePicture,
+                Username = tip.User.Username
             }
         }).ToList();
     }
