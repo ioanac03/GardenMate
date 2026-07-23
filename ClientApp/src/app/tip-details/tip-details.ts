@@ -11,23 +11,25 @@ import { ImageService } from '../../services/images.service';
 import { TipService } from '../../services/tips.service';
 import { CommentService } from '../../services/comments.service';
 import { AuthService } from '../../services/auth.service';
+import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 
 export interface ExtendedTipWithPlantModel extends TipWithPlantModel {
   imageUrl?: string;
   username?: string;
-  imageId?:  string; 
-  userId?:  string;
-  comments: ExtendedCommentModel[]; 
-
+  profilePicture?: string;
+  imageId?: string;
+  userId?: string;
+  comments: ExtendedCommentModel[];
 }
 export interface ExtendedCommentModel extends CommentModel {
   username?: string;
+  profilePicture?: string;
 }
 @Component({
   selector: 'app-tip-details',
-  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule,HeaderComponent],
+  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent],
   templateUrl: './tip-details.html',
-  styleUrl: './tip-details.scss',
+  styleUrls: ['./tip-details.scss'],
 })
 
 
@@ -73,42 +75,83 @@ ngOnInit(): void {
 }
 
 private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
-  const username = tip.user?.username ??  'Anonymous';
-
-  return {
-    ...tip,
-    comments: (tip.comments ?? []).map((comment) => ({
-      ...comment,
-      username: comment.user?.username ?? 'Anonymous',
-    })),
-    username,
-    imageUrl: this.placeholderImage,
-  };
-}
-
-private loadImageForTip(): void {
-  if (!this.tip) {
-    return;
+    return {
+      ...tip,
+      imageUrl: this.placeholderImage,
+      username: tip.user?.username ?? 'Anonymous',
+      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture ?? (tip.user as any)?.picture),
+      comments: (tip.comments ?? []).map((comment) => ({
+        ...comment,
+        username: comment.user?.username ?? 'Anonymous',
+        profilePicture: this.resolveProfilePicture(comment.user?.profilePicture ?? (comment.user as any)?.picture),
+      })),
+    };
   }
 
-  const imgId = this.tip.idImage ?? (this.tip as { imageId?: string }).imageId;
-  if (!imgId) {
-    return;
+  private loadImageForTip(): void {
+    if (!this.tip) {
+      return;
+    }
+
+    const imgId = this.tip.idImage ?? (this.tip as { imageId?: string }).imageId;
+    if (!imgId) {
+      return;
+    }
+
+    this.imageService.getImageById(imgId).subscribe({
+      next: (img) => {
+        if (img?.filePath && this.tip) {
+          const cleanPath = img.filePath.replace(/\\/g, '/');
+          const formattedPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+          this.tip.imageUrl = `${this.apiBaseUrl}${formattedPath}`;
+          this.cdr.detectChanges();
+        }
+      },
+      error: (err) => {
+        console.error('Eroare la încărcarea imaginii tipului:', err);
+      },
+    });
   }
 
-  this.imageService.getImageById(imgId).subscribe({
-    next: (img) => {
-      if (img?.filePath && this.tip) {
-        const cleanPath = img.filePath.replace(/\\/g, '/');
-        const formattedPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
-        this.tip.imageUrl = `${this.apiBaseUrl}${formattedPath}`;
-        this.cdr.detectChanges();
+  private resolveProfilePicture(profilePicture: unknown): string {
+    if (profilePicture == null) {
+      return '/profile-pictures/1.png';
+    }
+
+    if (typeof profilePicture === 'object') {
+      if ('picture' in (profilePicture as any)) {
+        return this.resolveProfilePicture((profilePicture as any).picture);
       }
-    },
-  });
-}
+      if ('profilePicture' in (profilePicture as any)) {
+        return this.resolveProfilePicture((profilePicture as any).profilePicture);
+      }
+    }
 
-editTip(): void {
+    const value = String(profilePicture);
+    const pictures = Object.values(ProfilePictures) as string[];
+
+    if (/^\d+$/.test(value)) {
+      const index = parseInt(value, 10);
+      return pictures[index] ?? '/profile-pictures/1.png';
+    }
+
+    if (pictures.includes(value)) {
+      return value;
+    }
+
+    const enumValue = (ProfilePictures as Record<string, string>)[value];
+    if (enumValue) {
+      return enumValue;
+    }
+
+    if (value.startsWith('/profile-pictures/')) {
+      return value;
+    }
+
+    return '/profile-pictures/1.png';
+  }
+
+  editTip(): void {
   // TODO: navigare către pagina de edit
 }
 
@@ -148,6 +191,7 @@ addComment(): void {
       const enrichedComment: ExtendedCommentModel = {
         ...savedComment,
         username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
+        profilePicture: this.authService.getProfilePicture() || '/profile-pictures/1.png',
       };
 
       this.tip!.comments = [...this.tip!.comments, enrichedComment];

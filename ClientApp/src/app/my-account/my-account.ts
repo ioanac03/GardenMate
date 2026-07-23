@@ -163,7 +163,6 @@ export class MyAccountComponent implements OnInit {
     if (!stored) {
       return this.availablePictures[0];
     }
-
     return this.availablePictures.includes(stored) ? stored : this.availablePictures[0];
   }
 

@@ -24,35 +24,15 @@ export class TipService {
     return this.http.get<TipWithPlantModel>(`${this.apiUrl}/${id}`);
   }
 
-  // GET /api/Tip/category/{category} — flat TipModel
-  getByCategory(category: number): Observable<TipModel[]> {
-    return this.http.get<TipModel[]>(`${this.apiUrl}/category/${category}`);
-  }
-
-  // GET /api/Tip/season/{season} — flat TipModel
-  getBySeason(season: number): Observable<TipModel[]> {
-    return this.http.get<TipModel[]>(`${this.apiUrl}/season/${season}`);
-  }
-
-  // GET /api/Tip/type/{plantType} — TipWithPlantModel
-  getByType(plantType: number): Observable<TipWithPlantModel[]> {
-    return this.http.get<TipWithPlantModel[]>(`${this.apiUrl}/type/${plantType}`);
-  }
-
-  // GET /api/Tip/difficulty/{difficulty} — TipWithPlantModel
-  getByDifficulty(difficulty: number): Observable<TipWithPlantModel[]> {
-    return this.http.get<TipWithPlantModel[]>(`${this.apiUrl}/difficulty/${difficulty}`);
-  }
-
   // GET /api/Tip/plant/{plantId} — flat TipModel
-  getByPlantId(plantId: string): Observable<TipModel[]> {
-    return this.http.get<TipModel[]>(`${this.apiUrl}/plant/${plantId}`);
+  getByPlantId(plantId: string): Observable<TipWithPlantModel[]> {
+    return this.http.get<TipWithPlantModel[]>(`${this.apiUrl}/plant/${plantId}`);
   }
 
   // GET /api/Tip/search?keyword= — flat TipModel
-  searchByKeyword(keyword: string): Observable<TipModel[]> {
+  searchByKeyword(keyword: string): Observable<TipWithPlantModel[]> {
     //const params = new HttpParams().set('keyword', keyword);
-    return this.http.get<TipModel[]>(`${this.apiUrl}/search/${ keyword }`);
+    return this.http.get<TipWithPlantModel[]>(`${this.apiUrl}/search/${ keyword }`);
   }
 
   // POST /api/Tip

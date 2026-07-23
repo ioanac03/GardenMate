@@ -6,7 +6,8 @@
       
       <!-- HEADER TIP (Avatar + Username + Menu) -->
       <div class="tip-head">
-        <span class="user-avatar-sm"></span>
+        <span class="user-avatar-sm" [style.backgroundImage]="'url(' + (tip.profilePicture || '/profile-pictures/1.png') + ')'">
+        </span>
         <span class="tip-username">{{ tip.username }}</span>
 
         <button class="dots-btn" [matMenuTriggerFor]="menu" aria-label="Opțiuni" *ngIf="tip.idUser === authService.getUserId()">
@@ -120,7 +121,8 @@
         <h3 class="comment-title">Comment Section</h3>
 
         <div class="comment" *ngFor="let comment of tip.comments">
-          <span class="user-avatar-sm"></span>
+          <span class="user-avatar-sm" [style.backgroundImage]="'url(' + (comment.profilePicture || '/profile-pictures/1.png') + ')'">
+          </span>
           <div class="comment-body">
             <span class="comment-user">{{ comment.username }}</span>
             <span class="comment-text">{{ comment.description }}</span>
