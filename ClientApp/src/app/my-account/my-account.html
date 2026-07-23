@@ -24,17 +24,6 @@
        </button>
     </div>
     <!--pana aici-->
-
-        <div class="picture-picker" *ngIf="showPicturePicker">
-          <button
-            *ngFor="let pic of availablePictures; let i = index"
-            class="pick-option"
-            [class.selected]="profileImage === pic"
-            (click)="changeProfilePicture(i)">
-            <img [src]="pic" alt="Avatar option">
-          </button>
-        </div>
-
         <div class="name-block">
           <div class="name-row" *ngIf="!editName">
             <h1 class="profile-name">{{ username }}</h1>

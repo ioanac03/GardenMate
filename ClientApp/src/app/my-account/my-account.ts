@@ -16,6 +16,7 @@ import { PlantModel } from '../../models/plant.interface';
 import { TipModel } from '../../models/tip.interface';
 import { ImageModel } from '../../models/image.interface';
 import { UserModel } from '../../models/user.model.interface';
+import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 
 const IMAGE_DOWNLOAD_URL = 'https://localhost:7294/api/Image/download';
 const API_BASE_URL = 'https://localhost:7294';
@@ -85,13 +86,7 @@ export class MyAccountComponent implements OnInit {
 
   // poza de profil
   showPicturePicker = false;
-  availablePictures: string[] = [
-    '/profile-pictures/1.png',
-    '/profile-pictures/2.png',
-    '/profile-pictures/3.png',
-    '/profile-pictures/4.png',
-    '/profile-pictures/5.png',
-  ];
+  availablePictures: string[] = Object.values(ProfilePictures);
 
   //lifecycle
   ngOnInit(): void {
@@ -158,12 +153,6 @@ export class MyAccountComponent implements OnInit {
     if (!stored) {
       return this.availablePictures[0];
     }
-
-    if (/^\d+$/.test(stored)) {
-      const index = parseInt(stored, 10);
-      return this.availablePictures[index] ?? this.availablePictures[0];
-    }
-
     return this.availablePictures.includes(stored) ? stored : this.availablePictures[0];
   }
 

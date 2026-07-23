@@ -6,7 +6,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../shared/components/header/header';
 import { TipService } from '../../services/tips.service';
-import { TipModel } from '../../models';
+import { TipWithPlantModel } from '../../models';
+import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 import { FormsModule } from '@angular/forms';
 import { ImageService } from '../../services/images.service';
 import { UsersService } from '../../services/users.service';
@@ -18,9 +19,10 @@ interface PremadeTip {
   flipped: boolean;
 }
 
-interface UserTip extends TipModel {
+interface UserTip extends TipWithPlantModel {
   imageUrl: string;
   username?: string;
+  profilePicture?: string;
 }
 
 @Component({
@@ -145,7 +147,7 @@ export class TipsComponent implements OnInit {
     });
   }
 
-  private enrichAndSetTips(tips: TipModel[]): void {
+  private enrichAndSetTips(tips: TipWithPlantModel[]): void {
     const sortedTips = [...tips].sort((a, b) => {
       // Înlocuiește `createdAt` cu numele exact al proprietății din TipModel (ex: a.date, a.createdDate etc.)
       const dateA = new Date(a.date || 0).getTime();
@@ -155,7 +157,8 @@ export class TipsComponent implements OnInit {
     this.userTips = sortedTips.map((tip) => ({
       ...tip,
       imageUrl: this.placeholderImage,
-      username: 'Loading...',
+      username: tip.user?.username ?? 'Loading...',
+      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture ?? (tip.user as any)?.picture),
     }));
 
     this.cdr.detectChanges();
@@ -176,15 +179,59 @@ export class TipsComponent implements OnInit {
       }
 
       const userId = tip.idUser || (tip as any).userId;
-      if (userId) {
-        this.userService.getUsernameById(userId).subscribe({
-          next: (username) => {
-            tip.username = username;
+      if (userId && !tip.user) {
+        this.userService.getUserById(userId).subscribe({
+          next: (user) => {
+            tip.username = user.username || 'Anonymous';
+            tip.profilePicture = this.resolveProfilePicture(user.profilePicture ?? (user as any).picture);
             this.cdr.detectChanges();
           },
+          error: () => {
+            tip.username = 'Anonymous';
+            tip.profilePicture = '/profile-pictures/1.png';
+            this.cdr.detectChanges();
+          }
         });
       }
     });
+  }
+
+  private resolveProfilePicture(profilePicture: unknown): string {
+    if (profilePicture == null) {
+      return '/profile-pictures/1.png';
+    }
+
+    if (typeof profilePicture === 'object') {
+      if ('picture' in (profilePicture as any)) {
+        return this.resolveProfilePicture((profilePicture as any).picture);
+      }
+      if ('profilePicture' in (profilePicture as any)) {
+        return this.resolveProfilePicture((profilePicture as any).profilePicture);
+      }
+    }
+
+    const value = String(profilePicture);
+    const pictures = Object.values(ProfilePictures) as string[];
+
+    if (/^\d+$/.test(value)) {
+      const index = parseInt(value, 10);
+      return pictures[index] ?? '/profile-pictures/1.png';
+    }
+
+    if (pictures.includes(value)) {
+      return value;
+    }
+
+    const enumValue = (ProfilePictures as Record<string, string>)[value];
+    if (enumValue) {
+      return enumValue;
+    }
+
+    if (value.startsWith('/profile-pictures/')) {
+      return value;
+    }
+
+    return '/profile-pictures/1.png';
   }
 
   flipCard(tip: PremadeTip): void {
@@ -198,5 +245,10 @@ export class TipsComponent implements OnInit {
 
   addTip(): void {
     this.router.navigate(['/create-tip']);
+  }
+
+  filterTips(): void {
+    //trebuie de facut un page nou cred? 
+    //this.router.navigate(['/filter-tips']);
   }
 }

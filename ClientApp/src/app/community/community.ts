@@ -3,13 +3,16 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { HeaderComponent } from '../shared/components/header/header';
 import { TipService } from '../../services/tips.service';
-import { TipModel } from '../../models';
+import { TipModel, TipWithPlantModel } from '../../models';
+import { UserModel } from '../../models/user.model.interface';
 import { ImageService } from '../../services/images.service';
 import { UsersService } from '../../services/users.service';
+import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 
-interface Tip extends TipModel {
+interface Tip extends TipWithPlantModel {
   imageUrl: string;
   username?: string;
+  profilePicture?: string;
 }
 
 @Component({
@@ -17,7 +20,7 @@ interface Tip extends TipModel {
   standalone: true,
   imports: [CommonModule, RouterLink, HeaderComponent],
   templateUrl: './community.html',
-  styleUrl: './community.scss'
+  styleUrls: ['./community.scss']
 })
 export class Community implements OnInit {
   
@@ -46,7 +49,7 @@ export class Community implements OnInit {
     });
   }
 
-  private enrichAndSetTips(tips: TipModel[]): void {
+  private enrichAndSetTips(tips: TipWithPlantModel[]): void {
     const sortedTips = [...tips].sort((a, b) => {
       const dateA = new Date(a.date || 0).getTime();
       const dateB = new Date(b.date || 0).getTime();
@@ -56,7 +59,8 @@ export class Community implements OnInit {
     this.userTips = sortedTips.map((tip) => ({
       ...tip,
       imageUrl: this.placeholderImage,
-      username: 'Loading...',
+      username: tip.user?.username ?? 'Loading...',
+      profilePicture: this.resolveProfilePicture(tip.user),
     }));
 
     this.cdr.detectChanges();
@@ -76,13 +80,18 @@ export class Community implements OnInit {
         });
       }
 
-      const userId = tip.idUser || (tip as any).userId;
-      if (userId) {
-        this.userService.getUsernameById(userId).subscribe({
-          next: (username) => {
-            tip.username = username;
+      if (!tip.user && tip.idUser) {
+        this.userService.getUserById(tip.idUser).subscribe({
+          next: (user) => {
+            tip.username = user.username || 'Anonymous';
+            tip.profilePicture = this.resolveProfilePicture(user);
             this.cdr.detectChanges();
           },
+          error: () => {
+            tip.username = 'Anonymous';
+            tip.profilePicture = '/profile-pictures/1.png';
+            this.cdr.detectChanges();
+          }
         });
       }
     });
@@ -119,5 +128,43 @@ export class Community implements OnInit {
 
   goToPage(page: number): void {
     this.currentPage = page;
+  }
+
+  private resolveProfilePicture(profilePicture: unknown): string {
+    if (profilePicture == null) {
+      return '/profile-pictures/1.png';
+    }
+
+    if (typeof profilePicture === 'object') {
+      if (profilePicture && 'picture' in profilePicture) {
+        return this.resolveProfilePicture((profilePicture as any).picture);
+      }
+      if (profilePicture && 'profilePicture' in profilePicture) {
+        return this.resolveProfilePicture((profilePicture as any).profilePicture);
+      }
+    }
+
+    const value = String(profilePicture);
+    const pictures = Object.values(ProfilePictures) as string[];
+
+    if (/^\d+$/.test(value)) {
+      const index = parseInt(value, 10);
+      return pictures[index] ?? '/profile-pictures/1.png';
+    }
+
+    if (pictures.includes(value)) {
+      return value;
+    }
+
+    const enumValue = (ProfilePictures as Record<string, string>)[value];
+    if (enumValue) {
+      return enumValue;
+    }
+
+    if (value.startsWith('/profile-pictures/')) {
+      return value;
+    }
+
+    return '/profile-pictures/1.png';
   }
 }
