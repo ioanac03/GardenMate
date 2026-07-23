@@ -8,11 +8,7 @@ using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Enums;
 using SP2026.Infrastructure.Repositories.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Text;
-
 namespace SP2026.UnitTests.UnitTests.Services
 {
     public class UserServiceTests

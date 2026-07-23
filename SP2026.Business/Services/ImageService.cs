@@ -23,7 +23,7 @@ namespace SP2026.Business.Services
         private readonly IFileService _fileService;
         private readonly IValidator<IFormFile> _fileValidator;
 
-        public ImageService(IImageRepository imageRepository, IRepository<UserEntity> userRepository, IWebHostEnvironment webHostEnvironment, IRepository<PlantEntity> plantRepository, IFileService fileService, IRepository<TipEntity> tipRepository, IValidator<IFormFile> fileValidator)
+        public ImageService(IImageRepository imageRepository, IRepository<UserEntity> userRepository, IWebHostEnvironment webHostEnvironment, IRepository<PlantEntity> plantRepository, IFileService fileService, IValidator<IFormFile> fileValidator)
         {
             _imageRepository = imageRepository;
             _userRepository = userRepository;
