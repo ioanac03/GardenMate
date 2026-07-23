@@ -129,8 +129,9 @@ public class TipService : ITipService
             },
 
             Comments = _commentRepository
-                .Find(comment => comment.Tip.Id == tip.Id)
-                .Adapt<List<CommentModel>>(),
+            .Find(comment => comment.Tip.Id == tip.Id, c => c.Tip, c => c.User)
+              .Select(CommentMapper.ToModel)
+              .ToList(),
             User = new UserModel
             {
                 Id = tip.User.Id,
@@ -142,142 +143,24 @@ public class TipService : ITipService
         };
     }
 
-    public async Task<List<TipModel>> GetByCategory(CategoryType category)
-    {
-        var entity = await _tipRepository.GetByCategoryAsync(category);
-
-        if (entity is null)
-        {
-            throw new KeyNotFoundException("Entity not found");
-        }
-        return entity.Select(TipMapper.ToModel).ToList();
-    }
-
-    public async Task<List<TipModel>> GetBySeason(SeasonType season)
-    {
-        var entity = await _tipRepository.GetBySeasonAsync(season);
-
-        if (entity is null)
-        {
-            throw new KeyNotFoundException("Entity not found");
-        }
-        return entity.Select(TipMapper.ToModel).ToList();
-    }
-
-    public async Task<List<TipWithPlantModel>> GetByType(PlantType plantType)
-    {
-        var tips = await _tipRepository.GetByTypeAsync(plantType);
-
-        return tips.Select(tip => new TipWithPlantModel
-        {
-            Id = tip.Id,
-            IdUser = tip.User.Id,
-            IdImage = tip.Image?.Id,
-            IdPlant = tip.Plant.Id,
-            Title = tip.Title,
-            Category = tip.Category,
-            Date = tip.Date,
-            Season = tip.Season,
-            Instructions = tip.Instructions,
-            Tools = tip.Tools,
-            BestTiming = tip.BestTiming,
-            CommonMistakes = tip.CommonMistakes,
-
-            Plant = new PlantModel
-            {
-                Id = tip.Plant!.Id,
-                IdUser = tip.Plant.User.Id,
-                Name = tip.Plant.Name,
-                SoilType = tip.Plant.SoilType,
-                PlantingDate = tip.Plant.PlantingDate,
-                TempMax = tip.Plant.TempMax,
-                WaterFrequency = tip.Plant.WaterFrequency,
-                Location = tip.Plant.Location,
-                PlantType = tip.Plant.PlantType,
-                Difficulty = tip.Plant.Difficulty
-            }
-                ,
-                Comments = _commentRepository
-                    .Find(comment => comment.Tip.Id == tip.Id, c => c.Tip, c => c.User)
-                    .Select(CommentMapper.ToModel)
-                    .ToList(),
-            User = new UserModel
-            {
-                Id = tip.User.Id,
-                Email = tip.User.Email,
-                PasswordHash = tip.User.PasswordHash,
-                ProfilePicture = tip.User.ProfilePicture,
-                Username = tip.User.Username
-            }
-        }).ToList();
-    }
-    public async Task<List<TipWithPlantModel>> GetByDifficulty(Difficulty difficulty)
-    {
-        var tips = await _tipRepository.GetByDifficultyAsync(difficulty);
-
-        return tips.Select(tip => new TipWithPlantModel
-        {
-            Id = tip.Id,
-            IdUser = tip.User.Id,
-            IdImage = tip.Image?.Id,
-            IdPlant = tip.Plant.Id,
-            Title = tip.Title,
-            Category = tip.Category,
-            Date = tip.Date,
-            Season = tip.Season,
-            Instructions = tip.Instructions,
-            Tools = tip.Tools,
-            BestTiming = tip.BestTiming,
-            CommonMistakes = tip.CommonMistakes,
-
-            Plant = new PlantModel
-            {
-                Id = tip.Plant!.Id,
-                IdUser = tip.Plant.User.Id,
-                Name = tip.Plant.Name,
-                SoilType = tip.Plant.SoilType,
-                PlantingDate = tip.Plant.PlantingDate,
-                TempMax = tip.Plant.TempMax,
-                WaterFrequency = tip.Plant.WaterFrequency,
-                Location = tip.Plant.Location,
-                PlantType = tip.Plant.PlantType,
-                Difficulty = tip.Plant.Difficulty
-            }
-            ,
-            Comments = _commentRepository
-                .Find(comment => comment.Tip.Id == tip.Id, c => c.Tip, c => c.User)
-                .Select(CommentMapper.ToModel)
-                .ToList(),
-            //i don't do user = tip.user because it's redundant, i only need the required fields for now
-            User = new UserModel
-            {
-                Id = tip.User.Id,
-                Email = tip.User.Email,
-                PasswordHash = tip.User.PasswordHash,
-                ProfilePicture = tip.User.ProfilePicture,
-                Username = tip.User.Username
-            }
-        }).ToList();
-    }
-
-    public async Task<List<TipModel>> GetByPlantId(Guid plantId)
+    public async Task<List<TipWithPlantModel>> GetByPlantId(Guid plantId)
     {
         var entity = await _tipRepository.GetByPlantIdAsync(plantId);
         if (entity is null)
         {
             throw new KeyNotFoundException("Entity not found");
         }
-        return entity.Select(TipMapper.ToModel).ToList();
+        return entity.Select(TipWithPlantMapper.ToModel).ToList();
     }
 
-    public async Task<List<TipModel>> SearchByKeyword(string keyword)
+    public async Task<List<TipWithPlantModel>> SearchByKeyword(string keyword)
     {
         var entity = await _tipRepository.SearchByKeywordAsync(keyword);
         if (entity is null)
         {
             throw new KeyNotFoundException("Entity not found");
         }
-        return entity.Select(TipMapper.ToModel).ToList();
+        return entity.Select(TipWithPlantMapper.ToModel).ToList();
     }
 
     public async Task Create(TipCreateModel model)

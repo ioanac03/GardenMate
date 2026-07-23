@@ -20,7 +20,8 @@
 
     <ng-template #loggedInTpl>
       <button class="user-chip" [matMenuTriggerFor]="userMenu">
-        <span class="user-avatar"></span> {{ authService.username() }}
+        <span class="user-avatar" [style.backgroundImage]="'url(' + (authService.getProfilePicture() || '/profile-pictures/1.png') + ')'">
+        </span> {{ authService.username() }}
         <span class="chevron">&#9662;</span>
       </button>
       <mat-menu #userMenu="matMenu">

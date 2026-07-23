@@ -3,8 +3,8 @@ import { Injectable, computed, signal } from '@angular/core';
 import { tap } from 'rxjs';
 import { AuthResponseModel } from '../models/auth-response.interface';
 import { LoginRequestModel } from '../models/login-request.interface';
-
 import { RegisterRequestModel } from '../models';
+import { ProfilePictures } from '../shared/enums/profile-picture.enum';
 
 @Injectable({
   providedIn: 'root'
@@ -37,9 +37,25 @@ export class AuthService {
   public getUserId(): string | null {
     return this._userId();
   }
+
+  public getProfilePicture(): string | null {
+    const value = localStorage.getItem('profilePicture');
+    if (!value) {
+      return null;
+    }
+
+    if (/^\d+$/.test(value)) {
+      const index = parseInt(value, 10);
+      const pictures = Object.values(ProfilePictures) as string[];
+      return pictures[index] ?? null;
+    }
+
+    return value;
+  }
+
   public overrideUsername(newUsername: string): void {
-  this._username.set(newUsername);
-}
+    this._username.set(newUsername);
+  }
 
   // POST /login — send credentials, store the returned token on success.
   // withCredentials: true is required so the browser accepts the refreshToken cookie
