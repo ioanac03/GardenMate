@@ -8,11 +8,11 @@ namespace SP2026.Business.Validations
 {
     public sealed class RegisterRequestValidator : AbstractValidator<RegisterRequestModel>
     {
-        public RegisterRequestValidator() 
+        public RegisterRequestValidator()
         {
             RuleFor(register => register.Email)
-                .NotEmpty().WithMessage("Email is required.")
-                .EmailAddress().WithMessage("Invalid email format."); 
+            .Matches(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
+            .WithMessage("Invalid email format or contains forbidden characters.");
             RuleFor(register => register.Username)
                 .NotEmpty().WithMessage("Username is required.")
                 .MaximumLength(30).WithMessage("Username cannot exceed 30 characters.")

@@ -27,6 +27,7 @@ export class Register {
   // User-ul are voie doar litere, numere _ si -
   readonly usernameRegex = /^[a-zA-Z0-9_ -]+$/;
   readonly passwordRegex = /^[a-zA-Z0-9_ -]+$/;
+  readonly emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
   readonly profilePictures: ProfilePictures[] = Object.values(ProfilePictures);
   selectedProfilePicture: ProfilePictures | null = null;
@@ -52,6 +53,10 @@ export class Register {
   onRegister(): void {
     if (!this.email || !this.username || !this.password || !this.confirmPassword) {
       this.errorMessage = 'Please fill in every field to continue.';
+      return;
+    }
+    if (!this.emailRegex.test(this.email)) {
+      this.errorMessage = 'Please enter a valid email address.';
       return;
     }
     if (!this.isEmailDomainAllowed(this.email)) {
