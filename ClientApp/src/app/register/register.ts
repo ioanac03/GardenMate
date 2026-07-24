@@ -24,10 +24,13 @@ export class Register {
   errorMessage = '';
   isLoading = false;
 
+  // User-ul are voie doar litere, numere _ si -
+  readonly usernameRegex = /^[a-zA-Z0-9_ -]+$/;
+  readonly passwordRegex = /^[a-zA-Z0-9_ -]+$/;
+
   readonly profilePictures: ProfilePictures[] = Object.values(ProfilePictures);
   selectedProfilePicture: ProfilePictures | null = null;
   
-
   private readonly allowedDomains = ['gmail.com', 'yahoo.com', 'centric.eu'];
 
   private isEmailDomainAllowed(email: string): boolean {
@@ -55,8 +58,20 @@ export class Register {
       this.errorMessage = 'Email must end in @gmail.com, @yahoo.com or @centric.eu.';
       return;
     }
+    if (this.username.length > 30) {
+      this.errorMessage = 'Username cannot exceed 30 characters.';
+      return;
+    }
+    if (!this.usernameRegex.test(this.username)) {
+      this.errorMessage = 'Username can only contain letters, numbers, spaces, underscore and dash.';
+      return;
+    }
     if (this.password.length < 8) {
       this.errorMessage = 'Password must be at least 8 characters.';
+      return;
+    }
+    if (!this.passwordRegex.test(this.password)) {
+      this.errorMessage = 'Password can only contain letters, numbers, spaces, underscore and dash.';
       return;
     }
     if (this.password !== this.confirmPassword) {
@@ -92,7 +107,10 @@ export class Register {
       error: (err) => {
         this.isLoading = false;
         console.error('Eroare la înregistrare:', err);
-        if (err.error && typeof err.error === 'string') {
+        if (err.error?.errors) {
+          const firstErrorKey = Object.keys(err.error.errors)[0];
+          this.errorMessage = err.error.errors[firstErrorKey][0];
+        } else if (err.error && typeof err.error === 'string') {
           this.errorMessage = err.error;
         } else if (err.error && err.error.message) {
           this.errorMessage = err.error.message;

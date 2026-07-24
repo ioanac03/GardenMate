@@ -17,8 +17,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var request = new RegisterRequestModel
             {
                 Username = "Ezio",
-                Password = "creed",
-                ConfirmPassword = "creed",
+                Password = "creed1234",
+                ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
                 Picture = Infrastructure.Enums.ProfilePictures.Poza1
             };
@@ -41,8 +41,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var request = new RegisterRequestModel
             {
                 Username = "Ezio",
-                Password = "creed",
-                ConfirmPassword = "creed",
+                Password = "creed1234",
+                ConfirmPassword = "creed1234",
                 Email = "nuvreauMail.com",
                 Picture = Infrastructure.Enums.ProfilePictures.Poza1
             };
@@ -58,8 +58,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var request = new RegisterRequestModel
             {
                 Username = "Ezio",
-                Password = "creed",
-                ConfirmPassword = "creed",
+                Password = "creed1234",
+                ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
                 Picture = Infrastructure.Enums.ProfilePictures.Poza1
             };
@@ -67,8 +67,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var request2 = new RegisterRequestModel
             {
                 Username = "Gheorghe",
-                Password = "creed",
-                ConfirmPassword = "creed",
+                Password = "creed1234",
+                ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
                 Picture = Infrastructure.Enums.ProfilePictures.Poza1
             };
@@ -86,8 +86,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var register = new RegisterRequestModel
             {
                 Username = "Ezio",
-                Password = "creed",
-                ConfirmPassword = "creed",
+                Password = "creed1234",
+                ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
                 Picture = Infrastructure.Enums.ProfilePictures.Poza1
             };
@@ -97,7 +97,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var request = new LoginRequestModel
             {
                 Email = "test@gmail.com",
-                Password = "creed"
+                Password = "creed1234"
             };
 
             var response = await HttpClient.PostAsJsonAsync("/api/Auth/login", request);
@@ -115,8 +115,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var register = new RegisterRequestModel
             {
                 Username = "Ezio",
-                Password = "creed",
-                ConfirmPassword = "creed",
+                Password = "creed1234",
+                ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
                 Picture = Infrastructure.Enums.ProfilePictures.Poza1
             };
@@ -141,7 +141,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var request = new LoginRequestModel
             {
                 Email = "test@gmail.com",
-                Password = "creed"
+                Password = "creed1234"
             };
 
             var response = await HttpClient.PostAsJsonAsync("/api/Auth/login", request);
@@ -155,8 +155,8 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var register = new RegisterRequestModel
             {
                 Username = "Ezio",
-                Password = "creed",
-                ConfirmPassword = "creed",
+                Password = "creed1234",
+                ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
                 Picture = Infrastructure.Enums.ProfilePictures.Poza1
             };
@@ -166,7 +166,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
             var login = new LoginRequestModel
             {
                 Email = "test@gmail.com",
-                Password = "creed"
+                Password = "creed1234"
             };
 
             await HttpClient.PostAsJsonAsync("/api/Auth/login", login);

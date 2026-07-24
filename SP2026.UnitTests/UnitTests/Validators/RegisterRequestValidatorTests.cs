@@ -15,8 +15,8 @@ namespace SP2026.UnitTests.UnitTests.Validators
             var model = new RegisterRequestModel
             {
                 Username = "Ezio",
-                Password = "creed",
-                ConfirmPassword = "creed",
+                Password = "creed1234",
+                ConfirmPassword = "creed1234",
                 Email = "assasin@gmail.com",
                 Picture = Infrastructure.Enums.ProfilePictures.Poza1
             };
