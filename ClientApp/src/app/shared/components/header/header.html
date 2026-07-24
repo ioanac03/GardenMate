@@ -47,7 +47,7 @@
   </div>
 
   <ng-container *ngIf="authService.isLoggedIn()">
-    <a class="nav-item nav-home" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeSidebar()">&#8962; Home</a>
+  <!--   <a class="nav-item nav-home" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeSidebar()">&#8962; Home</a> -->
     <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" (click)="closeSidebar()">Dashboard</a>
     <a class="nav-item" routerLink="/tips" routerLinkActive="active" (click)="closeSidebar()">Tips</a>
     <a class="nav-item" routerLink="/my-account" routerLinkActive="active" (click)="closeSidebar()">My Garden</a>
