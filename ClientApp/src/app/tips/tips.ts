@@ -150,6 +150,12 @@ export class TipsComponent implements OnInit {
       flipped: false,
     },
   ];
+  
+  get latestTips(): UserTip[] {
+  return [...this.userTips]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+}
 
   ngOnInit(): void {
     this.loadAllTips();

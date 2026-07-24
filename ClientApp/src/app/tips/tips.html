@@ -103,7 +103,7 @@
       <h2 class="section-title">Community Tips</h2>
       <p class="no-results" *ngIf="userTips.length === 0">No tips match your filters.</p>
       <div class="posts">
-        <article class="post" *ngFor="let post of userTips" [routerLink]="['/tips', post.id]">
+        <article class="post" *ngFor="let post of latestTips" [routerLink]="['/tips', post.id]">
           <div class="post-head">
             <span class="post-avatar" [style.backgroundImage]="'url(' + (post.profilePicture || '/profile-pictures/1.png') + ')'"></span>
             <span class="post-user">{{ post.username }}</span>
