@@ -158,7 +158,7 @@ export class TipsComponent implements OnInit {
       ...tip,
       imageUrl: this.placeholderImage,
       username: tip.user?.username ?? 'Loading...',
-      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture ?? (tip.user as any)?.picture),
+      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture),
     }));
 
     this.cdr.detectChanges();
@@ -183,14 +183,14 @@ export class TipsComponent implements OnInit {
         this.userService.getUserById(userId).subscribe({
           next: (user) => {
             tip.username = user.username || 'Anonymous';
-            tip.profilePicture = this.resolveProfilePicture(user.profilePicture ?? (user as any).picture);
+            tip.profilePicture = this.resolveProfilePicture(user.profilePicture);
             this.cdr.detectChanges();
           },
           error: () => {
             tip.username = 'Anonymous';
             tip.profilePicture = '/profile-pictures/1.png';
             this.cdr.detectChanges();
-          }
+          },
         });
       }
     });
@@ -202,9 +202,6 @@ export class TipsComponent implements OnInit {
     }
 
     if (typeof profilePicture === 'object') {
-      if ('picture' in (profilePicture as any)) {
-        return this.resolveProfilePicture((profilePicture as any).picture);
-      }
       if ('profilePicture' in (profilePicture as any)) {
         return this.resolveProfilePicture((profilePicture as any).profilePicture);
       }
@@ -248,7 +245,7 @@ export class TipsComponent implements OnInit {
   }
 
   filterTips(): void {
-    //trebuie de facut un page nou cred? 
+    //trebuie de facut un page nou cred?
     //this.router.navigate(['/filter-tips']);
   }
 }

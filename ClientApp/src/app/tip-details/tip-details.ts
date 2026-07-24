@@ -27,18 +27,22 @@ export interface ExtendedCommentModel extends CommentModel {
 }
 @Component({
   selector: 'app-tip-details',
-  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatMenuModule,
+    MatButtonModule,
+    MatIconModule,
+    HeaderComponent,
+  ],
   templateUrl: './tip-details.html',
   styleUrls: ['./tip-details.scss'],
 })
-
-
 export class TipDetailsComponent {
   newComment = '';
   private readonly apiBaseUrl = 'https://localhost:7294';
-  placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
-
-
+  placeholderImage =
+    'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
 
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
@@ -50,40 +54,42 @@ export class TipDetailsComponent {
     private readonly imageService: ImageService,
     private readonly tipService: TipService,
     private readonly commentService: CommentService,
-    public readonly authService: AuthService
+    public readonly authService: AuthService,
   ) {}
-hasValue(val: unknown): boolean {
-  return val !== undefined && val !== null && val !== '';
-}
-
-ngOnInit(): void {
-  const id = this.route.snapshot.paramMap.get('id');
-
-  if (!id) {
-    return;
+  hasValue(val: unknown): boolean {
+    return val !== undefined && val !== null && val !== '';
   }
 
-  this.tipService.getById(id).subscribe({
-    next: (tip) => {
-      this.tip = this.buildExtendedTip(tip);
-      this.loadImageForTip();
-    },
-    error: (err) => {
-      console.error('Eroare la încărcarea tip-ului:', err);
-    },
-  });
-}
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
 
-private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
+    if (!id) {
+      return;
+    }
+
+    this.tipService.getById(id).subscribe({
+      next: (tip) => {
+        this.tip = this.buildExtendedTip(tip);
+        this.loadImageForTip();
+      },
+      error: (err) => {
+        console.error('Eroare la încărcarea tip-ului:', err);
+      },
+    });
+  }
+
+  private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
+    console.log('raw user:', tip.user, 'raw profilePicture:', tip.user?.profilePicture);
+
     return {
       ...tip,
       imageUrl: this.placeholderImage,
       username: tip.user?.username ?? 'Anonymous',
-      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture ?? (tip.user as any)?.picture),
+      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture),
       comments: (tip.comments ?? []).map((comment) => ({
         ...comment,
         username: comment.user?.username ?? 'Anonymous',
-        profilePicture: this.resolveProfilePicture(comment.user?.profilePicture ?? (comment.user as any)?.picture),
+        profilePicture: this.resolveProfilePicture(comment.user?.profilePicture),
       })),
     };
   }
@@ -119,9 +125,6 @@ private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
     }
 
     if (typeof profilePicture === 'object') {
-      if ('picture' in (profilePicture as any)) {
-        return this.resolveProfilePicture((profilePicture as any).picture);
-      }
       if ('profilePicture' in (profilePicture as any)) {
         return this.resolveProfilePicture((profilePicture as any).profilePicture);
       }
@@ -152,59 +155,59 @@ private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
   }
 
   editTip(): void {
-  // TODO: navigare către pagina de edit
-}
-
-deleteTip(): void {
-  if (!this.tip?.id) {
-    return;
+    // TODO: navigare către pagina de edit
   }
 
-  this.tipService.deleteTip(this.tip.id).subscribe({
-    next: () => {
-      console.log('Tip șters cu succes');
-      this.router.navigate(['/tips']);
-    },
-  });
-}
+  deleteTip(): void {
+    if (!this.tip?.id) {
+      return;
+    }
 
-addComment(): void {
-  const text = this.newComment.trim();
-  if (!text || !this.tip?.id) {
-    return;
+    this.tipService.deleteTip(this.tip.id).subscribe({
+      next: () => {
+        console.log('Tip șters cu succes');
+        this.router.navigate(['/tips']);
+      },
+    });
   }
 
-  const userId = this.authService.getUserId();
-  if (!userId) {
-    return;
+  addComment(): void {
+    const text = this.newComment.trim();
+    if (!text || !this.tip?.id) {
+      return;
+    }
+
+    const userId = this.authService.getUserId();
+    if (!userId) {
+      return;
+    }
+
+    const newComment: CommentCreateModel = {
+      idUser: userId,
+      idTip: this.tip.id,
+      description: text,
+      date: new Date().toISOString().split('T')[0],
+    };
+
+    this.commentService.createComment(newComment).subscribe({
+      next: (savedComment) => {
+        const enrichedComment: ExtendedCommentModel = {
+          ...savedComment,
+          username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
+          profilePicture: this.authService.getProfilePicture() || '/profile-pictures/1.png',
+        };
+
+        this.tip!.comments = [...this.tip!.comments, enrichedComment];
+        this.newComment = '';
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Eroare la adăugarea comentariului', err);
+      },
+    });
   }
 
-  const newComment: CommentCreateModel = {
-    idUser: userId,
-    idTip: this.tip.id,
-    description: text,
-    date: new Date().toISOString().split('T')[0],
-  };
-
-  this.commentService.createComment(newComment).subscribe({
-    next: (savedComment) => {
-      const enrichedComment: ExtendedCommentModel = {
-        ...savedComment,
-        username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
-        profilePicture: this.authService.getProfilePicture() || '/profile-pictures/1.png',
-      };
-
-      this.tip!.comments = [...this.tip!.comments, enrichedComment];
-      this.newComment = '';
-      this.cdr.detectChanges();
-    },
-    error: (err) => {
-      console.error('Eroare la adăugarea comentariului', err);
-    },
-  });
-}
-
-toggleDetails(): void {
-  this.isExpanded = !this.isExpanded;
-}
+  toggleDetails(): void {
+    this.isExpanded = !this.isExpanded;
+  }
 }

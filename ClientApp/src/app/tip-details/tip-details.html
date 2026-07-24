@@ -3,14 +3,21 @@
 
   <main class="main">
     <div class="tip-card">
-      
       <!-- HEADER TIP (Avatar + Username + Menu) -->
       <div class="tip-head">
-        <span class="user-avatar-sm" [style.backgroundImage]="'url(' + (tip.profilePicture || '/profile-pictures/1.png') + ')'">
+        <span
+          class="user-avatar-sm"
+          [style.backgroundImage]="'url(' + (tip.profilePicture || '/profile-pictures/1.png') + ')'"
+        >
         </span>
         <span class="tip-username">{{ tip.username }}</span>
 
-        <button class="dots-btn" [matMenuTriggerFor]="menu" aria-label="Opțiuni" *ngIf="tip.idUser === authService.getUserId()">
+        <button
+          class="dots-btn"
+          [matMenuTriggerFor]="menu"
+          aria-label="Opțiuni"
+          *ngIf="tip.idUser === authService.getUserId()"
+        >
           <mat-icon>more_vert</mat-icon>
         </button>
         <mat-menu #menu="matMenu">
@@ -35,7 +42,9 @@
           <span class="dot" *ngIf="hasValue(tip.category) && hasValue(tip.season)">·</span>
 
           <span class="tip-season" *ngIf="hasValue(tip.season)">{{ tip.season }}</span>
-          <span class="dot" *ngIf="(hasValue(tip.category) || hasValue(tip.season)) && tip.date">·</span>
+          <span class="dot" *ngIf="(hasValue(tip.category) || hasValue(tip.season)) && tip.date"
+            >·</span
+          >
 
           <span class="tip-date" *ngIf="tip.date">{{ tip.date }}</span>
         </div>
@@ -50,16 +59,32 @@
 
         <div class="plant-facts">
           <span class="fact" *ngIf="hasValue(tip.plant.plantType)">{{ tip.plant.plantType }}</span>
-          <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)">·</span>
+          <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)"
+            >·</span
+          >
 
-          <span class="fact" *ngIf="hasValue(tip.plant.soilType)">Sol {{ tip.plant.soilType }}</span>
-          <span class="dot" *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)">·</span>
+          <span class="fact" *ngIf="hasValue(tip.plant.soilType)"
+            >Sol {{ tip.plant.soilType }}</span
+          >
+          <span
+            class="dot"
+            *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)"
+            >·</span
+          >
 
-          <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">{{ tip.plant.waterFrequency }}</span>
-          <span class="dot" *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)">·</span>
+          <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">{{
+            tip.plant.waterFrequency
+          }}</span>
+          <span
+            class="dot"
+            *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)"
+            >·</span
+          >
 
           <span class="fact" *ngIf="hasValue(tip.plant.location)">{{ tip.plant.location }}</span>
-          <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)">·</span>
+          <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)"
+            >·</span
+          >
 
           <span
             class="fact difficulty"
@@ -84,7 +109,10 @@
       </div>
 
       <!-- EXTRA DETAILS SECTION -->
-      <div class="extra-details" *ngIf="isExpanded && (tip.tools || tip.bestTiming || tip.commonMistakes)">
+      <div
+        class="extra-details"
+        *ngIf="isExpanded && (tip.tools || tip.bestTiming || tip.commonMistakes)"
+      >
         <div class="detail-row" *ngIf="tip.tools">
           <mat-icon class="detail-icon">construction</mat-icon>
           <div class="detail-text">
@@ -113,7 +141,12 @@
       <!-- IMAGE SECTION -->
       <div
         class="tip-image"
-        [style.backgroundImage]="'url(' + (tip.imageUrl || 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&auto=format&fit=crop&q=60') + ')'"
+        [style.backgroundImage]="
+          'url(' +
+          (tip.imageUrl ||
+            'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&auto=format&fit=crop&q=60') +
+          ')'
+        "
       ></div>
 
       <!-- COMMENTS SECTION -->
@@ -121,7 +154,12 @@
         <h3 class="comment-title">Comment Section</h3>
 
         <div class="comment" *ngFor="let comment of tip.comments">
-          <span class="user-avatar-sm" [style.backgroundImage]="'url(' + (comment.profilePicture || '/profile-pictures/1.png') + ')'">
+          <span
+            class="user-avatar-sm"
+            [style.backgroundImage]="
+              'url(' + (comment.profilePicture || '/profile-pictures/1.png') + ')'
+            "
+          >
           </span>
           <div class="comment-body">
             <span class="comment-user">{{ comment.username }}</span>
@@ -141,7 +179,6 @@
           </button>
         </div>
       </div>
-
     </div>
   </main>
 </div>
