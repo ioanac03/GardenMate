@@ -95,7 +95,8 @@ $ink: #2f3a2c;
 
 .tips-section {
   position: relative;
-  padding: 0 64px;
+  padding: 0 54px;
+  
 }
 
 /* Stilurile preluate din pagina Tips pentru cardurile comunității */
@@ -103,6 +104,7 @@ $ink: #2f3a2c;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
+  
 }
 
 .post {
@@ -198,8 +200,14 @@ $ink: #2f3a2c;
   }
 }
 
-.tips-arrow-left { left: 0; }
-.tips-arrow-right { right: 0; }
+// Poziționăm săgețile în afara cardurilor, în spațiul creat de padding
+.tips-arrow-left { 
+  left: -6px; 
+}
+
+.tips-arrow-right { 
+  right: -6px; 
+}
 
 .tips-pagination {
   display: flex;
@@ -239,5 +247,200 @@ $ink: #2f3a2c;
     width: 38px;
     height: 38px;
     font-size: 18px;
+  }
+}
+// ============================================
+// Toolbar — search + filter button
+// ============================================
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 0 54px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d5d9cd;
+  border-radius: 12px;
+  padding: 4px 14px;
+  flex: 1;
+  max-width: 400px;
+
+  input {
+    border: none;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #2f3a2c;
+    background: transparent;
+    flex: 1;
+    padding: 8px 0;
+
+    &::placeholder {
+      color: #9aa192;
+    }
+  }
+}
+
+.search-icon {
+  cursor: pointer;
+  font-size: 16px;
+  color: #6b7d57;
+  padding: 4px;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.tool-btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &.ghost {
+    background: $sage;
+    border: 1px solid $sage;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(107, 125, 87, 0.25); // Umbră fină verde
+
+    &:hover {
+      background: $sage-dark;
+      border-color: $sage-dark;
+      box-shadow: 0 6px 16px rgba(86, 102, 71, 0.35);
+    }
+  }
+}
+
+// ============================================
+// Filters
+// ============================================
+.filters {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  margin: 0 54px;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7d57;
+}
+
+.filter-input {
+  padding: 10px 14px;
+  border: 1px solid #d5d9cd;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #2f3a2c;
+  background: #f7f8f3;
+  outline: none;
+  transition: border-color 0.15s ease;
+
+  &:focus {
+    border-color: #6b7d57;
+  }
+}
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.filter-btn {
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &.clear {
+    background: transparent;
+    color: #2f3a2c;
+    border: 1px solid #d5d9cd;
+
+    &:hover {
+      background: #f7f8f3;
+    }
+  }
+}
+
+.radio-group {
+  display: flex;
+  gap: 8px;
+}
+
+.radio-option {
+  padding: 9px 18px;
+  border: 1px solid #d5d9cd;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4a5044;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+
+  &:hover {
+    background: #f0f1eb;
+  }
+
+  &.selected {
+    background: #6b7d57;
+    color: #fff;
+    border-color: #6b7d57;
+  }
+}
+
+.no-results {
+  text-align: center;
+  color: #8a9080;
+  font-size: 14px;
+  padding: 32px 0;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
   }
 }
