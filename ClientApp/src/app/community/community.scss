@@ -129,17 +129,15 @@ $ink: #2f3a2c;
 }
 
 .post-avatar {
+  display: inline-block;
   width: 38px;
   height: 38px;
   border-radius: 50%;
   background: #d5d9cd;
   flex-shrink: 0;
-}
-
-.post-user {
-  font-weight: 600;
-  font-size: 15px;
-  color: $ink;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .post-image {

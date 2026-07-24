@@ -109,7 +109,7 @@
         <p class="no-results" *ngIf="pagedTips.length === 0">No tips match your filters.</p>
         <article class="post" *ngFor="let post of pagedTips" [routerLink]="['/tips', post.id]">
           <div class="post-head">
-            <span class="post-avatar"></span>
+            <span class="post-avatar" [style.backgroundImage]="'url(' + (post.profilePicture || '/profile-pictures/1.png') + ')'"></span>
             <span class="post-user">{{ post.username }}</span>
           </div>
           <div

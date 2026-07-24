@@ -1,6 +1,10 @@
 :host {
   display: block;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   color: #3a4038;
 }
 
@@ -11,7 +15,6 @@ $rose-dark: #8a5a62;
 $bg: #f1f3ec;
 $card: #ffffff;
 $ink: #2f3a2c;
-
 
 .page {
   min-height: 100vh;
@@ -45,10 +48,14 @@ $ink: #2f3a2c;
 }
 
 .user-avatar-sm {
+  display: inline-block;
   width: 38px;
   height: 38px;
   border-radius: 50%;
   background: #d5d9cd;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   flex-shrink: 0;
 }
 

@@ -6,7 +6,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../shared/components/header/header';
 import { TipService } from '../../services/tips.service';
-import { TipModel } from '../../models';
+import { TipWithPlantModel } from '../../models';
+import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 import { FormsModule } from '@angular/forms';
 import { ImageService } from '../../services/images.service';
 import { UsersService } from '../../services/users.service';
@@ -31,7 +32,8 @@ interface UserTip {
   season: string | number;      
   instructions: string;
   imageUrl: string;
-  username: string;
+  username?: string;
+  profilePicture?: string;
   plantName: string;
   plantType: string | number;
 }
@@ -240,6 +242,41 @@ export class TipsComponent implements OnInit {
   this.cdr.detectChanges();
 }
 
+private resolveProfilePicture(profilePicture: unknown): string {
+    if (profilePicture == null) {
+      return '/profile-pictures/1.png';
+    }
+
+    if (typeof profilePicture === 'object') {
+      if ('profilePicture' in (profilePicture as any)) {
+        return this.resolveProfilePicture((profilePicture as any).profilePicture);
+      }
+    }
+
+    const value = String(profilePicture);
+    const pictures = Object.values(ProfilePictures) as string[];
+
+    if (/^\d+$/.test(value)) {
+      const index = parseInt(value, 10);
+      return pictures[index] ?? '/profile-pictures/1.png';
+    }
+
+    if (pictures.includes(value)) {
+      return value;
+    }
+
+    const enumValue = (ProfilePictures as Record<string, string>)[value];
+    if (enumValue) {
+      return enumValue;
+    }
+
+    if (value.startsWith('/profile-pictures/')) {
+      return value;
+    }
+
+    return '/profile-pictures/1.png';
+  }
+
   clearFilters(): void {
   this.filterCategory = '';
   this.filterSeason = '';
@@ -279,11 +316,13 @@ export class TipsComponent implements OnInit {
       ...tip,
       imageUrl: this.placeholderImage,
       username: 'Loading...',
+      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture),
       plantName: tip.plant?.name || '—',
       plantType: String(tip.plant?.plantType ?? '—'),
       category: String(tip.category),
       season: String(tip.season),
   }));
+   this.cdr.detectChanges();
 
    // sortare by newest (default)
   this.userTips.sort((a, b) => b.date.localeCompare(a.date));
@@ -310,6 +349,12 @@ export class TipsComponent implements OnInit {
         this.userService.getUsernameById(userId).subscribe({
           next: (username) => {
             tip.username = username;
+            tip.profilePicture = this.resolveProfilePicture(userId.profilePicture)
+            this.cdr.detectChanges();
+          },
+           error: () => {
+            tip.username = 'Anonymous';
+            tip.profilePicture = '/profile-pictures/1.png';
             this.cdr.detectChanges();
           },
         });

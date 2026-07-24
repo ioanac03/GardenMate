@@ -105,7 +105,7 @@
       <div class="posts">
         <article class="post" *ngFor="let post of userTips" [routerLink]="['/tips', post.id]">
           <div class="post-head">
-            <span class="post-avatar"></span>
+            <span class="post-avatar" [style.backgroundImage]="'url(' + (post.profilePicture || '/profile-pictures/1.png') + ')'"></span>
             <span class="post-user">{{ post.username }}</span>
           </div>
           <div

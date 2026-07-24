@@ -8,5 +8,5 @@ public class RegisterRequestModel
     public string Password { get; set; } 
     public string ConfirmPassword { get; set; }
     public string Username { get; set; } 
-    public ProfilePictures Picture { get; set; }
+    public ProfilePictures ProfilePicture { get; set; }
 }
