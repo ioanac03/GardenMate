@@ -45,7 +45,7 @@ export class Community implements OnInit {
   filterPlantName = '';
   sortOrder: 'newest' | 'oldest' = 'newest';
 
-  categories = ['Watering', 'Pruning', 'Fertilizing', 'Planting', 'Harvesting', 'PestControl', 'GeneralCare'];
+  categories = ['Watering', 'Pruning', 'Fertilizing', 'Planting', 'Harvesting', 'Repotting','PestControl', 'GeneralCare'];
   seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
   plantTypes = ['Succulent', 'Cactus', 'Flower', 'Vegetable', 'Herb', 'Tree', 'Shrub', 'Fern', 'Vine', 'Other'];
   plantNames: string[] = [];

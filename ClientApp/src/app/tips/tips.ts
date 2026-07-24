@@ -70,7 +70,7 @@ export class TipsComponent implements OnInit {
   plantNames : string[] = [];
   sortOrder: 'newest' | 'oldest' = 'newest';
 
-  categories = ['Watering', 'Pruning', 'Fertilizing', 'Planting', 'Harvesting', 'PestControl', 'GeneralCare'];
+  categories = ['Watering', 'Pruning', 'Fertilizing', 'Planting', 'Harvesting', ,'Repotting','PestControl', 'GeneralCare'];
   seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
   plantTypes = ['Succulent', 'Cactus', 'Flower', 'Vegetable', 'Herb', 'Tree', 'Shrub', 'Fern', 'Vine', 'Other'];
 
