@@ -12,6 +12,8 @@ import { TipService } from '../../services/tips.service';
 import { CommentService } from '../../services/comments.service';
 import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
+import { ConfirmDeleteModal } from '../shared/components/confirm-delete-modal/confirm-delete-modal';
+import { MatDialog } from '@angular/material/dialog';
 
 export interface ExtendedTipWithPlantModel extends TipWithPlantModel {
   imageUrl?: string;
@@ -55,6 +57,7 @@ export class TipDetailsComponent {
     private readonly tipService: TipService,
     private readonly commentService: CommentService,
     public readonly authService: AuthService,
+    private dialog: MatDialog 
   ) {}
   hasValue(val: unknown): boolean {
     return val !== undefined && val !== null && val !== '';
@@ -158,18 +161,28 @@ export class TipDetailsComponent {
     // TODO: navigare către pagina de edit
   }
 
-  deleteTip(): void {
-    if (!this.tip?.id) {
-      return;
-    }
+ deleteTip(): void {
+  if (!this.tip?.id) return;
 
-    this.tipService.deleteTip(this.tip.id).subscribe({
-      next: () => {
-        console.log('Tip șters cu succes');
-        this.router.navigate(['/tips']);
-      },
-    });
-  }
+  const dialogRef = this.dialog.open(ConfirmDeleteModal, {
+    width: '400px',
+    data: { type: 'tip' }
+  });
+
+  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+    if (confirmed) {
+      this.tipService.deleteTip(this.tip!.id).subscribe({
+        next: () => {
+          console.log('Tip șters cu succes');
+          this.router.navigate(['/tips']);
+        },
+        error: (err: any) => {
+          console.error('Could not delete tip:', err);
+        }
+      });
+    }
+  });
+}
 
   addComment(): void {
     const text = this.newComment.trim();

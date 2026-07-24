@@ -1,0 +1,13 @@
+<div class="modal-box">
+  <div class="modal-icon">
+    <img src="floareicon.ico" alt="GardenMate" />
+  </div>
+  <h2 class="modal-title">Are you sure?</h2>
+  <p class="modal-text">
+    You are about to delete this {{ itemName }}. This action is permanent and cannot be undone.
+  </p>
+  <div class="modal-actions">
+    <button class="btn-delete" (click)="confirm()">Yes, delete it</button>
+    <button class="btn-cancel" (click)="cancel()">No, keep it</button>
+  </div>
+</div>

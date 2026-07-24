@@ -227,12 +227,32 @@ export class TipsComponent implements OnInit {
     this.showFilters = !this.showFilters;
   }
 
-  applyFilters(): void {
-  let filtered = this.allUserTips.filter(tip => {
+ applyFilters(): void {
+  // daca filtrul de plant name e activ, ia din backend
+  if (this.filterPlantName) {
+    this.tipsService.getByPlantName(this.filterPlantName).subscribe({
+      next: (tips) => {
+        this.enrichAndSetTips(tips);
+        // aplica restul filtrelor local pe rezultatul de la backend
+        this.applyLocalFilters();
+      },
+      error: () => {
+        this.userTips = [];
+        this.cdr.detectChanges();
+      }
+    });
+  } else {
+    // fara plant name, filtreaza local din allUserTips
+    this.userTips = [...this.allUserTips];
+    this.applyLocalFilters();
+  }
+}
+
+private applyLocalFilters(): void {
+  let filtered = this.userTips.filter(tip => {
     if (this.filterCategory && tip.category !== this.filterCategory) return false;
     if (this.filterSeason && tip.season !== this.filterSeason) return false;
     if (this.filterPlantType && tip.plantType !== this.filterPlantType) return false;
-    if (this.filterPlantName && tip.plantName !== this.filterPlantName) return false;
     return true;
   });
 

@@ -150,38 +150,57 @@ export class Community implements OnInit {
   }
 
   applyFilters(): void {
-    let filtered = this.allUserTips.filter(tip => {
-     if (this.filterCategory && String(tip.category) !== String(this.filterCategory)) return false;
-      if (this.filterSeason && String(tip.season) !== String(this.filterSeason)) return false;
-      if (this.filterPlantType && tip.plantType !== this.filterPlantType) return false;
-      if (this.filterPlantName && tip.plantName !== this.filterPlantName) return false;
-      return true;
-    });
-
-    filtered.sort((a, b) => {
-      if (this.sortOrder === 'newest') {
-        return b.date.localeCompare(a.date);
-      } else {
-        return a.date.localeCompare(b.date);
+  // daca filtrul de plant name e activ, ia din backend
+  if (this.filterPlantName) {
+    this.tipService.getByPlantName(this.filterPlantName).subscribe({
+      next: (tips) => {
+        this.enrichAndSetTips(tips);
+        // aplica restul filtrelor local pe rezultatul de la backend
+        this.applyLocalFilters();
+      },
+      error: () => {
+        this.userTips = [];
+        this.cdr.detectChanges();
       }
     });
-
-    this.userTips = filtered;
-    this.currentPage = 0;
-    this.cdr.detectChanges();
+  } else {
+    // fara plant name, filtreaza local din allUserTips
+    this.userTips = [...this.allUserTips];
+    this.applyLocalFilters();
   }
+}
+
+private applyLocalFilters(): void {
+  let filtered = this.userTips.filter(tip => {
+    // tip fields may be numbers while filters are strings; compare as strings to avoid type mismatch
+    if (this.filterCategory && String(tip.category) !== this.filterCategory) return false;
+    if (this.filterSeason && String(tip.season) !== this.filterSeason) return false;
+    if (this.filterPlantType && String(tip.plantType) !== this.filterPlantType) return false;
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    if (this.sortOrder === 'newest') {
+      return b.date.localeCompare(a.date);
+    } else {
+      return a.date.localeCompare(b.date);
+    }
+  });
+
+  this.userTips = filtered;
+  this.currentPage = 0;
+  this.cdr.detectChanges();
+}
 
   clearFilters(): void {
-    this.filterCategory = '';
-    this.filterSeason = '';
-    this.filterPlantType = '';
-    this.filterPlantName = '';
-    this.sortOrder = 'newest';
-    this.userTips = [...this.allUserTips];
-    this.userTips.sort((a, b) => b.date.localeCompare(a.date));
-    this.currentPage = 0;
-    this.cdr.detectChanges();
-  }
+  this.filterCategory = '';
+  this.filterSeason = '';
+  this.filterPlantType = '';
+  this.filterPlantName = '';
+  this.sortOrder = 'newest';
+  this.searchTerm = '';
+  this.loadAllTips();
+}
 
   onSearch(): void {
     const keyword = this.searchTerm.trim();

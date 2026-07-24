@@ -12,6 +12,9 @@ import { AuthService } from '../../services/auth.service';
 import { UsersService } from '../../services/users.service';
 import { PlantModel } from '../../models/plant.interface';
 import { ImageModel } from '../../models/image.interface';
+import { ConfirmDeleteModal } from '../shared/components/confirm-delete-modal/confirm-delete-modal';
+import { MatDialog } from '@angular/material/dialog';
+import { forkJoin } from 'rxjs';
 
 const API_BASE_URL = 'https://localhost:7294';
 
@@ -55,6 +58,7 @@ export class PlantDetailsComponent implements OnInit {
     private imageService: ImageService,
     private usersService: UsersService,
     public authService: AuthService,
+    private dialog: MatDialog,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -156,17 +160,38 @@ export class PlantDetailsComponent implements OnInit {
   }
 
   deletePlant(): void {
-    if (!this.plant) return;
-    if (!confirm('Are you sure you want to delete this plant?')) return;
+  if (!this.plant) return;
 
-    this.plantService.deletePlant(this.plant.id as any).subscribe({
-      next: () => {
-        console.log('Plant deleted');
-        this.router.navigate(['/my-account']);
-      },
-      error: (err: any) => {
-        console.error('Could not delete plant:', err);
+  const dialogRef = this.dialog.open(ConfirmDeleteModal, {
+    width: '400px',
+    data: { type: 'plant' }
+  });
+
+  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+    if (confirmed) {
+      const plantImages = this.userImages.filter((i: ImageModel) => i.idPlant === this.plant!.id);
+
+      if (plantImages.length > 0) {
+        const deleteRequests = plantImages.map((img: ImageModel) =>
+          this.imageService.deleteImage(img.id as any)
+        );
+
+        forkJoin(deleteRequests).subscribe({
+          next: () => {
+            this.plantService.deletePlant(this.plant!.id).subscribe({
+              next: () => this.router.navigate(['/my-account']),
+              error: (err: any) => console.error('Could not delete plant:', err)
+            });
+          },
+          error: (err: any) => console.error('Could not delete images:', err)
+        });
+      } else {
+        this.plantService.deletePlant(this.plant!.id).subscribe({
+          next: () => this.router.navigate(['/my-account']),
+          error: (err: any) => console.error('Could not delete plant:', err)
+        });
       }
-    });
-  }
+    }
+  });
+}
 }

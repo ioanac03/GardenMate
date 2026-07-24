@@ -111,7 +111,7 @@
       </div>
 
       <div class="grid">
-        <article class="tip-card" *ngFor="let tip of tips">
+        <article class="tip-card" *ngFor="let tip of tips" [routerLink]="['/tips', tip.id]">
           <div class="tip-image" [style.backgroundImage]="'url(' + getTipImage(tip) + ')'">
             <div class="tip-tags">
               <span class="tag">#{{ tip.category }}</span>
