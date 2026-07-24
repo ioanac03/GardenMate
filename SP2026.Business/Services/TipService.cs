@@ -143,6 +143,15 @@ public class TipService : ITipService
         };
     }
 
+    public async Task<List<TipWithPlantModel>> GetByPlantName(string plantName)
+    {
+        var entity = await _tipRepository.GetByPlantNameAsync(plantName);
+        if (entity is null)
+        {
+            throw new KeyNotFoundException("Entity not found");
+        }
+        return entity.Select(TipWithPlantMapper.ToModel).ToList();
+    }
     public async Task<List<TipWithPlantModel>> GetByPlantId(Guid plantId)
     {
         var entity = await _tipRepository.GetByPlantIdAsync(plantId);

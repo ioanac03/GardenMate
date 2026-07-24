@@ -17,6 +17,7 @@ import { TipModel } from '../../models/tip.interface';
 import { ImageModel } from '../../models/image.interface';
 import { UserModel } from '../../models/user.model.interface';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
+import { PlantName } from '../../shared/enums/plant-name.enum';
 
 const IMAGE_DOWNLOAD_URL = 'https://localhost:7294/api/Image/download';
 const API_BASE_URL = 'https://localhost:7294';
@@ -63,6 +64,10 @@ export class MyAccountComponent implements OnInit {
   flowers: PlantModel[] = [];
   tips: TipModel[] = [];
   userImages: ImageModel[] = [];
+
+  plantNameOptions = Object.keys(PlantName).filter((key) => isNaN(Number(key))) as string[];
+  filteredPlantNames: string[] = [];
+  showNameSuggestions = false;
 
   soilTypes = ['Clay', 'Silt', 'Peat', 'Chalk', 'Loam'];
   plantLocations = ['Indoor', 'Outdoor'];
@@ -300,6 +305,39 @@ export class MyAccountComponent implements OnInit {
       },
     });
   }
+
+  onNameInput(): void {
+    const query = this.newFlower.name.trim().toLowerCase();
+
+    if (!query) {
+      this.filteredPlantNames = [];
+      this.showNameSuggestions = false;
+      return;
+    }
+
+    this.filteredPlantNames = this.plantNameOptions.filter((name) =>
+      name.toLowerCase().includes(query),
+    );
+    this.showNameSuggestions = true;
+  }
+
+  onNameFocus(): void {
+    if (this.newFlower.name.trim()) {
+      this.onNameInput();
+    }
+  }
+
+  onNameBlur(): void {
+    // small delay so the click on a suggestion registers before the list closes
+    setTimeout(() => (this.showNameSuggestions = false), 150);
+  }
+
+  selectPlantName(name: string): void {
+    this.newFlower.name = name;
+    this.showNameSuggestions = false;
+    this.filteredPlantNames = [];
+  }
+
   private resetAndCloseModal(): void {
     this.newFlower = {
       name: '',
@@ -315,6 +353,8 @@ export class MyAccountComponent implements OnInit {
     this.imagePreviewUrl = null;
     this.selectedImageId = null;
     this.showAddModal = false;
+    this.showNameSuggestions = false;
+    this.filteredPlantNames = [];
     this.cdr.detectChanges();
   }
 
