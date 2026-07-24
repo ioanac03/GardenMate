@@ -94,9 +94,12 @@
 
   <!-- Plant -->
 <div class="field">
-  <mat-form-field appearance="outline" class="form-field">
+  <mat-form-field appearance="outline" class="form-field" *ngIf="plants.length > 0">
     <mat-label>Plant</mat-label>
-    <mat-select formControlName="plantId" (selectionChange)="onPlantSelected($event.value)">
+    <mat-select
+      formControlName="plantId"
+      (selectionChange)="onPlantSelected($event.value)"
+    >
       <mat-option *ngFor="let plant of plants" [value]="plant.id">
         {{ plant.name }}
       </mat-option>
@@ -104,6 +107,11 @@
     <mat-error *ngIf="tipForm.get('plantId')?.hasError('required')">
       Please select a plant.
     </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="form-field" *ngIf="plants.length === 0">
+    <mat-label>Plant</mat-label>
+    <input matInput readonly value="No plants available" (click)="openNoPlantsDialog()" />
   </mat-form-field>
 </div>
 

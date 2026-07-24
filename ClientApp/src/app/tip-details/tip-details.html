@@ -17,7 +17,7 @@
             <mat-icon>edit</mat-icon>
             <span>Edit</span>
           </button>
-          <button mat-menu-item (click)="deleteTip()">
+          <button mat-menu-item (click)="openDeleteTipDialog()">
             <mat-icon>delete</mat-icon>
             <span>Delete</span>
           </button>
@@ -40,74 +40,88 @@
         </div>
       </div>
 
-      <!-- PLANT SECTION -->
-      <div class="plant-section" *ngIf="tip.plant">
-        <h3 class="plant-title" *ngIf="tip.plant.name">
-          <mat-icon class="plant-icon">local_florist</mat-icon>
-          {{ tip.plant.name }}
-        </h3>
+<!-- DETAILS TOGGLE BUTTON -->
+<div
+  class="details-toggle-btn"
+  (click)="toggleDetails()"
+  *ngIf="tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes"
+>
+  <span>{{ isExpanded ? 'Hide' : 'See more' }}</span>
+  <mat-icon class="arrow-icon">
+    {{ isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+  </mat-icon>
+</div>
 
-        <div class="plant-facts">
-          <span class="fact" *ngIf="hasValue(tip.plant.plantType)">{{ tip.plant.plantType }}</span>
-          <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)">·</span>
+<!-- EXTRA DETAILS SECTION -->
+<div
+  class="extra-details"
+  *ngIf="isExpanded && (tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes)"
+>
 
-          <span class="fact" *ngIf="hasValue(tip.plant.soilType)">Sol {{ tip.plant.soilType }}</span>
-          <span class="dot" *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)">·</span>
+  <div class="detail-row" *ngIf="tip.tools">
+    <mat-icon class="detail-icon">construction</mat-icon>
+    <div class="detail-text">
+      <span class="detail-label">Tools</span>
+      <span class="detail-value">{{ tip.tools }}</span>
+    </div>
+  </div>
 
-          <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">{{ tip.plant.waterFrequency }}</span>
-          <span class="dot" *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)">·</span>
+  <div class="detail-row" *ngIf="tip.bestTiming">
+    <mat-icon class="detail-icon">schedule</mat-icon>
+    <div class="detail-text">
+      <span class="detail-label">Best timing</span>
+      <span class="detail-value">{{ tip.bestTiming }}</span>
+    </div>
+  </div>
 
-          <span class="fact" *ngIf="hasValue(tip.plant.location)">{{ tip.plant.location }}</span>
-          <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)">·</span>
+  <div class="detail-row" *ngIf="tip.commonMistakes">
+    <mat-icon class="detail-icon">warning</mat-icon>
+    <div class="detail-text">
+      <span class="detail-label">Common mistakes</span>
+      <span class="detail-value">{{ tip.commonMistakes }}</span>
+    </div>
+  </div>
+</div>
+<!-- PLANT SECTION -->
+  <div class="plant-section" *ngIf="tip.plant">
+    <h3 class="plant-title" *ngIf="tip.plant.name">
+      <mat-icon class="plant-icon">local_florist</mat-icon>
+      {{ tip.plant.name }}
+    </h3>
 
-          <span
-            class="fact difficulty"
-            *ngIf="hasValue(tip.plant.difficulty)"
-            [ngClass]="tip.plant.difficulty.toString().toLowerCase()"
-          >
-            {{ tip.plant.difficulty }}
-          </span>
-        </div>
-      </div>
+    <div class="plant-facts">
+      <span class="fact" *ngIf="hasValue(tip.plant.plantType)">
+        {{ tip.plant.plantType }}
+      </span>
+      <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)">·</span>
 
-      <!-- DETAILS TOGGLE BUTTON -->
-      <div
-        class="details-toggle-btn"
-        (click)="toggleDetails()"
-        *ngIf="tip.tools || tip.bestTiming || tip.commonMistakes"
+      <span class="fact" *ngIf="hasValue(tip.plant.soilType)">
+        Sol {{ tip.plant.soilType }}
+      </span>
+      <span class="dot" *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)">·</span>
+
+      <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">
+        {{ tip.plant.waterFrequency }}
+      </span>
+      <span class="dot" *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)">·</span>
+
+      <span class="fact" *ngIf="hasValue(tip.plant.location)">
+        {{ tip.plant.location }}
+      </span>
+      <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)">·</span>
+
+      <span
+        class="fact difficulty"
+        *ngIf="hasValue(tip.plant.difficulty)"
+        [ngClass]="tip.plant.difficulty.toString().toLowerCase()"
       >
-        <span>{{ isExpanded ? 'Hide' : 'See more' }}</span>
-        <mat-icon class="arrow-icon">
-          {{ isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
-        </mat-icon>
-      </div>
+        {{ tip.plant.difficulty }}
+      </span>
+    </div>
+  </div>
 
-      <!-- EXTRA DETAILS SECTION -->
-      <div class="extra-details" *ngIf="isExpanded && (tip.tools || tip.bestTiming || tip.commonMistakes)">
-        <div class="detail-row" *ngIf="tip.tools">
-          <mat-icon class="detail-icon">construction</mat-icon>
-          <div class="detail-text">
-            <span class="detail-label">Tools</span>
-            <span class="detail-value">{{ tip.tools }}</span>
-          </div>
-        </div>
 
-        <div class="detail-row" *ngIf="tip.bestTiming">
-          <mat-icon class="detail-icon">schedule</mat-icon>
-          <div class="detail-text">
-            <span class="detail-label">Best timing</span>
-            <span class="detail-value">{{ tip.bestTiming }}</span>
-          </div>
-        </div>
 
-        <div class="detail-row" *ngIf="tip.commonMistakes">
-          <mat-icon class="detail-icon">warning</mat-icon>
-          <div class="detail-text">
-            <span class="detail-label">Common mistakes</span>
-            <span class="detail-value">{{ tip.commonMistakes }}</span>
-          </div>
-        </div>
-      </div>
 
       <!-- IMAGE SECTION -->
       <div
@@ -125,6 +139,20 @@
             <span class="comment-user">{{ comment.username }}</span>
             <span class="comment-text">{{ comment.description }}</span>
           </div>
+          <button
+              class="comment-menu-btn"
+              mat-icon-button
+              [matMenuTriggerFor]="commentMenu"
+              *ngIf="comment.user && comment.user.id === authService.getUserId()"
+              aria-label="Comment options">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+            <mat-menu #commentMenu="matMenu">
+              <button mat-menu-item (click)="openDeleteCommentDialog(comment)">
+                <mat-icon color="warn">delete</mat-icon>
+                <span>Delete comment</span>
+              </button>
+            </mat-menu>
         </div>
 
         <div class="add-comment">
