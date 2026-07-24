@@ -46,6 +46,13 @@ namespace SP2026.WebApi.Controllers
 
         }
 
+        [HttpGet("plantName/{plantName}")]
+        public async Task<IActionResult> GetByPlantName(string plantName)
+        {
+            var model = await _tipService.GetByPlantName(plantName);
+            return Ok(model);
+        }
+
         [HttpGet("search/{keyword}")]
         public async Task<IActionResult> SearchByKeyword(string keyword)
         {

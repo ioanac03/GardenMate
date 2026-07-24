@@ -140,7 +140,35 @@
       <div class="modal-body">
         <label class="field">
           <span class="field-label">Name</span>
-          <input class="field-input" [(ngModel)]="newFlower.name" placeholder="ex: Lavender" />
+          <div class="autocomplete-wrap">
+            <input
+              class="field-input"
+              [(ngModel)]="newFlower.name"
+              (input)="onNameInput()"
+              (focus)="onNameFocus()"
+              (blur)="onNameBlur()"
+              placeholder="ex: Lavender"
+              autocomplete="off"
+            />
+
+            <ul class="suggestions-list" *ngIf="showNameSuggestions">
+              <li
+                *ngFor="let name of filteredPlantNames"
+                class="suggestion-item"
+                (mousedown)="selectPlantName(name)"
+              >
+                {{ name }}
+              </li>
+
+              <li
+                class="suggestion-item add-new"
+                *ngIf="!filteredPlantNames.includes(newFlower.name)"
+                (mousedown)="selectPlantName(newFlower.name)"
+              >
+                &#43; Use "{{ newFlower.name }}" as a new plant
+              </li>
+            </ul>
+          </div>
         </label>
 
         <label class="field">
