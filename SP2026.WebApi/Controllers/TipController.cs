@@ -36,40 +36,6 @@ namespace SP2026.WebApi.Controllers
 
         }
 
-        [HttpGet("category/{category}")]
-        public async Task<IActionResult> GetByCategory(CategoryType category)
-        {
-
-            var model = await _tipService.GetByCategory(category);
-            return Ok(model);
-
-        }
-
-        [HttpGet("season/{season}")]
-        public async Task<IActionResult> GetBySeason(SeasonType season)
-        {
-
-            var model = await _tipService.GetBySeason(season);
-            return Ok(model);
-
-        }
-
-        [HttpGet("planttype/{plantType}")]
-        public async Task<IActionResult> GetByType(PlantType plantType)
-        {
-
-            var model = await _tipService.GetByType(plantType);
-            return Ok(model);
-        }
-
-        [HttpGet("difficulty/{difficulty}")]
-        public async Task<IActionResult> GetByDifficulty(Difficulty difficulty)
-        {
-
-            var model = await _tipService.GetByDifficulty(difficulty);
-            return Ok(model);
-
-        }
 
         [HttpGet("plant/{plantId}")]
         public async Task<IActionResult> GetByPlantId(Guid plantId)

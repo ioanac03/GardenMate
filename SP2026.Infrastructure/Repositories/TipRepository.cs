@@ -20,36 +20,6 @@ namespace SP2026.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<List<TipEntity>> GetByCategoryAsync(CategoryType categoryType)
-        {
-            return await _context.Tips.Where(tip => tip.Category == categoryType).ToListAsync();
-        }
-
-        public async Task<List<TipEntity>> GetBySeasonAsync(SeasonType seasonType)
-        {
-            return await _context.Tips.Where(tip => tip.Season == seasonType).ToListAsync();
-        }
-
-        public async Task<List<TipEntity>> GetByTypeAsync(PlantType plantType)
-        {
-            return await _context.Tips
-                 .Include(t => t.User)
-                 .Include(t => t.Plant)
-                 .Include(t => t.Image)
-                 .Where(t => t.Plant != null && t.Plant.PlantType == plantType)
-                 .ToListAsync();
-        }
-
-        public async Task<List<TipEntity>> GetByDifficultyAsync(Difficulty difficulty)
-        {
-            return await _context.Tips
-                 .Include(t => t.User)
-                 .Include(t => t.Plant)
-                 .Include(t => t.Image)
-                 .Where(t => t.Plant != null && t.Plant.Difficulty == difficulty)
-                 .ToListAsync();
-        }
-
         public async Task<List<TipEntity>> GetByPlantIdAsync(Guid plantId)
         {
             return await _context.Tips
@@ -67,6 +37,10 @@ namespace SP2026.Infrastructure.Repositories
             keyword = keyword.Trim();
 
             return await _context.Tips
+                .Include(tip => tip.User)
+                .Include(tip => tip.Image)
+                .Include(tip => tip.Plant)
+                .ThenInclude(p => p.User)
                 .Where(tip =>
                     tip.Title.Contains(keyword) ||
                     tip.Instructions.Contains(keyword) ||

@@ -5,5 +5,5 @@ export interface RegisterRequestModel {
     password: string;
     confirmPassword: string;
     username: string;
-    picture: ProfilePictures; // enum -> number
+    profilePicture: ProfilePictures; // enum -> number
 }
