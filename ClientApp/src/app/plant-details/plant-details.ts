@@ -15,6 +15,8 @@ import { ImageModel } from '../../models/image.interface';
 import { ConfirmDeleteModal } from '../shared/components/confirm-delete-modal/confirm-delete-modal';
 import { MatDialog } from '@angular/material/dialog';
 import { forkJoin } from 'rxjs';
+import { RegionPickerDialog, ClimateRegion } from '../shared/components/region-picker-dialog/region-picker-dialog';
+import { CareCalendarService } from '../../services/care-calendar.service';
 
 const API_BASE_URL = 'https://localhost:7294';
 
@@ -62,12 +64,29 @@ export class PlantDetailsComponent implements OnInit {
     private usersService: UsersService,
     public authService: AuthService,
     private dialog: MatDialog,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private careCalendar: CareCalendarService,
   ) {}
 
   hasValue(val: any): boolean {
     return val !== undefined && val !== null && val !== '';
   }
+
+ generateCareCalendar(): void {
+  if (!this.plant) return;
+
+  const dialogRef = this.dialog.open(RegionPickerDialog, { width: '440px' });
+
+  dialogRef.afterClosed().subscribe((region: ClimateRegion | null) => {
+    if (region && this.plant) {
+      const img = this.plantImageUrl && this.plantImageUrl !== this.placeholderImage
+        ? this.plantImageUrl
+        : undefined;
+       
+      this.careCalendar.generatePdf(this.plant, region);
+    }
+  });
+}
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
