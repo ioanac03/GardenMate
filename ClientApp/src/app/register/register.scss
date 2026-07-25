@@ -259,6 +259,13 @@ input[type="text"], input[type="email"], input[type="password"] {
     display: block;
   }
 
+  .field-error {
+  display: block;
+  color: #c0392b;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
   &:hover {
     transform: scale(1.05);
   }
