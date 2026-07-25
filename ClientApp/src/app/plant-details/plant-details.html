@@ -21,6 +21,10 @@
             <mat-icon>calendar_month</mat-icon>
             <span>Care calendar (PDF)</span>
           </button>
+          <button mat-menu-item (click)="openReminderDialog()">
+            <mat-icon>notifications</mat-icon>
+            <span>Watering reminder</span>
+          </button>
           <button mat-menu-item (click)="deletePlant()">
             <mat-icon>delete</mat-icon>
             <span>Delete</span>
@@ -44,13 +48,20 @@
 
         <div class="plant-facts">
           <div class="fact-row" *ngIf="hasValue(plant.waterFrequency)">
-            <mat-icon class="fact-icon">water_drop</mat-icon>
-            <div class="fact-text">
-              <span class="fact-label">Water Frequency</span>
-              <span class="fact-value">{{ plant.waterFrequency }}</span>
-            </div>
-          </div>
+  <mat-icon class="fact-icon">water_drop</mat-icon>
+  <div class="fact-text">
+    <span class="fact-label">Water Frequency</span>
+    <span class="fact-value">{{ plant.waterFrequency }}</span>
+  </div>
+</div>
 
+<div class="fact-row" *ngIf="lastWateredText">
+  <mat-icon class="fact-icon">schedule</mat-icon>
+  <div class="fact-text">
+    <span class="fact-label">Last watered</span>
+    <span class="fact-value">{{ lastWateredText }}</span>
+  </div>
+</div>
           <div class="fact-row" *ngIf="hasValue(plant.location)">
             <mat-icon class="fact-icon">place</mat-icon>
             <div class="fact-text">

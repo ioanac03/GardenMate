@@ -17,7 +17,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { forkJoin } from 'rxjs';
 import { RegionPickerDialog, ClimateRegion } from '../shared/components/region-picker-dialog/region-picker-dialog';
 import { CareCalendarService } from '../../services/care-calendar.service';
-
+import { WateringReminderService } from '../../services/watering-reminder.service';
+import { WateringReminderDialog, WateringReminderResult } from '../shared/components/watering-reminder-dialog/watering-reminder-dialog'
 const API_BASE_URL = 'https://localhost:7294';
 
 @Component({
@@ -66,12 +67,52 @@ export class PlantDetailsComponent implements OnInit {
     private dialog: MatDialog,
     private cdr: ChangeDetectorRef,
     private careCalendar: CareCalendarService,
+    private reminderService: WateringReminderService,
   ) {}
 
   hasValue(val: any): boolean {
     return val !== undefined && val !== null && val !== '';
   }
+  get lastWateredText(): string | null {
+  if (!this.plant?.id) return null;
 
+  const config = this.reminderService.getConfig(this.plant.id);
+  if (!config?.lastWatered) return null;
+
+  const last = new Date(config.lastWatered);
+  const now = new Date();
+  const diffDays = Math.floor((now.getTime() - last.getTime()) / (1000 * 60 * 60 * 24));
+
+  if (diffDays <= 0) return 'today';
+  if (diffDays === 1) return 'yesterday';
+  return `${diffDays} days ago`;
+}
+
+ openReminderDialog(): void {
+  if (!this.plant?.id) return;
+
+  const current = this.reminderService.getConfig(this.plant.id);
+
+  
+  const dialogRef = this.dialog.open(WateringReminderDialog, {
+    width: '440px',
+    data: {
+      plantName: this.plant.name,
+      currentInterval: current?.intervalDays ?? null,
+      lastWatered: current?.lastWatered ?? null,
+    },
+  });
+
+  dialogRef.afterClosed().subscribe((result: WateringReminderResult | null) => {
+    if (!result || !this.plant?.id) return;
+
+    if (result.action === 'save' && result.intervalDays) {
+      this.reminderService.setInterval(this.plant.id, result.intervalDays);
+    } else if (result.action === 'remove') {
+      this.reminderService.removeConfig(this.plant.id);
+    }
+  });
+}
  generateCareCalendar(): void {
   if (!this.plant) return;
 

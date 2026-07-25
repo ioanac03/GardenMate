@@ -1,0 +1,168 @@
+$sage: #6b7d57;
+$sage-dark: #566647;
+$rose: #a5757c;
+$rose-dark: #8a5a62;
+$bg: #f1f3ec;
+$card: #ffffff;
+$ink: #2f3a2c;
+$forest: #3f7641;
+
+
+.reminder-box {
+  padding: 24px;
+  text-align: center;
+}
+
+.reminder-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: $forest ;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    color: #a1f3f3;
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.reminder-title {
+  color: $ink;
+  font-size: 1.4rem;
+  margin: 0 0 4px;
+}
+
+.reminder-sub {
+  color: #8a7680;
+  font-size: 0.9rem;
+  margin: 0 0 20px;
+
+  strong { color: #5a4a50; }
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.preset-chip {
+  padding: 8px 14px;
+  border: 1px solid $sage;
+  background: #fff;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #5a4a50;
+  transition: all 0.15s;
+
+  &:hover { border-color: #57ad61; }
+
+  &.selected {
+    background: #498c4a;
+    border-color: #2b7137;
+    color: #fff;
+  }
+}
+
+.custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.custom-label {
+  color: #8a7680;
+  font-size: 0.9rem;
+}
+
+.custom-input {
+  width: 70px;
+  padding: 8px;
+  border: 1px solid $sage;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1rem;
+  color: #5a4a50;
+
+  &:focus {
+    outline: none;
+    border-color: #49b553;
+  }
+}
+
+.reminder-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spacer { flex: 1; }
+
+.btn-remove,
+.btn-cancel,
+.btn-save {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-remove {
+  background: #c96;
+  color: #fff;
+  border: 1px solid #f0d0c0;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #a97b48;
+  }
+}
+.btn-cancel {
+  background: #dfe4d6;
+  color: #4a5340;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #cdd4c0;
+  }
+}
+.btn-save {
+  background: $forest;
+  color: #fff;
+  font-weight: 500;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #2e5a2f;
+  }
+}
+
+.last-watered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: #8a7680;
+  margin: -12px 0 20px;
+
+  mat-icon {
+    font-size: 18px;
+    width: 16px;
+    height: 16px;
+    color: $sage;
+  }
+
+  strong { color: $ink; }
+}
