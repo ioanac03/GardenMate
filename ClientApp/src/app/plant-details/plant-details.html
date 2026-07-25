@@ -91,12 +91,29 @@
           <input class="field-input" [(ngModel)]="editDraft.name" />
         </label>
 
-        <label class="field">
-          <span class="field-label">Plant Type</span>
-          <select class="field-input" [(ngModel)]="editDraft.plantType">
-            <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
-          </select>
-        </label>
+       <label class="field">
+  <span class="field-label">Plant Type</span>
+  <select
+    class="field-input"
+    [(ngModel)]="editDraft.plantType"
+    #editTypeField="ngModel"
+    name="editPlantType"
+  >
+    <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+  </select>
+
+  <!-- input custom, apare doar cand e Other -->
+  <input
+    *ngIf="editDraft.plantType === 'Other'"
+    class="field-input custom-type-input"
+    [(ngModel)]="customPlantType"
+    #editCustomType="ngModel"
+    name="editCustomType"
+    required
+    placeholder="Specify plant type"
+    [class.invalid]="editCustomType.touched && editCustomType.invalid"
+  />
+</label>
 
         <label class="field">
           <span class="field-label">Soil Type</span>

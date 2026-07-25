@@ -177,21 +177,35 @@
         </label>
 
         <!-- PLANT TYPE (required) -->
-        <label class="field">
-          <span class="field-label">Plant Type <span class="required-star">*</span></span>
-          <select
-            class="field-input"
-            [(ngModel)]="newFlower.plantType"
-            #plantTypeField="ngModel"
-            name="plantType"
-            required
-            [class.invalid]="plantTypeField.touched && plantTypeField.invalid"
-          >
-            <option value="" disabled selected>Select plant type</option>
-            <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
-          </select>
-          <span class="field-error" *ngIf="plantTypeField.touched && plantTypeField.invalid">Category is required.</span>
-        </label>
+<label class="field">
+  <span class="field-label">Plant Type <span class="required-star">*</span></span>
+  <select
+    class="field-input"
+    [(ngModel)]="newFlower.plantType"
+    #plantTypeField="ngModel"
+    name="plantType"
+    required
+    [class.invalid]="plantTypeField.touched && plantTypeField.invalid"
+  >
+    <option value="" disabled selected>Select plant type</option>
+    <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+  </select>
+
+  <ng-container *ngIf="newFlower.plantType === 'Other'">
+    <input
+      class="field-input custom-type-input"
+      [(ngModel)]="customPlantType"
+      #customTypeField="ngModel"
+      name="customPlantType"
+      required
+      placeholder="Specify plant type"
+      [class.invalid]="customTypeField.touched && customTypeField.invalid"
+    />
+    <span class="field-error" *ngIf="customTypeField.touched && customTypeField.invalid">Please specify the plant type.</span>
+  </ng-container>
+
+  <span class="field-error" *ngIf="plantTypeField.touched && plantTypeField.invalid">Category is required.</span>
+</label>
 
         <label class="field">
           <span class="field-label">Soil type</span>

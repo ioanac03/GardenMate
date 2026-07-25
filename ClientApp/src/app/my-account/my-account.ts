@@ -61,6 +61,7 @@ export class MyAccountComponent implements OnInit {
   editName = false;
   draftName = '';
   activeTab: 'garden' | 'tips' = 'garden';
+  customPlantType = '';
   private currentUser: UserModel | null = null;
 
   flowers: PlantModel[] = [];
@@ -254,7 +255,9 @@ export class MyAccountComponent implements OnInit {
 
   // Categorie (plantType) obligatorie
   if (!this.newFlower.plantType) {
-    this.formErrors['plantType'] = 'Category is required.';
+  this.formErrors['plantType'] = 'Category is required.';
+  } else if (this.newFlower.plantType === 'Other' && !this.customPlantType.trim()) {
+  this.formErrors['plantType'] = 'Please specify the plant type.';
   }
 
   // Locație obligatorie
@@ -301,7 +304,9 @@ export class MyAccountComponent implements OnInit {
       tempMax: this.newFlower.tempMax ?? 25,
       waterFrequency: this.newFlower.waterFrequency || 'TwiceAWeek',
       location: this.newFlower.location || 'Outdoor',
-      plantType: this.newFlower.plantType || 'Flower',
+      plantType: this.newFlower.plantType === 'Other'
+          ? (this.customPlantType.trim() || 'Other')
+          : (this.newFlower.plantType || 'Flower'),
       difficulty: this.newFlower.difficulty || 'Easy',
     };
 
@@ -397,6 +402,7 @@ export class MyAccountComponent implements OnInit {
     this.showAddModal = false;
     this.showNameSuggestions = false;
     this.filteredPlantNames = [];
+    this.customPlantType = '';
     this.cdr.detectChanges();
     this.formErrors = {};
   }

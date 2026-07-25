@@ -301,4 +301,13 @@ $ink: #2f3a2c;
       background: #efe6d8 !important;
     }
   }
+  .custom-type-input {
+  margin-top: 8px;
+}
+
+.field-input.invalid,
+.field-input.invalid:focus {
+  border: 1px solid #d32f2f !important;
+  outline-color: #d32f2f;
+}
 }

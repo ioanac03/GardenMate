@@ -38,18 +38,21 @@ export class PlantDetailsComponent implements OnInit {
   waterFrequencies = ['Daily', 'FourTimesAWeek', 'TwiceAWeek', 'Monthly'];
   difficulties = ['Easy', 'Medium', 'Hard'];
 
-  editDraft = {
-    name: '',
-    plantType: 0,
-    soilType: 0,
-    plantingDate: '',
-    tempMax: null as number | null,
-    waterFrequency: 0,
-    location: 0,
-    difficulty: 0,
-  };
-
+ editDraft = {
+  name: '',
+  plantType: '' as string,
+  soilType: '' as string,
+  plantingDate: '',
+  tempMax: null as number | null,
+  waterFrequency: '' as string,
+  location: '' as string,
+  difficulty: '' as string,
+};
+  customPlantType = '';
   private userImages: ImageModel[] = [];
+  selectedFile: File | null = null;
+  imagePreviewUrl: string | null = null;
+  selectedImageId: string | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -108,20 +111,34 @@ export class PlantDetailsComponent implements OnInit {
     });
   }
 
-  startEdit(): void {
-    if (!this.plant) return;
-    this.editDraft = {
-      name: this.plant.name,
-      plantType: this.plant.plantType,
-      soilType: this.plant.soilType,
-      plantingDate: this.plant.plantingDate,
-      tempMax: this.plant.tempMax,
-      waterFrequency: this.plant.waterFrequency,
-      location: this.plant.location,
-      difficulty: this.plant.difficulty,
-    };
-    this.isEditing = true;
+ startEdit(): void {
+  if (!this.plant) return;
+  this.editDraft = {
+    name: this.plant.name,
+    plantType: String(this.plant.plantType ?? ''),
+    soilType: String(this.plant.soilType ?? ''),
+    plantingDate: this.plant.plantingDate,
+    tempMax: this.plant.tempMax,
+    waterFrequency: String(this.plant.waterFrequency ?? ''),
+    location: String(this.plant.location ?? ''),
+    difficulty: String(this.plant.difficulty ?? ''),
+  };
+
+  if (this.plant.plantType && !this.plantTypes.includes(String(this.plant.plantType))) {
+    this.customPlantType = String(this.plant.plantType);
+    this.editDraft.plantType = 'Other';
+  } else {
+    this.customPlantType = '';
   }
+
+  this.selectedFile = null;
+  this.selectedImageId = null;
+  this.imagePreviewUrl = this.plantImageUrl && this.plantImageUrl !== this.placeholderImage
+    ? this.plantImageUrl
+    : null;
+
+  this.isEditing = true;
+}
 
   cancelEdit(): void {
     this.isEditing = false;
@@ -140,11 +157,13 @@ export class PlantDetailsComponent implements OnInit {
       tempMax: this.editDraft.tempMax ?? this.plant.tempMax,
       waterFrequency: this.editDraft.waterFrequency || this.plant.waterFrequency,
       location: this.editDraft.location || this.plant.location,
-      plantType: this.editDraft.plantType || this.plant.plantType,
+      plantType: this.editDraft.plantType === ('Other')
+        ? (this.customPlantType.trim() || 'Other')
+        : (this.editDraft.plantType || this.plant.plantType),
       difficulty: this.editDraft.difficulty || this.plant.difficulty,
     };
 
-    this.plantService.updatePlant(this.plant.id as any, updated).subscribe({
+    this.plantService.updatePlant(this.plant.id as any, updated as any).subscribe({
       next: (saved: any) => {
         this.plant = saved;
         this.isEditing = false;
