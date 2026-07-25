@@ -184,12 +184,6 @@
       formControlName="bestTiming"
       placeholder="Example: Early morning or late afternoon"
     />
-    <mat-error *ngIf="tipForm.get('bestTiming')?.hasError('maxlength')">
-        Maximum 200 characters.
-    </mat-error>
-    <mat-error *ngIf="tipForm.get('bestTiming')?.hasError('pattern')">
-        Best Timing contains forbidden characters.
-    </mat-error>
     </mat-form-field>
 </div>
 

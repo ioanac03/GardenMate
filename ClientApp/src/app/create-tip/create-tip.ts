@@ -36,7 +36,7 @@ export class CreateTip {
   confirmDialog = inject(ConfirmDialogService);
   tipForm!: FormGroup;
   
-readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
+  readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
 
   private readonly apiBaseUrl = 'https://localhost:7294';
 

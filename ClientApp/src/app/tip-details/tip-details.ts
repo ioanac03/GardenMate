@@ -37,6 +37,8 @@ export interface ExtendedCommentModel extends CommentModel {
 
 export class TipDetailsComponent {
   newComment = '';
+  commentError: string | null = null;
+  readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
   confirmDialog = inject(ConfirmDialogService);
@@ -157,8 +159,24 @@ deleteTip(): void {
 }
 
 addComment(): void {
+  this.commentError = null;
   const text = this.newComment.trim();
-  if (!text || !this.tip?.id) {
+  if (!text) {
+    this.commentError = 'Comment cannot be empty.';
+    return;
+  }
+
+  if (text.length > 500) {
+    this.commentError = 'Comment cannot exceed 500 characters.';
+    return;
+  }
+
+  if (!this.allowedTextRegex.test(text)) {
+    this.commentError = 'Comment contains forbidden characters.';
+    return;
+  }
+
+  if (!this.tip?.id) {
     return;
   }
 
@@ -183,13 +201,26 @@ addComment(): void {
 
       this.tip!.comments = [...this.tip!.comments, enrichedComment];
       this.newComment = '';
+      this.commentError = null; 
       this.reloadTip();
     },
     error: (err) => {
       console.error('Eroare la adăugarea comentariului', err);
+      if (err.error?.errors?.Description) {
+          this.commentError = err.error.errors.Description.join(' ');
+        } else {
+          this.commentError = 'Failed to add comment. Try again.';
+        }
+        this.cdr.detectChanges();
     },
   });
 }
+onCommentInput(): void {
+    if (this.commentError) {
+      this.commentError = null;
+    }
+  }
+
 openDeleteCommentDialog(comment: CommentModel): void {
   this.confirmDialog.open({
     title: 'Delete comment?',

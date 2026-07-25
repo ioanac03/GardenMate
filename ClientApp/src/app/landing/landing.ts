@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; // 1. Adăugat FormsModule
+import { FormsModule } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from '../shared/components/header/header';
@@ -12,12 +12,11 @@ interface Slide {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, HeaderComponent], // 2. Înregistrat FormsModule
+  imports: [CommonModule, FormsModule, RouterLink, HeaderComponent], 
   templateUrl: './landing.html',
   styleUrls: ['./landing.scss'],
 })
 export class LandingComponent implements OnInit, OnDestroy {
-  // Câmpuri Form & Validare
   email = '';
   password = '';
   fieldErrors: { [key: string]: string } = {};
