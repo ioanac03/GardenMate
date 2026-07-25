@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -18,6 +18,7 @@ import { FormBuilder, FormGroup, Validators,ReactiveFormsModule} from '@angular/
 import { Router } from '@angular/router';
 import { SelectPlantDialogComponent } from '../shared/components/select-plant-dialog/select-plant-dialog';
 import { ImageService } from '../../services/images.service';
+import { ConfirmDialogService } from '../shared/components/confirm-dialog/confirm-dialog.service';
 @Component({
   selector: 'app-create-tip',
   imports:[CommonModule,ReactiveFormsModule, MatMenuModule, MatButtonModule, MatIconModule,MatInputModule,MatFormFieldModule,MatSelectModule,HeaderComponent],
@@ -32,7 +33,7 @@ export class CreateTip {
   userImages: ImageModel[] = [];
   selectedImageId: string | null = null;
   errorMessage: string | null = null
-
+  confirmDialog = inject(ConfirmDialogService);
   tipForm!: FormGroup;
   
   private readonly apiBaseUrl = 'https://localhost:7294';
@@ -61,12 +62,27 @@ export class CreateTip {
     });
   }
 
+ 
+openNoPlantsDialog(): void {
+  this.confirmDialog.open({
+    title: 'No plants found',
+    message: "You don't have any plants yet. You need to create one before continuing.",
+    confirmText: 'Go create a plant',
+    cancelText: 'Close',
+    confirmColor: 'primary'
+  }).subscribe(confirmed => {
+    if (confirmed) {
+      this.router.navigate(['/my-account']);
+    }
+  });
+}
+
   onPlantSelected(plantId: string): void {
     this.selectedPlantId = plantId;
     console.log('Selected plant ID:', this.selectedPlantId);
   }
 
-
+  
    onAddPhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (!input.files || input.files.length === 0) return;

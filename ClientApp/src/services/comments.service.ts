@@ -37,7 +37,8 @@ export class CommentService {
   }
 
   //DELETE /api/Comment/id
-  deleteComment(id: number) {
+  deleteComment(id: string) {
+    console.log(id);
     return this.http
       .delete<void>(`${this.apiUrl}/${id}`)
       .pipe(tap(() => this.commentsChanged.next()));
