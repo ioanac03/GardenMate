@@ -13,7 +13,7 @@ import { CommentService } from '../../services/comments.service';
 import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogService } from '../shared/components/confirm-dialog/confirm-dialog.service';
+import { ConfirmDeleteModal } from '../shared/components/confirm-delete-modal/confirm-delete-modal';
 import { EditTipDialog, EditTipDialogData } from '..//edit-tip-dialog/edit-tip-dialog';
 
 export interface ExtendedTipWithPlantModel extends TipWithPlantModel {
@@ -46,7 +46,7 @@ export class TipDetailsComponent {
   newComment = '';
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
-  confirmDialog = inject(ConfirmDialogService);
+
 
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
@@ -211,18 +211,17 @@ export class TipDetailsComponent {
   }
 
   openDeleteTipDialog(): void {
-    this.confirmDialog.open({
-      title: 'Delete tip?',
-      message: 'Are you sure you want to delete this tip? This action cannot be undone.',
-      confirmText: 'Delete',
-      cancelText: 'Close',
-      confirmColor: 'primary'
-    }).subscribe(confirmed => {
-      if (confirmed) {
-        this.deleteTip();
-      }
-    });
-  }
+  const dialogRef = this.dialog.open(ConfirmDeleteModal, {
+    width: '400px',
+    data: { type: 'tip' }
+  });
+
+  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+    if (confirmed) {
+      this.deleteTip();
+    }
+  });
+}
 
   deleteTip(): void {
     if (!this.tip?.id) {
@@ -239,19 +238,18 @@ export class TipDetailsComponent {
     });
   }
 
-  openDeleteCommentDialog(comment: CommentModel): void {
-    this.confirmDialog.open({
-      title: 'Delete comment?',
-      message: 'Are you sure you want to delete this comment? This action cannot be undone.',
-      confirmText: 'Delete',
-      cancelText: 'Close',
-      confirmColor: 'primary'
-    }).subscribe(confirmed => {
-      if (confirmed) {
-        this.deleteComment(comment);
-      }
-    });
-  }
+ openDeleteCommentDialog(comment: CommentModel): void {
+  const dialogRef = this.dialog.open(ConfirmDeleteModal, {
+    width: '400px',
+    data: { type: 'comment' }
+  });
+
+  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+    if (confirmed) {
+      this.deleteComment(comment);
+    }
+  });
+}
 
   deleteComment(comment: CommentModel): void {
     this.commentService.deleteComment(comment.id).subscribe({

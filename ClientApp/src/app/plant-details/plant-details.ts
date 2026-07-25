@@ -183,8 +183,8 @@ export class PlantDetailsComponent implements OnInit {
 
   const dialogRef = this.dialog.open(ConfirmDeleteModal, {
     width: '400px',
-    data: { type: 'plant' }
-  });
+    data: { type: 'plant', name: this.plant.name }
+});
 
   dialogRef.afterClosed().subscribe((confirmed: boolean) => {
     if (confirmed) {
