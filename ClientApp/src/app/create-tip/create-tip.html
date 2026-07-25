@@ -26,11 +26,14 @@
             <mat-label>Title</mat-label>
             <input matInput formControlName="title" placeholder="How to..." />
             <mat-error *ngIf="tipForm.get('title')?.hasError('required')">
-              Title is required.
-            </mat-error>
-            <mat-error *ngIf="tipForm.get('title')?.hasError('maxlength')">
-              Title can be at most 100 characters.
-            </mat-error>
+                Title is required.
+              </mat-error>
+              <mat-error *ngIf="tipForm.get('title')?.hasError('maxlength')">
+                Title can be at most 100 characters.
+              </mat-error>
+              <mat-error *ngIf="tipForm.get('title')?.hasError('pattern')">
+                Title contains forbidden characters.
+              </mat-error>
             </mat-form-field>
           </div>
         <div class="field">
@@ -141,11 +144,14 @@
       formControlName="instructions"
       placeholder="Describe the steps..."
     ></textarea>
-    <mat-error *ngIf="tipForm.get('instructions')?.hasError('required')">
+   <mat-error *ngIf="tipForm.get('instructions')?.hasError('required')">
       Instructions are required.
     </mat-error>
     <mat-error *ngIf="tipForm.get('instructions')?.hasError('maxlength')">
-      Instructions can be at most 5000 characters.
+      Instructions can be at most 1000 characters.
+    </mat-error>
+    <mat-error *ngIf="tipForm.get('instructions')?.hasError('pattern')">
+      Instructions contain forbidden characters.
     </mat-error>
   </mat-form-field>
 </div>
@@ -160,9 +166,12 @@
       formControlName="tools"
       placeholder="Example: watering can, pruning shears..."
     ></textarea>
-    <mat-error *ngIf="tipForm.get('tools')?.hasError('maxlength')">
-      Maximum 1000 characters.
-    </mat-error>
+<mat-error *ngIf="tipForm.get('tools')?.hasError('maxlength')">
+    Maximum 500 characters.
+  </mat-error>
+  <mat-error *ngIf="tipForm.get('tools')?.hasError('pattern')">
+    Tools Needed contains forbidden characters.
+  </mat-error>
   </mat-form-field>
 </div>
 
@@ -175,10 +184,13 @@
       formControlName="bestTiming"
       placeholder="Example: Early morning or late afternoon"
     />
-  </mat-form-field>
-  <mat-error *ngIf="tipForm.get('bestTiming')?.hasError('maxlength')">
-    Maximum 500 characters.
-  </mat-error>
+    <mat-error *ngIf="tipForm.get('bestTiming')?.hasError('maxlength')">
+        Maximum 200 characters.
+    </mat-error>
+    <mat-error *ngIf="tipForm.get('bestTiming')?.hasError('pattern')">
+        Best Timing contains forbidden characters.
+    </mat-error>
+    </mat-form-field>
 </div>
 
 <!-- Common Mistakes -->
@@ -192,9 +204,12 @@
       placeholder="Describe mistakes to avoid..."
     ></textarea>
     <mat-error *ngIf="tipForm.get('commonMistakes')?.hasError('maxlength')">
-    Maximum 2000 characters.
-  </mat-error>
-  </mat-form-field>
+        Maximum 1000 characters.
+    </mat-error>
+    <mat-error *ngIf="tipForm.get('commonMistakes')?.hasError('pattern')">
+        Common Mistakes contain forbidden characters.
+    </mat-error>
+    </mat-form-field>
 </div>
 
           <div class="actions">

@@ -36,6 +36,8 @@ export class CreateTip {
   confirmDialog = inject(ConfirmDialogService);
   tipForm!: FormGroup;
   
+readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
+
   private readonly apiBaseUrl = 'https://localhost:7294';
 
 
@@ -44,6 +46,8 @@ export class CreateTip {
     this.buildForm();   
     this.loadUserInfo();  
   }
+
+  
   private loadUserInfo(): void {
     const userId = this.authService.getUserId(); 
     if (!userId) {
@@ -143,18 +147,65 @@ openNoPlantsDialog(): void {
     });
   }
 
-
-    private buildForm(): void {
+  private buildForm(): void {
     this.tipForm = this.fb.group({
       plantId: ['', Validators.required],
-      title: ['', [Validators.required, Validators.maxLength(100)]],
+      title: [
+        '',
+        [
+          Validators.required,
+          Validators.maxLength(100),
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
       category: ['', Validators.required],
       season: ['', Validators.required],
-      instructions: ['', [Validators.required, Validators.maxLength(5000)]],
-      tools: ['', Validators.maxLength(1000)],
-      bestTiming: ['', Validators.maxLength(500)],
-      commonMistakes: ['', Validators.maxLength(2000)],
+      instructions: [
+        '',
+        [
+          Validators.required,
+          Validators.maxLength(1000), 
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
+      tools: [
+        '',
+        [
+          Validators.maxLength(500), 
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
+      bestTiming: [
+        '',
+        [
+          Validators.maxLength(200),
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
+      commonMistakes: [
+        '',
+        [
+          Validators.maxLength(1000), 
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
     });
+  }
+
+  getErrorMessage(controlName: string): string | null {
+    const control = this.tipForm.get(controlName);
+    if (!control || !control.touched || !control.errors) {
+      return null;
+    }
+
+    if (control.errors['required']) return 'This field is required.';
+    if (control.errors['maxlength']) {
+      const max = control.errors['maxlength'].requiredLength;
+      return `Cannot exceed ${max} characters.`;
+    }
+    if (control.errors['pattern']) return 'Contains forbidden characters.';
+
+    return null;
   }
 
 onSubmit(): void {
