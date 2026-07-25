@@ -49,6 +49,8 @@ export class MyAccountComponent implements OnInit {
     private cdr: ChangeDetectorRef,
   ) {}
 
+  today = new Date().toISOString().split('T')[0];
+
   // profil
 
   username = '';
@@ -101,6 +103,7 @@ export class MyAccountComponent implements OnInit {
   selectedFile: File | null = null;
   imagePreviewUrl: string | null = null;
   selectedImageId: string | null = null;
+  formErrors: Record<string, string> = {};
 
   // poza de profil
   showPicturePicker = false;
@@ -241,8 +244,47 @@ export class MyAccountComponent implements OnInit {
     });
   }
 
+  private validateNewFlower(): boolean {
+  this.formErrors = {};
+
+  // Nume obligatoriu
+  if (!this.newFlower.name.trim()) {
+    this.formErrors['name'] = 'Name is required.';
+  }
+
+  // Categorie (plantType) obligatorie
+  if (!this.newFlower.plantType) {
+    this.formErrors['plantType'] = 'Category is required.';
+  }
+
+  // Locație obligatorie
+  if (!this.newFlower.location) {
+    this.formErrors['location'] = 'Location is required.';
+  }
+
+  // Poză obligatorie (fie fișier nou încărcat, fie una aleasă din galerie)
+  if (!this.selectedFile && !this.selectedImageId) {
+    this.formErrors['image'] = 'A photo is required.';
+  }
+
+  // Planting date obligatorie + să nu fie din viitor
+  if (!this.newFlower.plantingDate) {
+    this.formErrors['plantingDate'] = 'Planting date is required.';
+  } else {
+    const selected = new Date(this.newFlower.plantingDate);
+    const today = new Date();
+    today.setHours(23, 59, 59, 999); // acceptă și ziua de azi
+    if (selected > today) {
+      this.formErrors['plantingDate'] = 'Planting date cannot be in the future.';
+    }
+  }
+
+  return Object.keys(this.formErrors).length === 0;
+}
+
   saveFlower(): void {
-    if (!this.newFlower.name.trim()) {
+    if (!this.validateNewFlower()) {
+      this.cdr.detectChanges();
       return;
     }
 
@@ -356,6 +398,7 @@ export class MyAccountComponent implements OnInit {
     this.showNameSuggestions = false;
     this.filteredPlantNames = [];
     this.cdr.detectChanges();
+    this.formErrors = {};
   }
 
   //profile editing
