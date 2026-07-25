@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
@@ -12,8 +12,9 @@ import { TipService } from '../../services/tips.service';
 import { CommentService } from '../../services/comments.service';
 import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
-import { ConfirmDeleteModal } from '../shared/components/confirm-delete-modal/confirm-delete-modal';
 import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialogService } from '../shared/components/confirm-dialog/confirm-dialog.service';
+import { EditTipDialog, EditTipDialogData } from '..//edit-tip-dialog/edit-tip-dialog';
 
 export interface ExtendedTipWithPlantModel extends TipWithPlantModel {
   imageUrl?: string;
@@ -27,6 +28,7 @@ export interface ExtendedCommentModel extends CommentModel {
   username?: string;
   profilePicture?: string;
 }
+
 @Component({
   selector: 'app-tip-details',
   imports: [
@@ -43,8 +45,8 @@ export interface ExtendedCommentModel extends CommentModel {
 export class TipDetailsComponent {
   newComment = '';
   private readonly apiBaseUrl = 'https://localhost:7294';
-  placeholderImage =
-    'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
+  placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
+  confirmDialog = inject(ConfirmDialogService);
 
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
@@ -57,15 +59,15 @@ export class TipDetailsComponent {
     private readonly tipService: TipService,
     private readonly commentService: CommentService,
     public readonly authService: AuthService,
-    private dialog: MatDialog 
+    private readonly dialog: MatDialog
   ) {}
+
   hasValue(val: unknown): boolean {
     return val !== undefined && val !== null && val !== '';
   }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-
     if (!id) {
       return;
     }
@@ -82,8 +84,6 @@ export class TipDetailsComponent {
   }
 
   private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
-    console.log('raw user:', tip.user, 'raw profilePicture:', tip.user?.profilePicture);
-
     return {
       ...tip,
       imageUrl: this.placeholderImage,
@@ -157,33 +157,6 @@ export class TipDetailsComponent {
     return '/profile-pictures/1.png';
   }
 
-  editTip(): void {
-    // TODO: navigare către pagina de edit
-  }
-
- deleteTip(): void {
-  if (!this.tip?.id) return;
-
-  const dialogRef = this.dialog.open(ConfirmDeleteModal, {
-    width: '400px',
-    data: { type: 'tip' }
-  });
-
-  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
-    if (confirmed) {
-      this.tipService.deleteTip(this.tip!.id).subscribe({
-        next: () => {
-          console.log('Tip șters cu succes');
-          this.router.navigate(['/tips']);
-        },
-        error: (err: any) => {
-          console.error('Could not delete tip:', err);
-        }
-      });
-    }
-  });
-}
-
   addComment(): void {
     const text = this.newComment.trim();
     if (!text || !this.tip?.id) {
@@ -220,7 +193,93 @@ export class TipDetailsComponent {
     });
   }
 
+  editTip(): void {
+    if (!this.tip) {
+      return;
+    }
+
+    const dialogRef = this.dialog.open<EditTipDialog, EditTipDialogData, boolean>(EditTipDialog, {
+      width: '600px',
+      data: { tip: this.tip }
+    });
+
+    dialogRef.afterClosed().subscribe((updated) => {
+      if (updated) {
+        this.reloadTip();
+      }
+    });
+  }
+
+  openDeleteTipDialog(): void {
+    this.confirmDialog.open({
+      title: 'Delete tip?',
+      message: 'Are you sure you want to delete this tip? This action cannot be undone.',
+      confirmText: 'Delete',
+      cancelText: 'Close',
+      confirmColor: 'primary'
+    }).subscribe(confirmed => {
+      if (confirmed) {
+        this.deleteTip();
+      }
+    });
+  }
+
+  deleteTip(): void {
+    if (!this.tip?.id) {
+      return;
+    }
+
+    this.tipService.deleteTip(this.tip.id).subscribe({
+      next: () => {
+        this.router.navigate(['/tips']); // ← ajustează ruta la lista ta reală de tips
+      },
+      error: (err) => {
+        console.error('Eroare la ștergerea tip-ului:', err);
+      },
+    });
+  }
+
+  openDeleteCommentDialog(comment: CommentModel): void {
+    this.confirmDialog.open({
+      title: 'Delete comment?',
+      message: 'Are you sure you want to delete this comment? This action cannot be undone.',
+      confirmText: 'Delete',
+      cancelText: 'Close',
+      confirmColor: 'primary'
+    }).subscribe(confirmed => {
+      if (confirmed) {
+        this.deleteComment(comment);
+      }
+    });
+  }
+
+  deleteComment(comment: CommentModel): void {
+    this.commentService.deleteComment(comment.id).subscribe({
+      next: () => {
+        this.reloadTip();
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
   toggleDetails(): void {
     this.isExpanded = !this.isExpanded;
+  }
+
+  private reloadTip(): void {
+    if (!this.tip?.id) {
+      return;
+    }
+
+    this.tipService.getById(this.tip.id).subscribe({
+      next: (tip) => {
+        this.tip = this.buildExtendedTip(tip);
+        this.loadImageForTip();
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Eroare la reîncărcarea tip-ului:', err),
+    });
   }
 }
