@@ -77,7 +77,7 @@ namespace SP2026.Business.Services
             await _repository.SaveChangesAsync();
         }
 
-        public async Task Update(Guid id, PlantCreateModel model)
+        public async Task Update(Guid id, PlantCreateModel model, Guid userId)
         {
             var validationResult = await _validator.ValidateAsync(model);
 
@@ -86,10 +86,15 @@ namespace SP2026.Business.Services
                 throw new ValidationException(validationResult.Errors);
             }
 
-            var entity = await _repository.GetByIdAsync(id);
+            var entity = await _repository.GetByIdWithDetailsAsync(id);
             if (entity == null)
             {
                 throw new KeyNotFoundException("Entity not found");
+            }
+
+            if(entity.User.Id != userId)
+            {
+                throw new UnauthorizedAccessException("You are not allowed to modify this plant.");
             }
 
             entity.Name = model.Name;
@@ -105,12 +110,17 @@ namespace SP2026.Business.Services
             await _repository.SaveChangesAsync();
         }
 
-        public async Task Delete(Guid id)
+        public async Task Delete(Guid id, Guid userId)
         {
-            var entity = await _repository.GetByIdAsync(id);
+            var entity = await _repository.GetByIdWithDetailsAsync(id);
             if (entity == null)
             {
                 throw new KeyNotFoundException("Entity not found");
+            }
+
+            if (entity.User.Id != userId)
+            {
+                throw new UnauthorizedAccessException("You are not allowed to delete this plant.");
             }
 
             var imagine = _imageRepository.Find(i => i.Plant.Id == id).FirstOrDefault();

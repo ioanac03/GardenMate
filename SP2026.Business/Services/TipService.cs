@@ -221,7 +221,7 @@ public class TipService : ITipService
         await _tipRepository.SaveChangesAsync();
     }
 
-    public async Task Update(Guid id, TipCreateModel model)
+    public async Task Update(Guid id, TipCreateModel model, Guid userId)
     {
         var validationResult = await _validator.ValidateAsync(model);
 
@@ -230,11 +230,16 @@ public class TipService : ITipService
             throw new ValidationException(validationResult.Errors);
         }
 
-        var entity = await _tipRepository.GetByIdAsync(id);
+        var entity = await _tipRepository.GetByIdAllThePlantAsync(id);
 
         if (entity is null)
         {
             throw new KeyNotFoundException("Entity not found");
+        }
+
+        if (entity.User.Id != userId)
+        {
+            throw new UnauthorizedAccessException("You are not allowed to modify this plant.");
         }
 
         entity.Title = model.Title;
@@ -250,13 +255,18 @@ public class TipService : ITipService
         await _tipRepository.SaveChangesAsync();
     }
 
-    public async Task Delete(Guid id)
+    public async Task Delete(Guid id, Guid userId)
     {
-        var entity = await _tipRepository.GetByIdAsync(id);
+        var entity = await _tipRepository.GetByIdAllThePlantAsync(id);
 
         if (entity is null)
         {
             throw new KeyNotFoundException("Entity not found");
+        }
+
+        if (entity.User.Id != userId)
+        {
+            throw new UnauthorizedAccessException("You are not allowed to modify this plant.");
         }
 
         var comments = _commentRepository.Find(c => c.Tip.Id == id).ToList();

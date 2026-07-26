@@ -114,13 +114,13 @@ public class UserService : IUserService
         var tips = _tipRepository.Find(t => t.User.Id == id);
         foreach (var tip in tips)
         {
-            await _tipService.Delete(tip.Id);
+            await _tipService.Delete(tip.Id, id);
         }
 
         var plants = _plantRepository.Find(p => p.User.Id == id);
         foreach (var plant in plants)
         {
-            await _plantService.Delete(plant.Id);
+            await _plantService.Delete(plant.Id, id);
         }
 
         _repository.Remove(entity);
