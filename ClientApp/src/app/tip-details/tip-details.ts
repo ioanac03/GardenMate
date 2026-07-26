@@ -48,7 +48,7 @@ export class TipDetailsComponent {
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
   isOwnTip = false;
-
+  canManageTip = false;
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
 
@@ -86,6 +86,7 @@ export class TipDetailsComponent {
 
 private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
   const currentUserId = this.authService.getUserId();
+  this.canManageTip = this.authService.isAdmin() || tip.idUser === currentUserId;
   this.isOwnTip = tip.idUser === currentUserId;
 
   const sortedComments = [...(tip.comments ?? [])].sort(
@@ -239,7 +240,7 @@ private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
 
     this.tipService.deleteTip(this.tip.id).subscribe({
       next: () => {
-        this.router.navigate(['/tips']); // ← ajustează ruta la lista ta reală de tips
+        this.router.navigate(['/tips']); 
       },
       error: (err) => {
         console.error('Eroare la ștergerea tip-ului:', err);

@@ -264,7 +264,10 @@ public class TipService : ITipService
             throw new KeyNotFoundException("Entity not found");
         }
 
-        if (entity.User.Id != userId)
+        var isAdmin = string.Equals(entity.User?.Username?.Trim(), "admin", StringComparison.OrdinalIgnoreCase);
+        var isOwner = entity.User?.Id == userId;
+
+        if (!isAdmin && !isOwner)
         {
             throw new UnauthorizedAccessException("You are not allowed to delete this tip.");
         }

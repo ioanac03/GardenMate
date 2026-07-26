@@ -13,6 +13,7 @@ import { WelcomeComponent } from './welcome-page/welcome-page';
 import { ContactComponent } from './contact-us/contact-us';
 import { PlantDetailsComponent } from './plant-details/plant-details';
 import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard';
+import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -28,6 +29,6 @@ export const routes: Routes = [
   {path: 'community', component: Community, canActivate: [authGuard]},
   {path: 'welcome-page', component: WelcomeComponent},
   {path: 'contact-us', component: ContactComponent},
-  {path: 'admin-dashboard', component: AdminDashboardComponent},
+  {path: 'admin-dashboard', component: AdminDashboardComponent, canActivate: [authGuard, adminGuard]},
   { path: '**', redirectTo: '' },
 ];

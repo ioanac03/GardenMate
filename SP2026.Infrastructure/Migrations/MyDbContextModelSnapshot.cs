@@ -115,6 +115,36 @@ namespace SP2026.Infrastructure.Migrations
                             IdPlant = new Guid("c1b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
                             IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333334"),
+                            ContentType = "image/jpeg",
+                            FileName = "cactus.jpg",
+                            FilePath = "/uploads/images/cactus.jpg",
+                            IdPlant = new Guid("a2b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            UploadedAt = new DateTime(2026, 7, 27, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333335"),
+                            ContentType = "image/jpeg",
+                            FileName = "hydrangea.jpg",
+                            FilePath = "/uploads/images/hydrangea.jpg",
+                            IdPlant = new Guid("b2b2c3d4-e5f6-47ae-a8b1-1234567890bb"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            UploadedAt = new DateTime(2026, 7, 26, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333336"),
+                            ContentType = "image/jpeg",
+                            FileName = "peachtree.jpg",
+                            FilePath = "/uploads/images/peachtree.jpg",
+                            IdPlant = new Guid("c2b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            UploadedAt = new DateTime(2026, 7, 25, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -195,6 +225,45 @@ namespace SP2026.Infrastructure.Migrations
                             PlantType = 2,
                             PlantingDate = new DateOnly(2026, 5, 10),
                             SoilType = 4,
+                            TempMax = 25.0,
+                            WaterFrequency = 2
+                        },
+                        new
+                        {
+                            Id = new Guid("a2b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
+                            Difficulty = 0,
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Location = 0,
+                            Name = "Cactus",
+                            PlantType = 0,
+                            PlantingDate = new DateOnly(2026, 7, 27),
+                            SoilType = 4,
+                            TempMax = 20.0,
+                            WaterFrequency = 2
+                        },
+                        new
+                        {
+                            Id = new Guid("b2b2c3d4-e5f6-47ae-a8b1-1234567890bb"),
+                            Difficulty = 1,
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Location = 1,
+                            Name = "Hydrangea",
+                            PlantType = 2,
+                            PlantingDate = new DateOnly(2026, 6, 26),
+                            SoilType = 0,
+                            TempMax = 28.0,
+                            WaterFrequency = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("c2b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
+                            Difficulty = 1,
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Location = 1,
+                            Name = "Peach Tree",
+                            PlantType = 5,
+                            PlantingDate = new DateOnly(2026, 5, 25),
+                            SoilType = 0,
                             TempMax = 25.0,
                             WaterFrequency = 2
                         });
@@ -322,6 +391,51 @@ namespace SP2026.Infrastructure.Migrations
                             Season = 0,
                             Title = "Pruning Roses",
                             Tools = "Pruners"
+                        },
+                        new
+                        {
+                            Id = new Guid("d4b2c3d4-e5f6-47ae-a8b1-1234567890dd"),
+                            BestTiming = "Morning",
+                            Category = 0,
+                            CommonMistakes = "Overwatering",
+                            Date = new DateOnly(2026, 7, 27),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333334"),
+                            IdPlant = new Guid("a2b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Instructions = "I think i water it too much",
+                            Season = 1,
+                            Title = "Watering Cactus",
+                            Tools = "None"
+                        },
+                        new
+                        {
+                            Id = new Guid("d5b2c3d4-e5f6-47ae-a8b1-1234567890de"),
+                            BestTiming = "Evening",
+                            Category = 1,
+                            CommonMistakes = "Underfeeding",
+                            Date = new DateOnly(2026, 7, 26),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333335"),
+                            IdPlant = new Guid("b2b2c3d4-e5f6-47ae-a8b1-1234567890bb"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Instructions = "Fertilize every 2 weeks.",
+                            Season = 1,
+                            Title = "I discovered a good fertilizer for my hydrangea",
+                            Tools = "Fertilizer"
+                        },
+                        new
+                        {
+                            Id = new Guid("d6b2c3d4-e5f6-47ae-a8b1-1234567890df"),
+                            BestTiming = "Morning",
+                            Category = 2,
+                            CommonMistakes = "Forget to water it",
+                            Date = new DateOnly(2026, 7, 25),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333336"),
+                            IdPlant = new Guid("c2b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Instructions = "This tree only needs sun and watering",
+                            Season = 0,
+                            Title = "Peach Tree is easy to mantain",
+                            Tools = "water"
                         });
                 });
 
@@ -358,6 +472,14 @@ namespace SP2026.Infrastructure.Migrations
                             PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=",
                             ProfilePicture = 0,
                             Username = "SeedUser"
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Email = "gardenMateManager@gmail.com",
+                            PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=",
+                            ProfilePicture = 0,
+                            Username = "Manager"
                         });
                 });
 
