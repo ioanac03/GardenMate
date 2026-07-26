@@ -107,6 +107,37 @@ $ink: #2f3a2c;
   font-size: 12px;
 }
 
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid $sage-dark;
+  color: $ink;
+  background: transparent;
+  padding: 6px 16px 6px 6px;
+  border-radius: 22px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(125, 145, 105, 0.1);
+  }
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: $sage;
+  display: inline-block;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
 .sidebar-overlay {
   position: fixed;
   inset: 0;
@@ -122,6 +153,7 @@ $ink: #2f3a2c;
   }
 }
 
+
 .sidebar {
   position: fixed;
   top: 0;
@@ -135,6 +167,8 @@ $ink: #2f3a2c;
   transform: translateX(-100%);
   transition: transform 0.32s ease;
   z-index: 50;
+  display: flex;
+  flex-direction: column;
 
   &.open {
     transform: translateX(0);
@@ -145,7 +179,7 @@ $ink: #2f3a2c;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .nav-title {
@@ -170,50 +204,41 @@ $ink: #2f3a2c;
   }
 }
 
+.nav-links {
+  padding-left: 14px;
+  flex: 1;
+  .nav-item {
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+.nav-bottom {
+  padding-left: 14px;
+  padding-top: 20px;
+  border-top: 2px solid #c3c8a7;
+}
+
 .nav-item {
   display: block;
   font-weight: 500;
-  font-size: 16px;
-  margin-bottom: 18px;
+  font-size: 15px;
+  margin-bottom: 22px;
   text-decoration: none;
   color: #4a5044;
-  transition: color 0.2s ease;
+  transition: all 0.2s ease;
 
   &:hover {
     color: $sage-dark;
+  }
+
+  &.active {
+    color: $sage-dark;
+    font-weight: 700;
   }
 
   &.disabled {
     color: #b3b8ab;
     pointer-events: none;
   }
-}
-.user-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1.5px solid $sage-dark;
-  color: $ink;
-  background: transparent;
-  padding: 6px 16px 6px 6px;
-  border-radius: 22px;
-  font-weight: 600;
-  font-size: 15px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-
-  &:hover {
-    background: rgba(125, 145, 105, 0.1);
-  }
-}
-
-  .user-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: $sage;
-  display: inline-block;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 }

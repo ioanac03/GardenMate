@@ -27,6 +27,16 @@ namespace SP2026.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+        public async Task<List<TipEntity>?> GetByPlantNameAsync(string plantName)
+        {
+            return await _context.Tips
+                .Include(t => t.Plant)
+                .Include(t => t.User)
+                .Include(t => t.Image)
+                .Where(t => t.Plant.Name.Contains(plantName))
+                .ToListAsync();
+        }
+
         public async Task<List<TipEntity>> SearchByKeywordAsync(string keyword)
         {
             if (string.IsNullOrWhiteSpace(keyword))

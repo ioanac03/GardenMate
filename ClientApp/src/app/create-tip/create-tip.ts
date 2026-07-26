@@ -18,7 +18,11 @@ import { FormBuilder, FormGroup, Validators,ReactiveFormsModule} from '@angular/
 import { Router } from '@angular/router';
 import { SelectPlantDialogComponent } from '../shared/components/select-plant-dialog/select-plant-dialog';
 import { ImageService } from '../../services/images.service';
-import { ConfirmDialogService } from '../shared/components/confirm-dialog/confirm-dialog.service';
+import { PlantRequiredModal
+
+ } from '../shared/components/plant-required-modal/plant-required-modal';
+import { PlantService } from '../../services/plants.service';
+
 @Component({
   selector: 'app-create-tip',
   imports:[CommonModule,ReactiveFormsModule, MatMenuModule, MatButtonModule, MatIconModule,MatInputModule,MatFormFieldModule,MatSelectModule,HeaderComponent],
@@ -33,7 +37,6 @@ export class CreateTip {
   userImages: ImageModel[] = [];
   selectedImageId: string | null = null;
   errorMessage: string | null = null
-  confirmDialog = inject(ConfirmDialogService);
   tipForm!: FormGroup;
   
   readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
@@ -41,10 +44,33 @@ export class CreateTip {
   private readonly apiBaseUrl = 'https://localhost:7294';
 
 
-  constructor( private cdr: ChangeDetectorRef,private router: Router,private fb: FormBuilder,  private usersService: UsersService,private authService: AuthService,private dialog: MatDialog,private tipsService: TipService,private imageService: ImageService) {}
+  constructor( private cdr: ChangeDetectorRef,
+               private router: Router,
+               private fb: FormBuilder,
+               private usersService: UsersService,
+               private authService: AuthService,
+               private dialog: MatDialog,
+               private tipsService: TipService,
+               private imageService: ImageService,
+               private plantService: PlantService) {}
+
+  
+
   ngOnInit(): void {
     this.buildForm();   
     this.loadUserInfo();  
+
+    const userId = this.authService.getUserId();
+  this.plantService.getAllPlants().subscribe({
+    next: (plants) => {
+      const userPlants = plants.filter((p: any) => p.idUser === userId);
+      if (userPlants.length === 0) {
+        setTimeout(() => {
+         this.dialog.open(PlantRequiredModal, { width: '400px' });
+       });
+}
+    }
+  });
   }
 
   
@@ -59,6 +85,7 @@ export class CreateTip {
       next: (user) => {
         this.plants = user.plants ?? [];
         this.userImages = user.images ?? [];
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Error loading user plants:', err);
@@ -67,19 +94,7 @@ export class CreateTip {
   }
 
  
-openNoPlantsDialog(): void {
-  this.confirmDialog.open({
-    title: 'No plants found',
-    message: "You don't have any plants yet. You need to create one before continuing.",
-    confirmText: 'Go create a plant',
-    cancelText: 'Close',
-    confirmColor: 'primary'
-  }).subscribe(confirmed => {
-    if (confirmed) {
-      this.router.navigate(['/my-account']);
-    }
-  });
-}
+
 
   onPlantSelected(plantId: string): void {
     this.selectedPlantId = plantId;
@@ -213,8 +228,9 @@ onSubmit(): void {
   if (this.tipForm.invalid) {
     this.tipForm.markAllAsTouched();
     console.error('Form is invalid.');
-    this.errorMessage = 'Completează toate câmpurile obligatorii.';
+    this.errorMessage = 'Please complete all required fields.';
     this.cdr.markForCheck();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
 
@@ -256,7 +272,7 @@ onSubmit(): void {
     },
     error: (err) => {
       console.error('Error creating tip:', err);
-      this.errorMessage = 'A apărut o eroare la salvarea sfatului. Încearcă din nou.';
+      this.errorMessage = 'Please try again.';
       this.cdr.markForCheck();
     },
   });

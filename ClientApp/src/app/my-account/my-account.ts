@@ -17,6 +17,7 @@ import { TipModel } from '../../models/tip.interface';
 import { ImageModel } from '../../models/image.interface';
 import { UserModel } from '../../models/user.model.interface';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
+import { PlantName } from '../../shared/enums/plant-name.enum';
 
 const IMAGE_DOWNLOAD_URL = 'https://localhost:7294/api/Image/download';
 const API_BASE_URL = 'https://localhost:7294';
@@ -48,6 +49,8 @@ export class MyAccountComponent implements OnInit {
     private cdr: ChangeDetectorRef,
   ) {}
 
+  today = new Date().toISOString().split('T')[0];
+
   // profil
 
   username = '';
@@ -58,11 +61,16 @@ export class MyAccountComponent implements OnInit {
   editName = false;
   draftName = '';
   activeTab: 'garden' | 'tips' = 'garden';
+  customPlantType = '';
   private currentUser: UserModel | null = null;
 
   flowers: PlantModel[] = [];
   tips: TipModel[] = [];
   userImages: ImageModel[] = [];
+
+  plantNameOptions = Object.keys(PlantName).filter((key) => isNaN(Number(key))) as string[];
+  filteredPlantNames: string[] = [];
+  showNameSuggestions = false;
 
   soilTypes = ['Clay', 'Silt', 'Peat', 'Chalk', 'Loam'];
   plantLocations = ['Indoor', 'Outdoor'];
@@ -96,6 +104,7 @@ export class MyAccountComponent implements OnInit {
   selectedFile: File | null = null;
   imagePreviewUrl: string | null = null;
   selectedImageId: string | null = null;
+  formErrors: Record<string, string> = {};
 
   // poza de profil
   showPicturePicker = false;
@@ -163,7 +172,6 @@ export class MyAccountComponent implements OnInit {
     if (!stored) {
       return this.availablePictures[0];
     }
-
     return this.availablePictures.includes(stored) ? stored : this.availablePictures[0];
   }
 
@@ -237,8 +245,49 @@ export class MyAccountComponent implements OnInit {
     });
   }
 
+  private validateNewFlower(): boolean {
+  this.formErrors = {};
+
+  // Nume obligatoriu
+  if (!this.newFlower.name.trim()) {
+    this.formErrors['name'] = 'Name is required.';
+  }
+
+  // Categorie (plantType) obligatorie
+  if (!this.newFlower.plantType) {
+  this.formErrors['plantType'] = 'Category is required.';
+  } else if (this.newFlower.plantType === 'Other' && !this.customPlantType.trim()) {
+  this.formErrors['plantType'] = 'Please specify the plant type.';
+  }
+
+  // Locație obligatorie
+  if (!this.newFlower.location) {
+    this.formErrors['location'] = 'Location is required.';
+  }
+
+  // Poză obligatorie (fie fișier nou încărcat, fie una aleasă din galerie)
+  if (!this.selectedFile && !this.selectedImageId) {
+    this.formErrors['image'] = 'A photo is required.';
+  }
+
+  // Planting date obligatorie + să nu fie din viitor
+  if (!this.newFlower.plantingDate) {
+    this.formErrors['plantingDate'] = 'Planting date is required.';
+  } else {
+    const selected = new Date(this.newFlower.plantingDate);
+    const today = new Date();
+    today.setHours(23, 59, 59, 999); // acceptă și ziua de azi
+    if (selected > today) {
+      this.formErrors['plantingDate'] = 'Planting date cannot be in the future.';
+    }
+  }
+
+  return Object.keys(this.formErrors).length === 0;
+}
+
   saveFlower(): void {
-    if (!this.newFlower.name.trim()) {
+    if (!this.validateNewFlower()) {
+      this.cdr.detectChanges();
       return;
     }
 
@@ -255,7 +304,9 @@ export class MyAccountComponent implements OnInit {
       tempMax: this.newFlower.tempMax ?? 25,
       waterFrequency: this.newFlower.waterFrequency || 'TwiceAWeek',
       location: this.newFlower.location || 'Outdoor',
-      plantType: this.newFlower.plantType || 'Flower',
+      plantType: this.newFlower.plantType === 'Other'
+          ? (this.customPlantType.trim() || 'Other')
+          : (this.newFlower.plantType || 'Flower'),
       difficulty: this.newFlower.difficulty || 'Easy',
     };
 
@@ -301,6 +352,39 @@ export class MyAccountComponent implements OnInit {
       },
     });
   }
+
+  onNameInput(): void {
+    const query = this.newFlower.name.trim().toLowerCase();
+
+    if (!query) {
+      this.filteredPlantNames = [];
+      this.showNameSuggestions = false;
+      return;
+    }
+
+    this.filteredPlantNames = this.plantNameOptions.filter((name) =>
+      name.toLowerCase().includes(query),
+    );
+    this.showNameSuggestions = true;
+  }
+
+  onNameFocus(): void {
+    if (this.newFlower.name.trim()) {
+      this.onNameInput();
+    }
+  }
+
+  onNameBlur(): void {
+    // small delay so the click on a suggestion registers before the list closes
+    setTimeout(() => (this.showNameSuggestions = false), 150);
+  }
+
+  selectPlantName(name: string): void {
+    this.newFlower.name = name;
+    this.showNameSuggestions = false;
+    this.filteredPlantNames = [];
+  }
+
   private resetAndCloseModal(): void {
     this.newFlower = {
       name: '',
@@ -316,7 +400,11 @@ export class MyAccountComponent implements OnInit {
     this.imagePreviewUrl = null;
     this.selectedImageId = null;
     this.showAddModal = false;
+    this.showNameSuggestions = false;
+    this.filteredPlantNames = [];
+    this.customPlantType = '';
     this.cdr.detectChanges();
+    this.formErrors = {};
   }
 
   //profile editing

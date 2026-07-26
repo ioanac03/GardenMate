@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from '../shared/components/header/header';
-// de implemmentat logout dupa ce vedem cum verificam starea utilizatorului (logat/nelogat)
+
 interface TeamMember {
   name: string;
   role: string;
@@ -22,32 +22,32 @@ export class AboutUs {
   team: TeamMember[] = [
     {
       name: 'Stefania',
-      role: 'Technical Lead',
-      description: 'A condus echipa și a asigurat calitatea codului.',
+      role: 'Technical Lead / Backend Developer',
+      description: 'Led the team and ensured code quality.',
       image: '/team/stefania.jpeg',
     },
     {
       name: 'Ioana ',
       role: 'Backend Developer',
-      description: 'A dezvoltat funcționalitățile principale ale aplicației și a implementat logica de afaceri.',
+      description: 'Developed the main application features and implemented the business logic.',
       image: '/team/ioana.jpeg',
     },
     {
       name: 'Teodor',
       role: 'Database Engineer',
-      description: 'A proiectat și optimizat baza de date a aplicației.',
+      description: 'Designed and optimized the application database.',
       image: '/team/teodor.jpeg',
     },
     {
       name: 'Maria',
       role: 'Frontend Developer',
-      description: 'A proiectat și optimizat interfața aplicației.',
+      description: 'Designed and optimized the application interface.',
       image: '/team/maria.jpeg',
     },
     {
       name: 'Denisa',
       role: 'UI/UX Designer',
-      description: 'A creat designul vizual și experiența utilizatorului pentru aplicație.',
+      description: 'Created the visual design and user experience for the application.',
       image: '/team/denisa.jpeg',
     },
   ];

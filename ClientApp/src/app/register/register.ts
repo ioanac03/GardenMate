@@ -2,17 +2,16 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../services/auth.service'; 
+import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 import { RegisterRequestModel } from '../../models/register-request.interface'; 
-
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink], 
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './register.html',
-  styleUrl: './register.scss'
+  styleUrl: './register.scss',
 })
 export class Register {
   email = '';
@@ -38,7 +37,7 @@ export class Register {
 
   constructor(
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
   ) {}
 
   selectProfilePicture(pic: string): void {
@@ -130,6 +129,8 @@ export class Register {
         this.isLoading = false;
         localStorage.setItem('profilePicture', this.selectedProfilePicture!);
         localStorage.setItem('memberSince', new Date().toISOString());
+
+        console.log('Înregistrare reușită!', response);
         this.router.navigate(['/welcome-page']);
       },
       error: (err) => {
@@ -141,7 +142,7 @@ export class Register {
         } else {
           this.errorMessage = 'A server error occurred. Please try again.';
         }
-      }
+      },
     });
   }
 }

@@ -18,7 +18,7 @@ namespace SP2026.UnitTests.UnitTests.Validators
                 Password = "creed1234",
                 ConfirmPassword = "creed1234",
                 Email = "assasin@gmail.com",
-                Picture = Infrastructure.Enums.ProfilePictures.Poza1
+                ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1
             };
 
             var result = _validator.TestValidate(model);

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ConfirmDialog } from './confirm-dialog';
+import { WateringToasts } from './watering-toasts';
 
-describe('ConfirmDialog', () => {
-  let component: ConfirmDialog;
-  let fixture: ComponentFixture<ConfirmDialog>;
+describe('WateringToasts', () => {
+  let component: WateringToasts;
+  let fixture: ComponentFixture<WateringToasts>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ConfirmDialog],
+      imports: [WateringToasts],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ConfirmDialog);
+    fixture = TestBed.createComponent(WateringToasts);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

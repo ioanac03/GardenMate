@@ -46,17 +46,18 @@
     <button class="close-btn" (click)="toggleSidebar()">&times;</button>
   </div>
 
-  <ng-container *ngIf="authService.isLoggedIn()">
-    <a class="nav-item nav-home" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeSidebar()">&#8962; Home</a>
-    <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" (click)="closeSidebar()">Dashboard</a>
-    <a class="nav-item" routerLink="/tips" routerLinkActive="active" (click)="closeSidebar()">Tips</a>
-    <a class="nav-item" routerLink="/my-account" routerLinkActive="active" (click)="closeSidebar()">My Garden</a>
-    <a class="nav-item" [routerLink]="['/my-account']" [queryParams]="{ openModal: 'addPlant' }">
-    Add a plant
-    </a>
-    <a class="nav-item" routerLink="/community" routerLinkActive="active" (click)="closeSidebar()">Community</a>
-  </ng-container>
+  <div class="nav-links">
+    <ng-container *ngIf="authService.isLoggedIn()">
+      <a class="nav-item" routerLink="/dashboard" routerLinkActive="active" (click)="closeSidebar()">Dashboard</a>
+      <a class="nav-item" routerLink="/tips" routerLinkActive="active" (click)="closeSidebar()">Tips</a>
+      <a class="nav-item" routerLink="/my-account" routerLinkActive="active" (click)="closeSidebar()">My Garden</a>
+      <a class="nav-item" [routerLink]="['/my-account']" [queryParams]="{ openModal: 'addPlant' }" (click)="closeSidebar()">Add a plant</a>
+      <a class="nav-item" routerLink="/community" routerLinkActive="active" (click)="closeSidebar()">Community</a>
+    </ng-container>
+  </div>
 
-  <a class="nav-item" routerLink="/about" routerLinkActive="active" (click)="closeSidebar()">About us</a>
-  <a class="nav-item" routerLink="/contact-us" routerLinkActive="active" (click)="closeSidebar()">Contact us</a>
+  <div class="nav-bottom">
+    <a class="nav-item" routerLink="/about" routerLinkActive="active" (click)="closeSidebar()">About us</a>
+    <a class="nav-item" routerLink="/contact-us" routerLinkActive="active" (click)="closeSidebar()">Contact us</a>
+  </div>
 </aside>

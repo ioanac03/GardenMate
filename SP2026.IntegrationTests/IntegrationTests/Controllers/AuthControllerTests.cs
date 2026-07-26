@@ -20,7 +20,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Password = "creed1234",
                 ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
-                Picture = Infrastructure.Enums.ProfilePictures.Poza1
+                ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1
             };
 
             var response = await HttpClient.PostAsJsonAsync("/api/Auth/register", request);
@@ -44,7 +44,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Password = "creed1234",
                 ConfirmPassword = "creed1234",
                 Email = "nuvreauMail.com",
-                Picture = Infrastructure.Enums.ProfilePictures.Poza1
+                ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1
             };
 
             var response = await HttpClient.PostAsJsonAsync("/api/Auth/register", request);
@@ -61,7 +61,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Password = "creed1234",
                 ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
-                Picture = Infrastructure.Enums.ProfilePictures.Poza1
+                ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1
             };
 
             var request2 = new RegisterRequestModel
@@ -70,7 +70,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Password = "creed1234",
                 ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
-                Picture = Infrastructure.Enums.ProfilePictures.Poza1
+                ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1
             };
 
             var response = await HttpClient.PostAsJsonAsync("/api/Auth/register", request);
@@ -89,7 +89,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Password = "creed1234",
                 ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
-                Picture = Infrastructure.Enums.ProfilePictures.Poza1
+                ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1
             };
 
             await HttpClient.PostAsJsonAsync("/api/Auth/register", register);
@@ -118,7 +118,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Password = "creed1234",
                 ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
-                Picture = Infrastructure.Enums.ProfilePictures.Poza1
+                ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1
             };
 
             await HttpClient.PostAsJsonAsync("/api/Auth/register", register);
@@ -158,7 +158,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Password = "creed1234",
                 ConfirmPassword = "creed1234",
                 Email = "test@gmail.com",
-                Picture = Infrastructure.Enums.ProfilePictures.Poza1
+                ProfilePicture = Infrastructure.Enums.ProfilePictures.Poza1
             };
 
             await HttpClient.PostAsJsonAsync("/api/Auth/register", register);

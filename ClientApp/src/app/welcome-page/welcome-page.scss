@@ -138,6 +138,29 @@
   svg { width: 14px; height: 14px; }
 }
 
+.btn-secondary {
+  width: 100%;
+  background: #8b7355;
+  color: #f4f0e2;
+  border: none;
+  padding: 13px;
+  border-radius: 9px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  &:hover { background: #715e45; }
+  &:active { transform: scale(.99); }
+
+  svg { width: 14px; height: 14px; }
+}
+
 @media (max-width: 480px) {
   .card { padding: 28px 22px 22px; }
 }
