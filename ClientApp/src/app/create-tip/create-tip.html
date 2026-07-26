@@ -1,5 +1,48 @@
 <div class="page">
   <app-header></app-header>
+    <div class="photo-preview-overlay" *ngIf="previewUrl">
+    <div class="photo-preview-card">
+      <img [src]="previewUrl" alt="Preview" />
+
+      <div class="error-message" *ngIf="photoErrorMessage">
+        <mat-icon class="error-icon">error_outline</mat-icon>
+        <span>{{ photoErrorMessage }}</span>
+      </div>
+
+      <div class="preview-actions">
+        <button type="button" (click)="removePhoto()">
+          <mat-icon>close</mat-icon> Remove
+        </button>
+        <button type="button" (click)="replacePhoto(fileInput)">
+          <mat-icon>refresh</mat-icon> Replace
+        </button>
+        <button type="button" class="submit-btn" (click)="onSubmitPhoto()">
+          <mat-icon>check</mat-icon> Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-preview-overlay" *ngIf="photoErrorMessage && !previewUrl">
+  <div class="photo-preview-card error-card">
+    <div class="dialog-title">
+      <mat-icon color="warn">error_outline</mat-icon>
+      <span>Invalid Image</span>
+    </div>
+    <div class="error-message">
+      <span>{{ photoErrorMessage }}</span>
+    </div>
+
+    <div class="preview-actions">
+      <button type="button" (click)="cancelPhotoError()">
+        <mat-icon>close</mat-icon> Cancel
+      </button>
+      <button type="button" class="submit-btn" (click)="replacePhoto(fileInput)">
+        <mat-icon>refresh</mat-icon> Replace
+      </button>
+    </div>
+  </div>
+</div>
 
   <main class="main">
 
@@ -67,13 +110,13 @@
       </div>
     }
 
-    <input
-      type="file"
-      #fileInput
-      hidden
-      accept="image/*"
-      (change)="onAddPhoto($event)"
-    />
+  <input
+  type="file"
+  #fileInput
+  hidden
+  accept="image/jpeg,image/png"
+  (change)="onFileSelected($event)"
+/>
 
     <div class="image-actions">
       <button

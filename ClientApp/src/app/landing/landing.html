@@ -85,6 +85,13 @@
           </div>
           <span class="field-error" *ngIf="fieldErrors['password']">{{ fieldErrors['password'] }}</span>
         </div>
+        <!-- </div> 
+        @if (errorMessage) {
+          <div class="error-banner">
+            <mat-icon class="error-icon">error_outline</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+      } -->
 
         <button class="login-submit" (click)="onLoginSubmit()">Log In</button>
 
