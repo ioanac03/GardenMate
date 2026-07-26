@@ -25,7 +25,8 @@ export class WateringToastsComponent implements OnInit {
   ngOnInit(): void {
     this.checkReminders();
     // reverifică din oră în oră cât timp aplicația e deschisă
-    setInterval(() => this.checkReminders(), 60*60 * 1000);
+
+    setInterval(() => this.checkReminders(), 10 * 1000);
     // aici 60*60*1000 ca sa verofice din ora in ora 
   }
 

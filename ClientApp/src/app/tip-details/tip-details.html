@@ -16,7 +16,7 @@
           class="dots-btn"
           [matMenuTriggerFor]="menu"
           aria-label="Opțiuni"
-          *ngIf="tip.idUser === authService.getUserId()"
+          *ngIf="isOwnTip"
         >
           <mat-icon>more_vert</mat-icon>
         </button>
@@ -62,7 +62,37 @@
         </mat-icon>
       </div>
 
-      <!-- PLANT SECTION -->
+      <!-- EXTRA DETAILS SECTION -->
+      <div
+        class="extra-details"
+        *ngIf="isExpanded && (tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes)"
+      >
+        <div class="detail-row" *ngIf="tip.tools">
+          <mat-icon class="detail-icon">construction</mat-icon>
+          <div class="detail-text">
+            <span class="detail-label">Tools</span>
+            <span class="detail-value">{{ tip.tools }}</span>
+          </div>
+        </div>
+
+        <div class="detail-row" *ngIf="tip.bestTiming">
+          <mat-icon class="detail-icon">schedule</mat-icon>
+          <div class="detail-text">
+            <span class="detail-label">Best timing</span>
+            <span class="detail-value">{{ tip.bestTiming }}</span>
+          </div>
+        </div>
+
+        <div class="detail-row" *ngIf="tip.commonMistakes">
+          <mat-icon class="detail-icon">warning</mat-icon>
+          <div class="detail-text">
+            <span class="detail-label">Common mistakes</span>
+            <span class="detail-value">{{ tip.commonMistakes }}</span>
+          </div>
+        </div>
+      </div>
+
+            <!-- PLANT SECTION -->
       <div class="plant-section" *ngIf="tip.plant">
         <h3 class="plant-title" *ngIf="tip.plant.name">
           <mat-icon class="plant-icon">local_florist</mat-icon>
@@ -100,36 +130,6 @@
         </div>
       </div>
 
-      <!-- EXTRA DETAILS SECTION -->
-      <div
-        class="extra-details"
-        *ngIf="isExpanded && (tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes)"
-      >
-        <div class="detail-row" *ngIf="tip.tools">
-          <mat-icon class="detail-icon">construction</mat-icon>
-          <div class="detail-text">
-            <span class="detail-label">Tools</span>
-            <span class="detail-value">{{ tip.tools }}</span>
-          </div>
-        </div>
-
-        <div class="detail-row" *ngIf="tip.bestTiming">
-          <mat-icon class="detail-icon">schedule</mat-icon>
-          <div class="detail-text">
-            <span class="detail-label">Best timing</span>
-            <span class="detail-value">{{ tip.bestTiming }}</span>
-          </div>
-        </div>
-
-        <div class="detail-row" *ngIf="tip.commonMistakes">
-          <mat-icon class="detail-icon">warning</mat-icon>
-          <div class="detail-text">
-            <span class="detail-label">Common mistakes</span>
-            <span class="detail-value">{{ tip.commonMistakes }}</span>
-          </div>
-        </div>
-      </div>
-
       <!-- IMAGE SECTION -->
       <div
         class="tip-image"
@@ -161,7 +161,7 @@
             class="comment-menu-btn"
             mat-icon-button
             [matMenuTriggerFor]="commentMenu"
-            *ngIf="comment.user && comment.user.id === authService.getUserId()"
+            *ngIf="comment.isOwn"
             aria-label="Comment options"
           >
             <mat-icon>more_vert</mat-icon>
@@ -181,10 +181,6 @@
             [(ngModel)]="newComment"
             (keyup.enter)="addComment()"
           />
-        <div *ngIf="commentError" class="comment-error-message" style="color: #f44336; font-size: 13px; margin-top: 4px;">
-            {{ commentError }}
-        </div>
-
           <button class="send-btn" (click)="addComment()" aria-label="Trimite">
             <mat-icon>send</mat-icon>
           </button>

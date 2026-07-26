@@ -13,8 +13,7 @@ interface Slide {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, HeaderComponent], 
-  // imports: [CommonModule, RouterLink, HeaderComponent,MatIconModule],
+  imports: [CommonModule, RouterLink, HeaderComponent,MatIconModule],
   templateUrl: './landing.html',
   styleUrls: ['./landing.scss'],
 })
@@ -146,10 +145,6 @@ export class LandingComponent implements OnInit, OnDestroy {
 
         if (err.status === 0) {
           this.errorMessage = 'We couldn’t connect to the server. Please try again in a few moments.';
-        } else if (err.error && typeof err.error === 'string') {
-          this.errorMessage = err.error;
-        } else if (err.error?.errors) {
-          this.errorMessage = Object.values(err.error.errors).flat().join(' ');
         } else {
           this.errorMessage = err.error?.message || 'The email or password you entered is incorrect.';
         }

@@ -13,13 +13,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const token = authService.getToken();
 
-  const isAuthEndpoint = 
-    req.url.endsWith('/api/Auth/login') || 
-    req.url.endsWith('/api/Auth/register') || 
-    req.url.endsWith('/api/Auth/logout') || 
-    req.url.endsWith('/api/Auth/refresh');
-
-  if (isAuthEndpoint) {
+  if (req.url.endsWith('/api/Auth/logout') || req.url.endsWith('/api/Auth/refresh')) {
     let clonedReq = req;
     if (token) {
       clonedReq = req.clone({
@@ -76,6 +70,3 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     })
   );
 };
-
-
-
