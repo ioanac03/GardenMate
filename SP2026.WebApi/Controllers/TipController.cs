@@ -5,8 +5,9 @@ using SP2026.Business.Models;
 using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
-using static SP2026.Infrastructure.Entities.TipEntity;
 using SP2026.Infrastructure.Enums;
+using System.Security.Claims;
+using static SP2026.Infrastructure.Entities.TipEntity;
 namespace SP2026.WebApi.Controllers
 {
     [Route("api/[controller]")]
@@ -84,6 +85,8 @@ namespace SP2026.WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] TipCreateModel model)
         {
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            model.IdUser = userId;
             await _tipService.Create(model);
             return CreatedAtAction(nameof(Get), model);
         }
@@ -92,8 +95,8 @@ namespace SP2026.WebApi.Controllers
         [HttpPut("{tipId}")]
         public async Task<IActionResult> Put(Guid tipId, [FromBody] TipCreateModel model)
         {
-
-            await _tipService.Update(tipId, model);
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            await _tipService.Update(tipId, model, userId);
             return NoContent();
 
         }
@@ -102,8 +105,8 @@ namespace SP2026.WebApi.Controllers
         [HttpDelete("{tipId}")]
         public async Task<IActionResult> Delete(Guid tipId)
         {
-
-            await _tipService.Delete(tipId);
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            await _tipService.Delete(tipId,userId);
             return NoContent();
         }
     }
