@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
@@ -12,6 +12,9 @@ import { TipService } from '../../services/tips.service';
 import { CommentService } from '../../services/comments.service';
 import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDeleteModal } from '../shared/components/confirm-delete-modal/confirm-delete-modal';
+import { EditTipDialog, EditTipDialogData } from '..//edit-tip-dialog/edit-tip-dialog';
 
 export interface ExtendedTipWithPlantModel extends TipWithPlantModel {
   imageUrl?: string;
@@ -25,20 +28,26 @@ export interface ExtendedCommentModel extends CommentModel {
   username?: string;
   profilePicture?: string;
 }
+
 @Component({
   selector: 'app-tip-details',
-  imports: [CommonModule, FormsModule, MatMenuModule, MatButtonModule, MatIconModule, HeaderComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatMenuModule,
+    MatButtonModule,
+    MatIconModule,
+    HeaderComponent,
+  ],
   templateUrl: './tip-details.html',
   styleUrls: ['./tip-details.scss'],
 })
-
-
 export class TipDetailsComponent {
   newComment = '';
+  commentError: string | null = null;
+  readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
-
-
 
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
@@ -50,40 +59,41 @@ export class TipDetailsComponent {
     private readonly imageService: ImageService,
     private readonly tipService: TipService,
     private readonly commentService: CommentService,
-    public readonly authService: AuthService
+    public readonly authService: AuthService,
+    private readonly dialog: MatDialog
   ) {}
-hasValue(val: unknown): boolean {
-  return val !== undefined && val !== null && val !== '';
-}
 
-ngOnInit(): void {
-  const id = this.route.snapshot.paramMap.get('id');
-
-  if (!id) {
-    return;
+  hasValue(val: unknown): boolean {
+    return val !== undefined && val !== null && val !== '';
   }
 
-  this.tipService.getById(id).subscribe({
-    next: (tip) => {
-      this.tip = this.buildExtendedTip(tip);
-      this.loadImageForTip();
-    },
-    error: (err) => {
-      console.error('Eroare la încărcarea tip-ului:', err);
-    },
-  });
-}
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (!id) {
+      return;
+    }
 
-private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
+    this.tipService.getById(id).subscribe({
+      next: (tip) => {
+        this.tip = this.buildExtendedTip(tip);
+        this.loadImageForTip();
+      },
+      error: (err) => {
+        console.error('Eroare la încărcarea tip-ului:', err);
+      },
+    });
+  }
+
+  private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
     return {
       ...tip,
       imageUrl: this.placeholderImage,
       username: tip.user?.username ?? 'Anonymous',
-      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture ?? (tip.user as any)?.picture),
+      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture),
       comments: (tip.comments ?? []).map((comment) => ({
         ...comment,
         username: comment.user?.username ?? 'Anonymous',
-        profilePicture: this.resolveProfilePicture(comment.user?.profilePicture ?? (comment.user as any)?.picture),
+        profilePicture: this.resolveProfilePicture(comment.user?.profilePicture),
       })),
     };
   }
@@ -119,9 +129,6 @@ private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
     }
 
     if (typeof profilePicture === 'object') {
-      if ('picture' in (profilePicture as any)) {
-        return this.resolveProfilePicture((profilePicture as any).picture);
-      }
       if ('profilePicture' in (profilePicture as any)) {
         return this.resolveProfilePicture((profilePicture as any).profilePicture);
       }
@@ -151,60 +158,127 @@ private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
     return '/profile-pictures/1.png';
   }
 
+  addComment(): void {
+    const text = this.newComment.trim();
+    if (!text || !this.tip?.id) {
+      return;
+    }
+
+    const userId = this.authService.getUserId();
+    if (!userId) {
+      return;
+    }
+
+    const newComment: CommentCreateModel = {
+      idUser: userId,
+      idTip: this.tip.id,
+      description: text,
+      date: new Date().toISOString().split('T')[0],
+    };
+
+    this.commentService.createComment(newComment).subscribe({
+      next: (savedComment) => {
+        const enrichedComment: ExtendedCommentModel = {
+          ...savedComment,
+          username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
+          profilePicture: this.authService.getProfilePicture() || '/profile-pictures/1.png',
+        };
+
+        this.tip!.comments = [...this.tip!.comments, enrichedComment];
+        this.newComment = '';
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Eroare la adăugarea comentariului', err);
+      },
+    });
+  }
+
   editTip(): void {
-  // TODO: navigare către pagina de edit
-}
+    if (!this.tip) {
+      return;
+    }
 
-deleteTip(): void {
-  if (!this.tip?.id) {
-    return;
+    const dialogRef = this.dialog.open<EditTipDialog, EditTipDialogData, boolean>(EditTipDialog, {
+      width: '600px',
+      data: { tip: this.tip }
+    });
+
+    dialogRef.afterClosed().subscribe((updated) => {
+      if (updated) {
+        this.reloadTip();
+      }
+    });
   }
 
-  this.tipService.deleteTip(this.tip.id).subscribe({
-    next: () => {
-      console.log('Tip șters cu succes');
-      this.router.navigate(['/tips']);
-    },
+  openDeleteTipDialog(): void {
+  const dialogRef = this.dialog.open(ConfirmDeleteModal, {
+    width: '400px',
+    data: { type: 'tip' }
+  });
+
+  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+    if (confirmed) {
+      this.deleteTip();
+    }
   });
 }
 
-addComment(): void {
-  const text = this.newComment.trim();
-  if (!text || !this.tip?.id) {
-    return;
+  deleteTip(): void {
+    if (!this.tip?.id) {
+      return;
+    }
+
+    this.tipService.deleteTip(this.tip.id).subscribe({
+      next: () => {
+        this.router.navigate(['/tips']); // ← ajustează ruta la lista ta reală de tips
+      },
+      error: (err) => {
+        console.error('Eroare la ștergerea tip-ului:', err);
+      },
+    });
   }
 
-  const userId = this.authService.getUserId();
-  if (!userId) {
-    return;
-  }
+ openDeleteCommentDialog(comment: CommentModel): void {
+  const dialogRef = this.dialog.open(ConfirmDeleteModal, {
+    width: '400px',
+    data: { type: 'comment' }
+  });
 
-  const newComment: CommentCreateModel = {
-    idUser: userId,
-    idTip: this.tip.id,
-    description: text,
-    date: new Date().toISOString().split('T')[0],
-  };
-
-  this.commentService.createComment(newComment).subscribe({
-    next: (savedComment) => {
-      const enrichedComment: ExtendedCommentModel = {
-        ...savedComment,
-        username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
-        profilePicture: this.authService.getProfilePicture() || '/profile-pictures/1.png',
-      };
-
-      this.tip!.comments = [...this.tip!.comments, enrichedComment];
-      this.newComment = '';
-      this.cdr.detectChanges();
-    },
-    error: (err) => {
-      console.error('Eroare la adăugarea comentariului', err);
-    },
+  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+    if (confirmed) {
+      this.deleteComment(comment);
+    }
   });
 }
 
-toggleDetails(): void {
-  this.isExpanded = !this.isExpanded;
-}
+  deleteComment(comment: CommentModel): void {
+    this.commentService.deleteComment(comment.id).subscribe({
+      next: () => {
+        this.reloadTip();
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
+  toggleDetails(): void {
+    this.isExpanded = !this.isExpanded;
+  }
+
+  private reloadTip(): void {
+    if (!this.tip?.id) {
+      return;
+    }
+
+    this.tipService.getById(this.tip.id).subscribe({
+      next: (tip) => {
+        this.tip = this.buildExtendedTip(tip);
+        this.loadImageForTip();
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Eroare la reîncărcarea tip-ului:', err),
+    });
+  }
 }

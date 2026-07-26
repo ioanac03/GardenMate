@@ -3,14 +3,21 @@
 
   <main class="main">
     <div class="tip-card">
-      
       <!-- HEADER TIP (Avatar + Username + Menu) -->
       <div class="tip-head">
-        <span class="user-avatar-sm" [style.backgroundImage]="'url(' + (tip.profilePicture || '/profile-pictures/1.png') + ')'">
+        <span
+          class="user-avatar-sm"
+          [style.backgroundImage]="'url(' + (tip.profilePicture || '/profile-pictures/1.png') + ')'"
+        >
         </span>
         <span class="tip-username">{{ tip.username }}</span>
 
-        <button class="dots-btn" [matMenuTriggerFor]="menu" aria-label="Opțiuni" *ngIf="tip.idUser === authService.getUserId()">
+        <button
+          class="dots-btn"
+          [matMenuTriggerFor]="menu"
+          aria-label="Opțiuni"
+          *ngIf="tip.idUser === authService.getUserId()"
+        >
           <mat-icon>more_vert</mat-icon>
         </button>
         <mat-menu #menu="matMenu">
@@ -18,7 +25,7 @@
             <mat-icon>edit</mat-icon>
             <span>Edit</span>
           </button>
-          <button mat-menu-item (click)="deleteTip()">
+          <button mat-menu-item (click)="openDeleteTipDialog()">
             <mat-icon>delete</mat-icon>
             <span>Delete</span>
           </button>
@@ -35,10 +42,24 @@
           <span class="dot" *ngIf="hasValue(tip.category) && hasValue(tip.season)">·</span>
 
           <span class="tip-season" *ngIf="hasValue(tip.season)">{{ tip.season }}</span>
-          <span class="dot" *ngIf="(hasValue(tip.category) || hasValue(tip.season)) && tip.date">·</span>
+          <span class="dot" *ngIf="(hasValue(tip.category) || hasValue(tip.season)) && tip.date"
+            >·</span
+          >
 
           <span class="tip-date" *ngIf="tip.date">{{ tip.date }}</span>
         </div>
+      </div>
+
+      <!-- DETAILS TOGGLE BUTTON -->
+      <div
+        class="details-toggle-btn"
+        (click)="toggleDetails()"
+        *ngIf="tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes"
+      >
+        <span>{{ isExpanded ? 'Hide' : 'See more' }}</span>
+        <mat-icon class="arrow-icon">
+          {{ isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+        </mat-icon>
       </div>
 
       <!-- PLANT SECTION -->
@@ -49,16 +70,24 @@
         </h3>
 
         <div class="plant-facts">
-          <span class="fact" *ngIf="hasValue(tip.plant.plantType)">{{ tip.plant.plantType }}</span>
+          <span class="fact" *ngIf="hasValue(tip.plant.plantType)">
+            {{ tip.plant.plantType }}
+          </span>
           <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)">·</span>
 
-          <span class="fact" *ngIf="hasValue(tip.plant.soilType)">Sol {{ tip.plant.soilType }}</span>
+          <span class="fact" *ngIf="hasValue(tip.plant.soilType)">
+            Sol {{ tip.plant.soilType }}
+          </span>
           <span class="dot" *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)">·</span>
 
-          <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">{{ tip.plant.waterFrequency }}</span>
+          <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">
+            {{ tip.plant.waterFrequency }}
+          </span>
           <span class="dot" *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)">·</span>
 
-          <span class="fact" *ngIf="hasValue(tip.plant.location)">{{ tip.plant.location }}</span>
+          <span class="fact" *ngIf="hasValue(tip.plant.location)">
+            {{ tip.plant.location }}
+          </span>
           <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)">·</span>
 
           <span
@@ -71,20 +100,11 @@
         </div>
       </div>
 
-      <!-- DETAILS TOGGLE BUTTON -->
-      <div
-        class="details-toggle-btn"
-        (click)="toggleDetails()"
-        *ngIf="tip.tools || tip.bestTiming || tip.commonMistakes"
-      >
-        <span>{{ isExpanded ? 'Hide' : 'See more' }}</span>
-        <mat-icon class="arrow-icon">
-          {{ isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
-        </mat-icon>
-      </div>
-
       <!-- EXTRA DETAILS SECTION -->
-      <div class="extra-details" *ngIf="isExpanded && (tip.tools || tip.bestTiming || tip.commonMistakes)">
+      <div
+        class="extra-details"
+        *ngIf="isExpanded && (tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes)"
+      >
         <div class="detail-row" *ngIf="tip.tools">
           <mat-icon class="detail-icon">construction</mat-icon>
           <div class="detail-text">
@@ -113,7 +133,12 @@
       <!-- IMAGE SECTION -->
       <div
         class="tip-image"
-        [style.backgroundImage]="'url(' + (tip.imageUrl || 'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&auto=format&fit=crop&q=60') + ')'"
+        [style.backgroundImage]="
+          'url(' +
+          (tip.imageUrl ||
+            'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=600&auto=format&fit=crop&q=60') +
+          ')'
+        "
       ></div>
 
       <!-- COMMENTS SECTION -->
@@ -121,12 +146,32 @@
         <h3 class="comment-title">Comment Section</h3>
 
         <div class="comment" *ngFor="let comment of tip.comments">
-          <span class="user-avatar-sm" [style.backgroundImage]="'url(' + (comment.profilePicture || '/profile-pictures/1.png') + ')'">
+          <span
+            class="user-avatar-sm"
+            [style.backgroundImage]="
+              'url(' + (comment.profilePicture || '/profile-pictures/1.png') + ')'
+            "
+          >
           </span>
           <div class="comment-body">
             <span class="comment-user">{{ comment.username }}</span>
             <span class="comment-text">{{ comment.description }}</span>
           </div>
+          <button
+            class="comment-menu-btn"
+            mat-icon-button
+            [matMenuTriggerFor]="commentMenu"
+            *ngIf="comment.user && comment.user.id === authService.getUserId()"
+            aria-label="Comment options"
+          >
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #commentMenu="matMenu">
+            <button mat-menu-item (click)="openDeleteCommentDialog(comment)">
+              <mat-icon color="warn">delete</mat-icon>
+              <span>Delete comment</span>
+            </button>
+          </mat-menu>
         </div>
 
         <div class="add-comment">
@@ -136,12 +181,15 @@
             [(ngModel)]="newComment"
             (keyup.enter)="addComment()"
           />
+        <div *ngIf="commentError" class="comment-error-message" style="color: #f44336; font-size: 13px; margin-top: 4px;">
+            {{ commentError }}
+        </div>
+
           <button class="send-btn" (click)="addComment()" aria-label="Trimite">
             <mat-icon>send</mat-icon>
           </button>
         </div>
       </div>
-
     </div>
   </main>
 </div>

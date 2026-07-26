@@ -12,6 +12,13 @@ $bg: #f1f3ec;
 $card: #ffffff;
 $ink: #2f3a2c;
 
+.brand-garden {
+  color: $ink
+}
+
+.brand-mate {
+  color: $rose
+}
 
 .page {
   min-height: 100vh;
@@ -293,10 +300,32 @@ $ink: #2f3a2c;
 .link-forgot {
   color: $rose-dark;
 }
-.error-banner{
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   background-color: #f8d7da;
   color: #721c24;
   padding: 10px;
   border-radius: 5px;
-  margin-top: 10px;
+  margin: 10px 0px 10px ;
+
+  .error-icon {
+    color: #721c24;
+    flex-shrink: 0;
+  }
+}
+.login-field {
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.login-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7d57;
+  margin-bottom: 6px;
 }

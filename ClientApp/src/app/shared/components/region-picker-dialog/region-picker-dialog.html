@@ -1,0 +1,19 @@
+<div class="region-box">
+  <h2 class="region-title">Choose your climate region</h2>
+  <p class="region-sub">The care calendar will be adjusted to your region.</p>
+
+  <div class="region-list">
+    <label class="region-option" *ngFor="let r of regions" [class.selected]="selected === r.value">
+      <input type="radio" name="region" [value]="r.value" [(ngModel)]="selected" />
+      <div class="region-text">
+        <span class="region-name">{{ r.label }}</span>
+        <span class="region-hint">{{ r.hint }}</span>
+      </div>
+    </label>
+  </div>
+
+  <div class="region-actions">
+    <button class="btn-cancel" (click)="cancel()">Cancel</button>
+    <button class="btn-save" (click)="confirm()">Generate PDF</button>
+  </div>
+</div>

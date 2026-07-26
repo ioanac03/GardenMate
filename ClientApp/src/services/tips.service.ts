@@ -29,10 +29,16 @@ export class TipService {
     return this.http.get<TipWithPlantModel[]>(`${this.apiUrl}/plant/${plantId}`);
   }
 
+  getByPlantName(plantName: string): Observable<TipWithPlantModel[]> {
+  return this.http.get<TipWithPlantModel[]>(
+    `${this.apiUrl}/plantname/${encodeURIComponent(plantName)}`,
+    );
+  }
+
   // GET /api/Tip/search?keyword= — flat TipModel
   searchByKeyword(keyword: string): Observable<TipWithPlantModel[]> {
     //const params = new HttpParams().set('keyword', keyword);
-    return this.http.get<TipWithPlantModel[]>(`${this.apiUrl}/search/${ keyword }`);
+    return this.http.get<TipWithPlantModel[]>(`${this.apiUrl}/search/${keyword}`);
   }
 
   // POST /api/Tip

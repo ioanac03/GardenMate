@@ -4,26 +4,28 @@
     <section class="profile-card">
       <div class="banner"></div>
       <div class="profile-body">
-      
-       <div class="avatar-row">
-        <div class="avatar-wrap">
-          <div class="avatar" [style.backgroundImage]="'url(' + profileImage + ')'"></div>
-          <button class="avatar-btn" (click)="showPicturePicker = !showPicturePicker">&#9998;</button>
+        <div class="avatar-row">
+          <div class="avatar-wrap">
+            <div class="avatar" [style.backgroundImage]="'url(' + profileImage + ')'"></div>
+            <button class="avatar-btn" (click)="showPicturePicker = !showPicturePicker">
+              &#9998;
+            </button>
+          </div>
+          <div class="garden-chip">&#127807; {{ gardenName }}</div>
         </div>
-      <div class="garden-chip">&#127807; {{ gardenName }}</div>
-    </div>
 
-<!-- picker de poze predefinite -->
-    <div class="picture-picker" *ngIf="showPicturePicker">
-       <button
-        *ngFor="let pic of availablePictures; let i = index"
-        class="pick-option"
-        [class.selected]="profileImage === pic"
-        (click)="changeProfilePicture(i)">
-        <img [src]="pic" alt="Avatar option">
-       </button>
-    </div>
-    <!--pana aici-->
+        <!-- picker de poze predefinite -->
+        <div class="picture-picker" *ngIf="showPicturePicker">
+          <button
+            *ngFor="let pic of availablePictures; let i = index"
+            class="pick-option"
+            [class.selected]="profileImage === pic"
+            (click)="changeProfilePicture(i)"
+          >
+            <img [src]="pic" alt="Avatar option" />
+          </button>
+        </div>
+
         <div class="name-block">
           <div class="name-row" *ngIf="!editName">
             <h1 class="profile-name">{{ username }}</h1>
@@ -47,7 +49,7 @@
             <p class="stat-label">Posted Tips</p>
           </div>
           <!--adaugat inapoii member since-->
-           <div class="stat" *ngIf="memberSince">
+          <div class="stat" *ngIf="memberSince">
             <p class="stat-value">{{ memberSince }}</p>
             <p class="stat-label">Member Since</p>
           </div>
@@ -64,7 +66,6 @@
       </button>
     </div>
 
-   
     <section *ngIf="activeTab === 'garden'">
       <div class="section-head">
         <div>
@@ -75,23 +76,24 @@
       </div>
 
       <div class="grid">
-       <div class="flower-card" *ngFor="let flower of flowers" [routerLink]="['/plant', flower.id]">
+        <div
+          class="flower-card"
+          *ngFor="let flower of flowers"
+          [routerLink]="['/plant', flower.id]"
+        >
           <div class="flower-image" [style.backgroundImage]="'url(' + getPlantImage(flower) + ')'">
             <button class="heart-btn">&#10084;</button>
           </div>
           <div class="flower-body">
-           
             <h3 class="flower-name">{{ flower.name }}</h3>
-       
+
             <p class="flower-latin">{{ flower.plantType }}</p>
             <div class="care-row">
-            
               <span class="care">&#128167; {{ flower.waterFrequency }}</span>
-            
+
               <span class="care">&#9728; {{ flower.location }}</span>
             </div>
             <div class="flower-foot">
-            
               <span class="date">&#128197; {{ flower.plantingDate }}</span>
             </div>
           </div>
@@ -99,7 +101,6 @@
       </div>
     </section>
 
-   
     <section *ngIf="activeTab === 'tips'">
       <div class="section-head">
         <div>
@@ -110,23 +111,18 @@
       </div>
 
       <div class="grid">
-        <article class="tip-card" *ngFor="let tip of tips">
-         
+        <article class="tip-card" *ngFor="let tip of tips" [routerLink]="['/tips', tip.id]">
           <div class="tip-image" [style.backgroundImage]="'url(' + getTipImage(tip) + ')'">
             <div class="tip-tags">
-           
               <span class="tag">#{{ tip.category }}</span>
             </div>
           </div>
           <div class="tip-body">
-         
             <h3 class="tip-title">{{ tip.title }}</h3>
-        
+
             <p class="tip-text">{{ tip.instructions }}</p>
             <div class="tip-foot">
-            
               <span class="date">&#128197; {{ tip.date }}</span>
-             
             </div>
           </div>
         </article>
@@ -134,7 +130,6 @@
     </section>
   </main>
 
- 
   <div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
     <div class="modal" (click)="$event.stopPropagation()">
       <div class="modal-head">
@@ -144,17 +139,73 @@
 
       <div class="modal-body">
         <label class="field">
-          <span class="field-label">Name</span>
-          <input class="field-input" [(ngModel)]="newFlower.name" placeholder="ex: Lavender" />
+          <span class="field-label">Name <span class="required-star">*</span></span>
+          <div class="autocomplete-wrap">
+            <input
+              class="field-input"
+              [(ngModel)]="newFlower.name"
+              #nameField="ngModel"
+              name="plantName"
+              required
+              [class.invalid]="nameField.touched && nameField.invalid"
+              (input)="onNameInput()"
+              (focus)="onNameFocus()"
+              (blur)="onNameBlur()"
+              placeholder="ex: Lavender"
+              autocomplete="off"
+            />
+
+            <ul class="suggestions-list" *ngIf="showNameSuggestions">
+              <li
+                *ngFor="let name of filteredPlantNames"
+                class="suggestion-item"
+                (mousedown)="selectPlantName(name)"
+              >
+                {{ name }}
+              </li>
+
+              <li
+                class="suggestion-item add-new"
+                *ngIf="!filteredPlantNames.includes(newFlower.name)"
+                (mousedown)="selectPlantName(newFlower.name)"
+              >
+                &#43; Use "{{ newFlower.name }}" as a new plant
+              </li>
+            </ul>
+          </div>
+          <span class="field-error" *ngIf="nameField.touched && nameField.invalid">Name is required.</span>
         </label>
 
-        <label class="field">
-          <span class="field-label">Plant Type</span>
-          <select class="field-input" [(ngModel)]="newFlower.plantType">
-            <option value="" disabled selected>Select plant type</option>
-            <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
-          </select>
-        </label>
+        <!-- PLANT TYPE (required) -->
+<label class="field">
+  <span class="field-label">Plant Type <span class="required-star">*</span></span>
+  <select
+    class="field-input"
+    [(ngModel)]="newFlower.plantType"
+    #plantTypeField="ngModel"
+    name="plantType"
+    required
+    [class.invalid]="plantTypeField.touched && plantTypeField.invalid"
+  >
+    <option value="" disabled selected>Select plant type</option>
+    <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+  </select>
+
+  <ng-container *ngIf="newFlower.plantType === 'Other'">
+    <input
+      class="field-input custom-type-input"
+      [(ngModel)]="customPlantType"
+      #customTypeField="ngModel"
+      name="customPlantType"
+      required
+      placeholder="Specify plant type"
+      [class.invalid]="customTypeField.touched && customTypeField.invalid"
+    />
+    <span class="field-error" *ngIf="customTypeField.touched && customTypeField.invalid">Please specify the plant type.</span>
+  </ng-container>
+
+  <span class="field-error" *ngIf="plantTypeField.touched && plantTypeField.invalid">Category is required.</span>
+</label>
 
         <label class="field">
           <span class="field-label">Soil type</span>
@@ -164,16 +215,35 @@
           </select>
         </label>
 
+       
         <label class="field">
-          <span class="field-label">Planting Date</span>
-          <input type="date" class="field-input" [(ngModel)]="newFlower.plantingDate" />
+          <span class="field-label">Planting Date <span class="required-star">*</span></span>
+          <input
+            type="date"
+            class="field-input"
+            [(ngModel)]="newFlower.plantingDate"
+            #dateField="ngModel"
+            name="plantingDate"
+            required
+            [max]="today"
+            [class.invalid]="dateField.touched && dateField.invalid"
+          />
+          <span class="field-error" *ngIf="dateField.touched && dateField.errors?.['required']">Planting date is required.</span>
+          <span class="field-error" *ngIf="dateField.touched && dateField.errors?.['max']">Planting date cannot be in the future.</span>
         </label>
 
+       
         <label class="field">
           <span class="field-label">Maximum Temperature (°C)</span>
-          <input type="number" class="field-input" [(ngModel)]="newFlower.tempMax" placeholder="ex: 30" />
+          <input
+            type="number"
+            class="field-input"
+            [(ngModel)]="newFlower.tempMax"
+            placeholder="ex: 30"
+          />
         </label>
 
+       
         <label class="field">
           <span class="field-label">Water Frequency</span>
           <select class="field-input" [(ngModel)]="newFlower.waterFrequency">
@@ -182,14 +252,24 @@
           </select>
         </label>
 
+        
         <label class="field">
-          <span class="field-label">Location</span>
-          <select class="field-input" [(ngModel)]="newFlower.location">
+          <span class="field-label">Location <span class="required-star">*</span></span>
+          <select
+            class="field-input"
+            [(ngModel)]="newFlower.location"
+            #locationField="ngModel"
+            name="location"
+            required
+            [class.invalid]="locationField.touched && locationField.invalid"
+          >
             <option value="" disabled selected>Select location</option>
             <option *ngFor="let loc of plantLocations" [value]="loc">{{ loc }}</option>
           </select>
+          <span class="field-error" *ngIf="locationField.touched && locationField.invalid">Location is required.</span>
         </label>
 
+        <!-- DIFFICULTY (optional) -->
         <label class="field">
           <span class="field-label">Difficulty</span>
           <select class="field-input" [(ngModel)]="newFlower.difficulty">
@@ -198,23 +278,31 @@
           </select>
         </label>
 
+        <!-- PHOTO (required) -->
         <label class="field">
-          <span class="field-label">Photo</span>
-          <div class="image-upload">
+          <span class="field-label">Photo <span class="required-star">*</span></span>
+          <div class="image-upload" [class.invalid]="formErrors['image']">
             <div
               class="image-preview"
               *ngIf="imagePreviewUrl"
-              [style.backgroundImage]="'url(' + imagePreviewUrl + ')'"></div>
+              [style.backgroundImage]="'url(' + imagePreviewUrl + ')'"
+            ></div>
             <div class="image-buttons">
               <label class="upload-btn">
                 <input type="file" accept="image/*" (change)="onFlowerImage($event)" hidden />
                 {{ imagePreviewUrl ? 'Change photo' : 'Upload photo' }}
               </label>
-              <button type="button" class="upload-btn gallery-btn" (click)="openGalleryModal()" *ngIf="userImages.length > 0">
+              <button
+                type="button"
+                class="upload-btn gallery-btn"
+                (click)="openGalleryModal()"
+                *ngIf="userImages.length > 0"
+              >
                 Choose from gallery
               </button>
             </div>
           </div>
+          <span class="field-error" *ngIf="formErrors['image']">{{ formErrors['image'] }}</span>
         </label>
       </div>
 

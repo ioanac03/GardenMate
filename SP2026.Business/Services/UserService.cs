@@ -44,8 +44,6 @@ public class UserService : IUserService
     {
         var entity = await _repository.GetByIdWithDetailsAsync(id);
 
-        // Aici ar trebui sa verific entity == null nu model, pentru ca altfel nu intra pe if
-        // Plus trebuia verificat inainte de popularea modelului
         if (entity == null)
         {
             throw new KeyNotFoundException("Entity not found");
@@ -116,13 +114,13 @@ public class UserService : IUserService
         var tips = _tipRepository.Find(t => t.User.Id == id);
         foreach (var tip in tips)
         {
-            await _tipService.Delete(tip.Id);
+            await _tipService.Delete(tip.Id, id);
         }
 
         var plants = _plantRepository.Find(p => p.User.Id == id);
         foreach (var plant in plants)
         {
-            await _plantService.Delete(plant.Id);
+            await _plantService.Delete(plant.Id, id);
         }
 
         _repository.Remove(entity);

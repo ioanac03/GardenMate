@@ -1,0 +1,46 @@
+<div class="reminder-box">
+  <div class="reminder-icon">
+    <mat-icon>water_drop</mat-icon>
+  </div>
+
+  <h2 class="reminder-title">Watering reminder</h2>
+  <p class="reminder-sub">
+    How often would you like to water <strong>{{ data.plantName }}</strong>?
+  </p>
+  <p class="last-watered" *ngIf="lastWateredText">
+    <mat-icon>schedule</mat-icon>
+      Last watered: <strong>{{ lastWateredText }}</strong>
+  </p>
+
+  <div class="preset-row">
+    <button
+      class="preset-chip"
+      *ngFor="let p of presets"
+      [class.selected]="intervalDays === p.days"
+      (click)="selectPreset(p.days)"
+    >
+      {{ p.label }}
+    </button>
+  </div>
+
+  <div class="custom-row">
+    <span class="custom-label">Every</span>
+    <input
+      type="number"
+      class="custom-input"
+      [(ngModel)]="intervalDays"
+      min="1"
+      max="365"
+    />
+    <span class="custom-label">day(s)</span>
+  </div>
+
+  <div class="reminder-actions">
+    <button class="btn-remove" *ngIf="data.currentInterval" (click)="remove()">
+      Remove reminder
+    </button>
+    <span class="spacer"></span>
+    <button class="btn-cancel" (click)="cancel()">Cancel</button>
+    <button class="btn-save" (click)="save()">Save</button>
+  </div>
+</div>

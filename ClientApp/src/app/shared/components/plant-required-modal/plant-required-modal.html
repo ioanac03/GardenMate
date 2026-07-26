@@ -1,0 +1,13 @@
+<div class="modal-backdrop" (click)="close()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-icon">
+      <img src="floareicon.ico" alt="GardenMate" />
+    </div>
+    <h2 class="modal-title">Hold on!</h2>
+    <p class="modal-text">To perform this action, you need to add a plant first.</p>
+    <div class="modal-actions">
+      <button class="btn-add" (click)="goToAddPlant()">Add a plant</button>
+      <button class="btn-cancel" (click)="close()">Cancel</button>
+    </div>
+  </div>
+</div>

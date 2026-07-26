@@ -1,6 +1,6 @@
 <div class="page">
   <app-header></app-header>
-  
+
   <svg class="vine vine-top" viewBox="0 0 400 120" fill="none">
     <path d="M0 20C60 60 120 0 180 30C240 60 300 10 400 40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
     <path d="M40 22c-6-14-24-16-30-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -25,6 +25,77 @@
       <p class="community-sub">Advice shared by fellow gardeners, straight from the community.</p>
     </section>
 
+    <section class="toolbar">
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Search tips..."
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="onSearch()"
+        />
+        <span class="search-icon" (click)="onSearch()">&#128269;</span>
+      </div>
+      <div class="toolbar-actions">
+        <button class="tool-btn ghost" (click)="toggleFilters()">
+          {{ showFilters ? 'Hide filters' : 'Filter tips' }}
+        </button>
+      </div>
+    </section>
+
+    <section class="filters" *ngIf="showFilters">
+      <div class="filters-grid">
+        <div class="filter-field">
+          <label class="filter-label">Plant Name</label>
+          <select class="filter-input" [(ngModel)]="filterPlantName" (ngModelChange)="applyFilters()">
+            <option value="">All plants</option>
+            <option *ngFor="let name of plantNames" [value]="name">{{ name }}</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label">Plant Type</label>
+          <select class="filter-input" [(ngModel)]="filterPlantType" (ngModelChange)="applyFilters()">
+            <option value="">All types</option>
+            <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label">Category</label>
+          <select class="filter-input" [(ngModel)]="filterCategory" (ngModelChange)="applyFilters()">
+            <option value="">All categories</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label">Season</label>
+          <select class="filter-input" [(ngModel)]="filterSeason" (ngModelChange)="applyFilters()">
+            <option value="">All seasons</option>
+            <option *ngFor="let s of seasons" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label">Sort by date</label>
+          <div class="radio-group">
+            <label class="radio-option" [class.selected]="sortOrder === 'newest'">
+              <input type="radio" name="commSortOrder" value="newest" [(ngModel)]="sortOrder" (ngModelChange)="applyFilters()" hidden />
+              Newest first
+            </label>
+            <label class="radio-option" [class.selected]="sortOrder === 'oldest'">
+              <input type="radio" name="commSortOrder" value="oldest" [(ngModel)]="sortOrder" (ngModelChange)="applyFilters()" hidden />
+              Oldest first
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button class="filter-btn clear" (click)="clearFilters()">Clear all</button>
+      </div>
+    </section>
+
     <section class="tips-section">
       <button
         class="tips-arrow tips-arrow-left"
@@ -35,6 +106,7 @@
       </button>
 
       <div class="posts">
+        <p class="no-results" *ngIf="pagedTips.length === 0">No tips match your filters.</p>
         <article class="post" *ngFor="let post of pagedTips" [routerLink]="['/tips', post.id]">
           <div class="post-head">
             <span class="post-avatar" [style.backgroundImage]="'url(' + (post.profilePicture || '/profile-pictures/1.png') + ')'"></span>
@@ -60,7 +132,7 @@
       </button>
     </section>
 
-    <div class="tips-pagination">
+    <div class="tips-pagination" *ngIf="totalPages > 1">
       <span
         class="page-dot"
         *ngFor="let page of [].constructor(totalPages); let i = index"

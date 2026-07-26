@@ -1,0 +1,80 @@
+$sage: #6b7d57;
+$sage-dark: #566647;
+
+.modal-box {
+  background: #f8f4e9;
+  border-radius: 18px;
+  padding: 36px 32px 28px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+}
+
+.modal-icon {
+  margin-bottom: 14px;
+
+  img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+}
+
+.modal-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2f3a2c;
+  margin: 0 0 10px;
+}
+
+.modal-text {
+  font-size: 14px;
+  color: #5a5646;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-delete {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #be210d;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #8e1407;
+  }
+}
+
+.btn-cancel {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: $sage;
+  color: #fdfefc;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: $sage-dark;
+  }
+}
+
+

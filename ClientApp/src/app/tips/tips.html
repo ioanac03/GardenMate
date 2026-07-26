@@ -9,15 +9,71 @@
           [(ngModel)]="searchTerm"
           (keyup.enter)="onSearch()"
         />
-      <span class="search-icon" (click)="onSearch()">&#128269;</span>
+        <span class="search-icon" (click)="onSearch()">&#128269;</span>
       </div>
       <div class="toolbar-actions">
         <button class="tool-btn" (click)="addTip()">Add a tip <span class="plus">+</span></button>
-        <button class="tool-btn ghost" (click)="filterTips()">Filter tips</button>
+        <button class="tool-btn ghost" (click)="toggleFilters()">
+          {{ showFilters ? 'Hide filters' : 'Filter tips' }}
+        </button>
       </div>
     </section>
 
-   <section class="premade">
+    <section class="filters" *ngIf="showFilters">
+  <div class="filters-grid">
+    <div class="filter-field">
+      <label class="filter-label">Plant Name</label>
+      <select class="filter-input" [(ngModel)]="filterPlantName" (ngModelChange)="applyFilters()">
+        <option value="">All plants</option>
+        <option *ngFor="let name of plantNames" [value]="name">{{ name }}</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label class="filter-label">Plant Type</label>
+      <select class="filter-input" [(ngModel)]="filterPlantType" (ngModelChange)="applyFilters()">
+        <option value="">All types</option>
+        <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label class="filter-label">Category</label>
+      <select class="filter-input" [(ngModel)]="filterCategory" (ngModelChange)="applyFilters()">
+        <option value="">All categories</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label class="filter-label">Season</label>
+      <select class="filter-input" [(ngModel)]="filterSeason" (ngModelChange)="applyFilters()">
+        <option value="">All seasons</option>
+        <option *ngFor="let s of seasons" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label class="filter-label">Sort by date</label>
+      <div class="radio-group">
+        <label class="radio-option" [class.selected]="sortOrder === 'newest'">
+          <input type="radio" name="sortOrder" value="newest" [(ngModel)]="sortOrder" (ngModelChange)="applyFilters()" hidden />
+          Newest first
+        </label>
+        <label class="radio-option" [class.selected]="sortOrder === 'oldest'">
+          <input type="radio" name="sortOrder" value="oldest" [(ngModel)]="sortOrder" (ngModelChange)="applyFilters()" hidden />
+          Oldest first
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-actions">
+    <button class="filter-btn clear" (click)="clearFilters()">Clear all</button>
+  </div>
+</section>
+
+    <section class="premade">
       <h2 class="section-title">Relevant Tips</h2>
       <div class="carousel-viewport">
         <div class="cards-track" [class.paused]="isPaused">
@@ -42,24 +98,26 @@
         </div>
       </div>
     </section>
-<section class="user-tips">
-  <h2 class="section-title">Community Tips</h2>
-  <div class="posts">
-    <article class="post" *ngFor="let post of userTips" [routerLink]="['/tips', post.id]">
-      <div class="post-head">
-        <span class="post-avatar" [style.backgroundImage]="'url(' + (post.profilePicture || '/profile-pictures/1.png') + ')'"></span>
-        <span class="post-user">{{ post.username }}</span>
+
+    <section class="user-tips">
+      <h2 class="section-title">Community Tips</h2>
+      <p class="no-results" *ngIf="userTips.length === 0">No tips match your filters.</p>
+      <div class="posts">
+        <article class="post" *ngFor="let post of latestTips" [routerLink]="['/tips', post.id]">
+          <div class="post-head">
+            <span class="post-avatar" [style.backgroundImage]="'url(' + (post.profilePicture || '/profile-pictures/1.png') + ')'"></span>
+            <span class="post-user">{{ post.username }}</span>
+          </div>
+          <div
+            class="post-image"
+            [style.backgroundImage]="'url(' + post.imageUrl + ')'"
+          ></div>
+          <div class="post-body">
+            <h3 class="post-title">{{ post.title }}</h3>
+            <span class="post-category">{{ post.category }}</span>
+          </div>
+        </article>
       </div>
-      <div
-        class="post-image"
-        [style.backgroundImage]="'url(' + post.imageUrl + ')'"
-      ></div>
-      <div class="post-body">
-        <h3 class="post-title">{{ post.title }}</h3>
-        <span class="post-category">{{ post.category }}</span>
-      </div>
-    </article>
-  </div>
-</section>
+    </section>
   </main>
 </div>

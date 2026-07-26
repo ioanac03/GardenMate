@@ -13,6 +13,8 @@ namespace SP2026.Infrastructure.Repositories.Interfaces
 
         Task<TipEntity> GetByIdAllThePlantAsync(Guid id);
 
+        Task<List<TipEntity>?> GetByPlantNameAsync(string plantName);
+
         Task<List<TipEntity>> SearchByKeywordAsync(string keyword);
     }
 }

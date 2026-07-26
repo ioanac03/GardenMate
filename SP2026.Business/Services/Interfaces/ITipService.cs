@@ -12,13 +12,15 @@ namespace SP2026.Business.Services.Interfaces
 
         Task<List<TipWithPlantModel>> GetByPlantId(Guid plantId);
 
+        Task<List<TipWithPlantModel>> GetByPlantName(string plantName);
+
         Task<List<TipWithPlantModel>> SearchByKeyword(string keyword);
 
         Task Create(TipCreateModel model);
 
-        Task Update(Guid id, TipCreateModel model);
+        Task Update(Guid id, TipCreateModel model, Guid userId);
 
-        Task Delete(Guid id);
+        Task Delete(Guid id, Guid userId);
 
     }
 }
