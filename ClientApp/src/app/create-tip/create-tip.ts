@@ -178,8 +178,9 @@ onSubmit(): void {
   if (this.tipForm.invalid) {
     this.tipForm.markAllAsTouched();
     console.error('Form is invalid.');
-    this.errorMessage = 'Completează toate câmpurile obligatorii.';
+    this.errorMessage = 'Please complete all required fields.';
     this.cdr.markForCheck();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
 
@@ -221,7 +222,7 @@ onSubmit(): void {
     },
     error: (err) => {
       console.error('Error creating tip:', err);
-      this.errorMessage = 'A apărut o eroare la salvarea sfatului. Încearcă din nou.';
+      this.errorMessage = 'Please try again.';
       this.cdr.markForCheck();
     },
   });

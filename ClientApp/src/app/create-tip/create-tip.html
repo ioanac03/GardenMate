@@ -13,14 +13,14 @@
         <p>
           Share your gardening experience with the community.
         </p>
+        <div class="error-message" *ngIf="errorMessage" #errorRef>
+            <mat-icon class="error-icon">error_outline</mat-icon>
+            <span>{{ errorMessage }}</span>
+        </div>
+
 
         <form [formGroup]="tipForm" (ngSubmit)="onSubmit()">
-          @if (errorMessage) {
-            <div class="error-banner">
-              {{ errorMessage }}
-            </div>
-          }
-
+        
           <div class="field">
             <mat-form-field appearance="outline" class="form-field">
             <mat-label>Title</mat-label>
@@ -38,6 +38,7 @@
           <mat-label>Category</mat-label>
             <mat-select formControlName="category">
               <mat-option value="Watering">Watering</mat-option>
+              <mat-option value="Pruning">Pruning</mat-option>
               <mat-option value="Fertilizing">Fertilizing</mat-option>
               <mat-option value="Repotting">Repotting</mat-option>
               <mat-option value="PestControl">PestControl</mat-option>
@@ -196,8 +197,10 @@
   </mat-error>
   </mat-form-field>
 </div>
+          
 
           <div class="actions">
+            
             <button type="reset" class="cancel-btn">
               Cancel
             </button>

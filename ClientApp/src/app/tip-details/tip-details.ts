@@ -27,6 +27,7 @@ export interface ExtendedTipWithPlantModel extends TipWithPlantModel {
 export interface ExtendedCommentModel extends CommentModel {
   username?: string;
   profilePicture?: string;
+  isOwn?: boolean;
 }
 
 @Component({
@@ -46,7 +47,7 @@ export class TipDetailsComponent {
   newComment = '';
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
-
+  isOwnTip = false;
 
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
@@ -83,20 +84,27 @@ export class TipDetailsComponent {
     });
   }
 
-  private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
-    return {
-      ...tip,
-      imageUrl: this.placeholderImage,
-      username: tip.user?.username ?? 'Anonymous',
-      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture),
-      comments: (tip.comments ?? []).map((comment) => ({
-        ...comment,
-        username: comment.user?.username ?? 'Anonymous',
-        profilePicture: this.resolveProfilePicture(comment.user?.profilePicture),
-      })),
-    };
-  }
+private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
+  const currentUserId = this.authService.getUserId();
+  this.isOwnTip = tip.idUser === currentUserId;
 
+  const sortedComments = [...(tip.comments ?? [])].sort(
+    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+  );
+
+  return {
+    ...tip,
+    imageUrl: this.placeholderImage,
+    username: tip.user?.username ?? 'Anonymous',
+    profilePicture: this.resolveProfilePicture(tip.user?.profilePicture),
+    comments: sortedComments.map((comment) => ({
+      ...comment,
+      username: comment.user?.username ?? 'Anonymous',
+      profilePicture: this.resolveProfilePicture(comment.user?.profilePicture),
+      isOwn: !!currentUserId && comment.idUser === currentUserId,
+    })),
+  };
+}
   private loadImageForTip(): void {
     if (!this.tip) {
       return;
@@ -176,21 +184,22 @@ export class TipDetailsComponent {
     };
 
     this.commentService.createComment(newComment).subscribe({
-      next: (savedComment) => {
-        const enrichedComment: ExtendedCommentModel = {
-          ...savedComment,
-          username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
-          profilePicture: this.authService.getProfilePicture() || '/profile-pictures/1.png',
-        };
+  next: (savedComment) => {
+    const enrichedComment: ExtendedCommentModel = {
+      ...savedComment,
+      username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
+      profilePicture: this.authService.getProfilePicture() || '/profile-pictures/1.png',
+      isOwn: true,
+    };
 
-        this.tip!.comments = [...this.tip!.comments, enrichedComment];
-        this.newComment = '';
-        this.cdr.detectChanges();
-      },
-      error: (err) => {
-        console.error('Eroare la adăugarea comentariului', err);
-      },
-    });
+    this.tip!.comments = [...this.tip!.comments, enrichedComment];
+    this.newComment = '';
+    this.cdr.detectChanges();
+  },
+  error: (err) => {
+    console.error('Eroare la adăugarea comentariului', err);
+  },
+});
   }
 
   editTip(): void {
