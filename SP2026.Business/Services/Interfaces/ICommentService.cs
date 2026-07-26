@@ -13,9 +13,9 @@ namespace SP2026.Business.Services.Interfaces
 
         Task Create(CommentCreateModel model);
 
-        Task Update(Guid commentId, CommentCreateModel model);
+        Task Update(Guid commentId, CommentCreateModel model, Guid userId);
 
-        Task Delete(Guid id);
+        Task Delete(Guid id, Guid userId);
 
     }
 }

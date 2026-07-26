@@ -108,6 +108,10 @@ namespace SP2026.Business.Services
             {
                 throw new KeyNotFoundException("User not found");
             }
+            if (entity.User.Id != userId)
+            {
+                throw new UnauthorizedAccessException("You are not allowed to modify this image.");
+            }
             entity.FilePath = model.FilePath;
             entity.ContentType = model.ContentType;
             entity.FileName = model.FileName;
@@ -116,12 +120,17 @@ namespace SP2026.Business.Services
         }
 
         //DELETE
-        public async Task Delete(Guid id)
+        public async Task Delete(Guid id, Guid userId)
         {
-            var entity = await _imageRepository.GetByIdAsync(id);
+            var entity = await _imageRepository.GetByIdWithDetailsAsync(id);
             if (entity == null)
             {
                 throw new KeyNotFoundException("Entity was not found");
+            }
+
+            if (entity.User.Id != userId)
+            {
+                throw new UnauthorizedAccessException("You are not allowed to delete this image.");
             }
 
             string wwwRootPath = _webHostEnvironment.WebRootPath;

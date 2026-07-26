@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models;
 using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
+using System.Security.Claims;
 
 namespace SP2026.WebApi.Controllers
 {
@@ -60,8 +61,8 @@ namespace SP2026.WebApi.Controllers
         [HttpDelete("{imageId}")]
         public async Task<IActionResult> Delete(Guid imageId)
         {
-
-            await _imageService.Delete(imageId);
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            await _imageService.Delete(imageId, userId);
             return NoContent();
 
         }

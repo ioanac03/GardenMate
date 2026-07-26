@@ -239,7 +239,7 @@ public class TipService : ITipService
 
         if (entity.User.Id != userId)
         {
-            throw new UnauthorizedAccessException("You are not allowed to modify this plant.");
+            throw new UnauthorizedAccessException("You are not allowed to modify this tip.");
         }
 
         entity.Title = model.Title;
@@ -266,7 +266,7 @@ public class TipService : ITipService
 
         if (entity.User.Id != userId)
         {
-            throw new UnauthorizedAccessException("You are not allowed to modify this plant.");
+            throw new UnauthorizedAccessException("You are not allowed to delete this tip.");
         }
 
         var comments = _commentRepository.Find(c => c.Tip.Id == id).ToList();
