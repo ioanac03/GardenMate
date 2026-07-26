@@ -1,0 +1,213 @@
+@use './../community/community' as *; 
+// dacă nu ai un fișier partajat cu variabilele, înlocuiește linia de mai sus cu blocul de variabile de mai jos:
+
+$sage: #6b7d57;
+$sage-dark: #566647;
+$rose: #a5757c;
+$rose-dark: #8a5a62;
+$bg: #f1f3ec;
+$card: #ffffff;
+$ink: #2f3a2c;
+
+:host {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #3a4038;
+}
+
+.page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: $bg;
+}
+
+.vine {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 90px;
+  color: rgba(107, 125, 87, 0.28);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leaf-deco {
+  position: absolute;
+  color: rgba(107, 125, 87, 0.16);
+  pointer-events: none;
+  z-index: 1;
+}
+.leaf-1 { top: 12%; right: 3%; width: 90px; height: 108px; transform: rotate(22deg); }
+.leaf-2 { bottom: 6%; left: 2%; width: 110px; height: 132px; transform: rotate(-16deg); }
+.leaf-3 { bottom: 18%; right: 5%; width: 70px; height: 84px; transform: rotate(30deg); color: rgba(165, 117, 124, 0.14); }
+
+.main {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.community-head {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.community-title {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: $ink;
+  margin: 0 0 8px;
+}
+.community-sub {
+  font-size: 15px;
+  color: #6a705f;
+  margin: 0;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  border-radius: 5px;
+
+  .error-icon { color: #721c24; flex-shrink: 0; }
+}
+
+.loading-state {
+  text-align: center;
+  color: #6a705f;
+  padding: 40px 0;
+}
+
+// ============================================
+// Stat cards
+// ============================================
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.stat-card {
+  background: $card;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+
+  &:hover { transform: translateY(-3px); }
+
+  .stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    mat-icon { font-size: 26px; width: 26px; height: 26px; }
+  }
+
+  &.sage .stat-icon { background: rgba(107, 125, 87, 0.14); color: $sage-dark; }
+  &.rose .stat-icon { background: rgba(165, 117, 124, 0.14); color: $rose-dark; }
+  &.ink .stat-icon  { background: rgba(47, 58, 44, 0.10); color: $ink; }
+
+  .stat-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: $ink;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: #6a705f;
+    margin-top: 4px;
+  }
+}
+
+// ============================================
+// Bar chart
+// ============================================
+.chart-card {
+  background: $card;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.chart-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: $ink;
+  margin: 0 0 20px;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 36px;
+  align-items: center;
+  gap: 14px;
+}
+
+.bar-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #4a5044;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  height: 14px;
+  background: #eef0e9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, $sage, $rose);
+  border-radius: 8px;
+  transition: width 0.4s ease;
+}
+
+.bar-value {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: $ink;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 100px 1fr 30px; }
+}

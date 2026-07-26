@@ -39,6 +39,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
   isAuthenticated = true;
   username = 'Username';
   protected readonly authService = inject(AuthService);
+  selectedFile: File | null = null;
+  previewUrl: string | null = null;
+  photoErrorMessage = '';
+
+  private readonly maxFileSizeBytes = 5 * 1024 * 1024; // 5MB
+  private readonly allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+
   constructor(private router: Router,
               private cdr: ChangeDetectorRef,
               private dialog: MatDialog,
@@ -127,6 +134,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.stopAutoSlide();
+    this.clearPreview();
   }
   
  
@@ -171,7 +179,7 @@ private loadImages(): void {
 
       const lastThree = [...images]
         .sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime())
-        .slice(0, 3);
+        .slice(0, 5);
 
       if (lastThree.length === 0) {
         this.photos = [];
@@ -207,16 +215,54 @@ private loadImages(): void {
     },
   });
 }
-  onAddPhoto(event: Event): void {
+onFileSelected(event: Event): void {
   const input = event.target as HTMLInputElement;
   if (!input.files || input.files.length === 0) return;
 
   const file = input.files[0];
-  input.value = ''; // reset, ca userul sa poata reselecta acelasi fisier ulterior daca anuleaza
+  input.value = '';
+
+  this.photoErrorMessage = '';
+
+  if (!this.allowedTypes.includes(file.type)) {
+    this.photoErrorMessage = 'Looks like this file isn’t supported. Please upload a JPG or PNG image.';
+    return;
+  }
+
+  if (file.size > this.maxFileSizeBytes) {
+    this.photoErrorMessage = 'This image is a bit too large. Please choose one under 5 MB.';
+    return;
+  }
+
+  this.clearPreview();
+  this.selectedFile = file;
+  this.previewUrl = URL.createObjectURL(file);
+}
+
+removePhoto(): void {
+  this.clearPreview();
+}
+
+replacePhoto(fileInput: HTMLInputElement): void {
+  this.clearPreview();
+  fileInput.click();
+}
+
+private clearPreview(): void {
+  if (this.previewUrl) {
+    URL.revokeObjectURL(this.previewUrl);
+  }
+  this.selectedFile = null;
+  this.previewUrl = null;
+  this.photoErrorMessage = '';
+}
+
+onSubmitPhoto(): void {
+  if (!this.selectedFile) return;
 
   const userId = this.authService.getUserId();
   if (!userId) {
-    console.error('Trebuie să fii autentificat pentru a adăuga o poză');
+    this.photoErrorMessage = 'You must be logged in to add a photo.';
     return;
   }
 
@@ -226,22 +272,27 @@ private loadImages(): void {
   });
 
   dialogRef.afterClosed().subscribe((plantId: string | undefined) => {
-    if (!plantId) return; // userul a anulat modalul
+    if (!plantId) return;
 
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append('file', this.selectedFile!);
     formData.append('userId', userId);
     formData.append('plantId', plantId);
 
     this.imageService.createImage(formData).subscribe({
       next: (savedImage) => {
-        console.log('Imagine salvată cu succes', savedImage);
+        console.log('Image saved successfully', savedImage);
         this.loadImages();
+        this.clearPreview();
       },
       error: (err) => {
-        console.error('Eroare la adăugarea pozei', err);
+        console.error('Error adding photo', err);
+        this.photoErrorMessage = 'Something went wrong while uploading the photo.';
       },
     });
   });
+}
+cancelPhotoError(): void {
+  this.photoErrorMessage = '';
 }
 }

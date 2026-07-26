@@ -102,6 +102,7 @@ $ink: #2f3a2c;
   font-size: 18px;
 }
 
+
 .section-title {
   font-family: 'Fraunces', serif;
   font-size: 26px;
@@ -211,6 +212,7 @@ $ink: #2f3a2c;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 28px;
+
 }
 
 .post {
@@ -218,6 +220,10 @@ $ink: #2f3a2c;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  &:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+  }
 }
 
 .post-head {
