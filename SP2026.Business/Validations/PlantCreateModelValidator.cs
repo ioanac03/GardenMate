@@ -12,6 +12,8 @@ namespace SP2026.Business.Validations
         {
             RuleFor(plant => plant.Name)
                 .NotEmpty().WithMessage("Name is required.")
+                .Matches(@"^[a-zA-Z0-9_ -]+$")
+                .WithMessage("Plants can only contain letters, numbers, spaces, underscore and dash.")
                 .MaximumLength(50).WithMessage("Name cannot exceed 50 characters.");
             RuleFor(plant => plant.TempMax)
                 .LessThan(50).WithMessage("Temp Max must be less than 50.");

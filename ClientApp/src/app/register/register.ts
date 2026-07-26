@@ -34,6 +34,7 @@ export class Register {
     '/profile-pictures/5.png',
   ];
   selectedProfilePicture: string | null = null;
+  private readonly pictureEnumNames = ['Poza1', 'Poza2', 'Poza3', 'Poza4', 'Poza5'];
 
   constructor(
     private router: Router,
@@ -116,11 +117,15 @@ export class Register {
 
     this.isLoading = true;
 
+    // In backend va ajunge "Poza4" nu calea de la poza4, altfel da eroare
+    const pictureIndex = this.profilePictures.indexOf(this.selectedProfilePicture!);
+    const pictureEnumValue = this.pictureEnumNames[pictureIndex];   
+
     const registerData: RegisterRequestModel = {
       email: this.email,
       username: this.username,
       password: this.password,
-      profilePicture: this.selectedProfilePicture as ProfilePictures,
+      profilePicture: pictureEnumValue as ProfilePictures,
       confirmPassword: this.confirmPassword
     };
 

@@ -16,9 +16,9 @@ namespace SP2026.Business.Validations
                 .MaximumLength(100).WithMessage("Title cannot exceed 100 characters.")
                 .Matches(AllowedCharactersRegex).WithMessage("Title contains forbidden characters.");
             RuleFor(x => x.Category)
-                .NotEmpty().WithMessage("Category is required.");
+                .IsInEnum().WithMessage("Category is required.");
             RuleFor(x => x.Season)
-                .NotEmpty().WithMessage("Season is required.");
+                .IsInEnum().WithMessage("Season is required.");
             RuleFor(x => x.Instructions)
                 .NotEmpty().WithMessage("Instructions are required.")
                 .MaximumLength(1000).WithMessage("Instructions cannot exceed 1000 characters.")
