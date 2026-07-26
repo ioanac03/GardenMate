@@ -36,7 +36,7 @@ export class WateringReminderService {
     const existing = configs[plantId];
     configs[plantId] = {
       intervalDays,
-      //lastWatered: existing?.lastWatered ?? new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(), -> ca sa verificam ca merge
+     // lastWatered: existing?.lastWatered ?? new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(), //-> ca sa verificam ca merge
       lastWatered: existing?.lastWatered ?? new Date().toISOString(),
     };
     this.saveConfigs(configs);

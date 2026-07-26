@@ -70,7 +70,7 @@ export class TipsComponent implements OnInit {
   plantNames : string[] = [];
   sortOrder: 'newest' | 'oldest' = 'newest';
 
-  categories = ['Watering', 'Pruning', 'Fertilizing', 'Planting', 'Harvesting', ,'Repotting','PestControl', 'GeneralCare'];
+  categories = ['Watering', 'Pruning', 'Fertilizing', 'Planting', 'Harvesting' ,'Repotting','PestControl', 'GeneralCare'];
   seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
   plantTypes = ['Succulent', 'Cactus', 'Flower', 'Vegetable', 'Herb', 'Tree', 'Shrub', 'Fern', 'Vine', 'Other'];
 
@@ -230,13 +230,16 @@ export class TipsComponent implements OnInit {
  applyFilters(): void {
   // daca filtrul de plant name e activ, ia din backend
   if (this.filterPlantName) {
+    console.log('FILTER plant name:', this.filterPlantName); //verif
     this.tipsService.getByPlantName(this.filterPlantName).subscribe({
       next: (tips) => {
+        console.log('FILTER got tips:', tips); //verif
         this.enrichAndSetTips(tips);
         // aplica restul filtrelor local pe rezultatul de la backend
         this.applyLocalFilters();
       },
-      error: () => {
+      error: (e) => {
+         console.log('FILTER error:', e); //verif
         this.userTips = [];
         this.cdr.detectChanges();
       }
