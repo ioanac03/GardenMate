@@ -1,0 +1,18 @@
+<div class="toast-stack">
+  <div class="water-toast" *ngFor="let r of reminders">
+    <mat-icon class="toast-icon">water_drop</mat-icon>
+    <div class="toast-body">
+      <span class="toast-title">Time to water {{ r.plantName }}! 🌱</span>
+      <span class="toast-sub" *ngIf="r.daysOverdue > 0">
+        {{ r.daysOverdue }} day{{ r.daysOverdue > 1 ? 's' : '' }} overdue
+      </span>
+      <span class="toast-sub" *ngIf="r.daysOverdue === 0">Due today</span>
+    </div>
+    <div class="toast-actions">
+      <button class="toast-btn done" (click)="watered(r)">Watered!</button>
+      <button class="toast-btn close" (click)="dismiss(r)" aria-label="Dismiss">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

@@ -11,7 +11,8 @@ import { SelectPlantDialogComponent } from '../shared/components/select-plant-di
 import { ImageService } from '../../services/images.service';
 import { UsersService } from '../../services/users.service';
 import { ImageModel } from '../../models';
-import { forkJoin } from 'rxjs';
+import { PlantService } from '../../services/plants.service';
+import { PlantRequiredModal } from '../shared/components/plant-required-modal/plant-required-modal';
 
 
 
@@ -38,14 +39,22 @@ export class DashboardComponent implements OnInit, OnDestroy {
   isAuthenticated = true;
   username = 'Username';
   protected readonly authService = inject(AuthService);
-  constructor(private router: Router,private cdr: ChangeDetectorRef,private dialog: MatDialog,private imageService: ImageService,private userService: UsersService) {}
+  constructor(private router: Router,
+              private cdr: ChangeDetectorRef,
+              private dialog: MatDialog,
+              private imageService: ImageService,
+              private userService: UsersService,
+              private plantService: PlantService
+            ) {}
 
   // ca sa poti face upload direct de pe cardul 'Upload'
   @ViewChild('photoInput') photoInputRef!: ElementRef<HTMLInputElement>;
 
-  onCardClick(action: ActionCard): void {
+ onCardClick(action: ActionCard): void {
   if (action.title === 'Add a photo') {
-    this.photoInputRef.nativeElement.click();
+    this.checkPlantsAndExecute(() => {
+      this.photoInputRef.nativeElement.click();
+    });
     return;
   }
 
@@ -78,7 +87,23 @@ export class DashboardComponent implements OnInit, OnDestroy {
   currentIndex = 0;
   private intervalId?: ReturnType<typeof setInterval>;
 
-
+  private checkPlantsAndExecute(action: () => void): void {
+  const userId = this.authService.getUserId();
+  
+  this.plantService.getAllPlants().subscribe({
+    next: (plants) => {
+      const userPlants = plants.filter((p: any) => p.idUser === userId);
+      if (userPlants.length > 0) {
+        action();
+      } else {
+        this.dialog.open(PlantRequiredModal, { width: '400px' });
+      }
+    },
+    error: () => {
+      this.dialog.open(PlantRequiredModal, { width: '400px' });
+    }
+  });
+}
   
   private startAutoSlide(): void {
     this.stopAutoSlide(); 

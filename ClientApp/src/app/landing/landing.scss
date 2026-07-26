@@ -12,6 +12,13 @@ $bg: #f1f3ec;
 $card: #ffffff;
 $ink: #2f3a2c;
 
+.brand-garden {
+  color: $ink
+}
+
+.brand-mate {
+  color: $rose
+}
 
 .page {
   min-height: 100vh;
@@ -299,4 +306,18 @@ $ink: #2f3a2c;
   padding: 10px;
   border-radius: 5px;
   margin-top: 10px;
+}
+.login-field {
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.login-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7d57;
+  margin-bottom: 6px;
 }

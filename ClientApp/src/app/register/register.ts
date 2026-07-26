@@ -2,16 +2,15 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../services/auth.service'; 
+import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
-
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink], 
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './register.html',
-  styleUrl: './register.scss'
+  styleUrl: './register.scss',
 })
 export class Register {
   email = '';
@@ -26,7 +25,6 @@ export class Register {
 
   readonly profilePictures: ProfilePictures[] = Object.values(ProfilePictures);
   selectedProfilePicture: ProfilePictures | null = null;
-  
 
   private readonly allowedDomains = ['gmail.com', 'yahoo.com', 'centric.eu'];
 
@@ -39,11 +37,17 @@ export class Register {
 
   selectProfilePicture(pic: ProfilePictures): void {
     this.selectedProfilePicture = pic;
+    console.log(
+      'selected:',
+      this.selectedProfilePicture,
+      'index:',
+      this.profilePictures.indexOf(this.selectedProfilePicture!),
+    );
   }
 
   constructor(
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
   ) {}
 
   onRegister(): void {
@@ -69,25 +73,24 @@ export class Register {
     }
 
     this.errorMessage = '';
-    this.isLoading = true; 
+    this.isLoading = true;
 
     const registerData = {
       email: this.email,
       username: this.username,
       password: this.password,
       confirmPassword: this.confirmPassword,
-      profilePicture: this.selectedProfilePicture
+      profilePicture: this.profilePictures.indexOf(this.selectedProfilePicture!),
     };
 
-   
     this.authService.register(registerData).subscribe({
       next: (response) => {
         this.isLoading = false;
-        localStorage.setItem('profilePicture', this.selectedProfilePicture?.toString() || '');
+        localStorage.setItem('profilePicture', this.selectedProfilePicture || '');
         localStorage.setItem('memberSince', new Date().toISOString());
 
         console.log('Înregistrare reușită!', response);
-        this.router.navigate(['/welcome-page']); 
+        this.router.navigate(['/welcome-page']);
       },
       error: (err) => {
         this.isLoading = false;
@@ -99,7 +102,7 @@ export class Register {
         } else {
           this.errorMessage = 'A server error occurred. Please try again.';
         }
-      }
+      },
     });
   }
 }

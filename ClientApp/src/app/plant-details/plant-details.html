@@ -17,6 +17,14 @@
             <mat-icon>edit</mat-icon>
             <span>Edit</span>
           </button>
+          <button mat-menu-item (click)="generateCareCalendar()">
+            <mat-icon>calendar_month</mat-icon>
+            <span>Care calendar (PDF)</span>
+          </button>
+          <button mat-menu-item (click)="openReminderDialog()">
+            <mat-icon>notifications</mat-icon>
+            <span>Watering reminder</span>
+          </button>
           <button mat-menu-item (click)="deletePlant()">
             <mat-icon>delete</mat-icon>
             <span>Delete</span>
@@ -40,13 +48,20 @@
 
         <div class="plant-facts">
           <div class="fact-row" *ngIf="hasValue(plant.waterFrequency)">
-            <mat-icon class="fact-icon">water_drop</mat-icon>
-            <div class="fact-text">
-              <span class="fact-label">Water Frequency</span>
-              <span class="fact-value">{{ plant.waterFrequency }}</span>
-            </div>
-          </div>
+  <mat-icon class="fact-icon">water_drop</mat-icon>
+  <div class="fact-text">
+    <span class="fact-label">Water Frequency</span>
+    <span class="fact-value">{{ plant.waterFrequency }}</span>
+  </div>
+</div>
 
+<div class="fact-row" *ngIf="lastWateredText">
+  <mat-icon class="fact-icon">schedule</mat-icon>
+  <div class="fact-text">
+    <span class="fact-label">Last watered</span>
+    <span class="fact-value">{{ lastWateredText }}</span>
+  </div>
+</div>
           <div class="fact-row" *ngIf="hasValue(plant.location)">
             <mat-icon class="fact-icon">place</mat-icon>
             <div class="fact-text">
@@ -91,12 +106,29 @@
           <input class="field-input" [(ngModel)]="editDraft.name" />
         </label>
 
-        <label class="field">
-          <span class="field-label">Plant Type</span>
-          <select class="field-input" [(ngModel)]="editDraft.plantType">
-            <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
-          </select>
-        </label>
+       <label class="field">
+  <span class="field-label">Plant Type</span>
+  <select
+    class="field-input"
+    [(ngModel)]="editDraft.plantType"
+    #editTypeField="ngModel"
+    name="editPlantType"
+  >
+    <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+  </select>
+
+  <!-- input custom, apare doar cand e Other -->
+  <input
+    *ngIf="editDraft.plantType === 'Other'"
+    class="field-input custom-type-input"
+    [(ngModel)]="customPlantType"
+    #editCustomType="ngModel"
+    name="editCustomType"
+    required
+    placeholder="Specify plant type"
+    [class.invalid]="editCustomType.touched && editCustomType.invalid"
+  />
+</label>
 
         <label class="field">
           <span class="field-label">Soil Type</span>

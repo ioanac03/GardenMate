@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -18,6 +18,11 @@ import { FormBuilder, FormGroup, Validators,ReactiveFormsModule} from '@angular/
 import { Router } from '@angular/router';
 import { SelectPlantDialogComponent } from '../shared/components/select-plant-dialog/select-plant-dialog';
 import { ImageService } from '../../services/images.service';
+import { PlantRequiredModal
+
+ } from '../shared/components/plant-required-modal/plant-required-modal';
+import { PlantService } from '../../services/plants.service';
+
 @Component({
   selector: 'app-create-tip',
   imports:[CommonModule,ReactiveFormsModule, MatMenuModule, MatButtonModule, MatIconModule,MatInputModule,MatFormFieldModule,MatSelectModule,HeaderComponent],
@@ -32,17 +37,40 @@ export class CreateTip {
   userImages: ImageModel[] = [];
   selectedImageId: string | null = null;
   errorMessage: string | null = null
-
   tipForm!: FormGroup;
   
   private readonly apiBaseUrl = 'https://localhost:7294';
 
 
-  constructor( private cdr: ChangeDetectorRef,private router: Router,private fb: FormBuilder,  private usersService: UsersService,private authService: AuthService,private dialog: MatDialog,private tipsService: TipService,private imageService: ImageService) {}
+  constructor( private cdr: ChangeDetectorRef,
+               private router: Router,
+               private fb: FormBuilder,
+               private usersService: UsersService,
+               private authService: AuthService,
+               private dialog: MatDialog,
+               private tipsService: TipService,
+               private imageService: ImageService,
+               private plantService: PlantService) {}
+
+  
+
   ngOnInit(): void {
     this.buildForm();   
     this.loadUserInfo();  
+
+    const userId = this.authService.getUserId();
+  this.plantService.getAllPlants().subscribe({
+    next: (plants) => {
+      const userPlants = plants.filter((p: any) => p.idUser === userId);
+      if (userPlants.length === 0) {
+        setTimeout(() => {
+         this.dialog.open(PlantRequiredModal, { width: '400px' });
+       });
+}
+    }
+  });
   }
+
   private loadUserInfo(): void {
     const userId = this.authService.getUserId(); 
     if (!userId) {
@@ -54,6 +82,7 @@ export class CreateTip {
       next: (user) => {
         this.plants = user.plants ?? [];
         this.userImages = user.images ?? [];
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Error loading user plants:', err);
@@ -61,12 +90,15 @@ export class CreateTip {
     });
   }
 
+ 
+
+
   onPlantSelected(plantId: string): void {
     this.selectedPlantId = plantId;
     console.log('Selected plant ID:', this.selectedPlantId);
   }
 
-
+  
    onAddPhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (!input.files || input.files.length === 0) return;

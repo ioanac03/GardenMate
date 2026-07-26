@@ -53,7 +53,7 @@ namespace SP2026.Business.Services
             {
                 Email = request.Email,
                 PasswordHash = GetHash(request.Password),
-                ProfilePicture = request.Picture,
+                ProfilePicture = request.ProfilePicture,
                 Username = request.Username,
                 Plants = new List<PlantEntity>(),
                 Images = new List<ImageEntity>(),

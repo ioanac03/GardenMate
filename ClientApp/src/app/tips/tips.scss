@@ -228,15 +228,14 @@ $ink: #2f3a2c;
 }
 
 .post-avatar {
+  display: inline-block;
   width: 38px;
   height: 38px;
   border-radius: 50%;
   background: #d5d9cd;
-}
-
-.post-user {
-  font-weight: 600;
-  font-size: 15px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: $ink;
 }
 
@@ -285,5 +284,123 @@ $ink: #2f3a2c;
 
   &:hover {
     background: #efe6d8 !important;
+  }
+}
+.filters {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  margin-bottom: 8px;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7d57;
+}
+
+.filter-input {
+  padding: 10px 14px;
+  border: 1px solid #d5d9cd;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #2f3a2c;
+  background: #f7f8f3;
+  outline: none;
+  transition: border-color 0.15s ease;
+
+  &:focus {
+    border-color: #6b7d57;
+  }
+}
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.filter-btn {
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &.apply {
+    background: #6b7d57;
+    color: #fff;
+    border: none;
+
+    &:hover {
+      background: #566647;
+    }
+  }
+
+  &.clear {
+    background: transparent;
+    color: #2f3a2c;
+    border: 1px solid #d5d9cd;
+
+    &:hover {
+      background: #f7f8f3;
+    }
+  }
+}
+.radio-group {
+  display: flex;
+  gap: 8px;
+}
+
+.radio-option {
+  padding: 9px 18px;
+  border: 1px solid #d5d9cd;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4a5044;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+
+  &:hover {
+    background: #f0f1eb;
+  }
+
+  &.selected {
+    background: #6b7d57;
+    color: #fff;
+    border-color: #6b7d57;
+  }
+}
+
+.no-results {
+  text-align: center;
+  color: #8a9080;
+  font-size: 14px;
+  padding: 32px 0;
+}
+
+@media (max-width: 768px) {
+  .filters-grid {
+    grid-template-columns: 1fr;
   }
 }
