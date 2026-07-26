@@ -27,7 +27,6 @@ export interface ExtendedTipWithPlantModel extends TipWithPlantModel {
 export interface ExtendedCommentModel extends CommentModel {
   username?: string;
   profilePicture?: string;
-  isOwn?: boolean;
 }
 
 @Component({
@@ -49,7 +48,6 @@ export class TipDetailsComponent {
   readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
-  isOwnTip = false;
 
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
@@ -86,27 +84,20 @@ export class TipDetailsComponent {
     });
   }
 
-private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
-  const currentUserId = this.authService.getUserId();
-  this.isOwnTip = tip.idUser === currentUserId;
+  private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
+    return {
+      ...tip,
+      imageUrl: this.placeholderImage,
+      username: tip.user?.username ?? 'Anonymous',
+      profilePicture: this.resolveProfilePicture(tip.user?.profilePicture),
+      comments: (tip.comments ?? []).map((comment) => ({
+        ...comment,
+        username: comment.user?.username ?? 'Anonymous',
+        profilePicture: this.resolveProfilePicture(comment.user?.profilePicture),
+      })),
+    };
+  }
 
-  const sortedComments = [...(tip.comments ?? [])].sort(
-    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
-  );
-
-  return {
-    ...tip,
-    imageUrl: this.placeholderImage,
-    username: tip.user?.username ?? 'Anonymous',
-    profilePicture: this.resolveProfilePicture(tip.user?.profilePicture),
-    comments: sortedComments.map((comment) => ({
-      ...comment,
-      username: comment.user?.username ?? 'Anonymous',
-      profilePicture: this.resolveProfilePicture(comment.user?.profilePicture),
-      isOwn: !!currentUserId && comment.idUser === currentUserId,
-    })),
-  };
-}
   private loadImageForTip(): void {
     if (!this.tip) {
       return;
@@ -167,6 +158,42 @@ private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
     return '/profile-pictures/1.png';
   }
 
+  addComment(): void {
+    const text = this.newComment.trim();
+    if (!text || !this.tip?.id) {
+      return;
+    }
+
+    const userId = this.authService.getUserId();
+    if (!userId) {
+      return;
+    }
+
+    const newComment: CommentCreateModel = {
+      idUser: userId,
+      idTip: this.tip.id,
+      description: text,
+      date: new Date().toISOString().split('T')[0],
+    };
+
+    this.commentService.createComment(newComment).subscribe({
+      next: (savedComment) => {
+        const enrichedComment: ExtendedCommentModel = {
+          ...savedComment,
+          username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
+          profilePicture: this.authService.getProfilePicture() || '/profile-pictures/1.png',
+        };
+
+        this.tip!.comments = [...this.tip!.comments, enrichedComment];
+        this.newComment = '';
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Eroare la adăugarea comentariului', err);
+      },
+    });
+  }
+
   editTip(): void {
     if (!this.tip) {
       return;
@@ -212,75 +239,12 @@ private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
     });
   }
 
-addComment(): void {
-  this.commentError = null;
-  const text = this.newComment.trim();
-  if (!text) {
-    this.commentError = 'Comment cannot be empty.';
-    return;
-  }
-
-  if (text.length > 500) {
-    this.commentError = 'Comment cannot exceed 500 characters.';
-    return;
-  }
-
-  if (!this.allowedTextRegex.test(text)) {
-    this.commentError = 'Comment contains forbidden characters.';
-    return;
-  }
-
-  if (!this.tip?.id) {
-    return;
-  }
-
-  const userId = this.authService.getUserId();
-  if (!userId) {
-    return;
-  }
-
-  const newComment: CommentCreateModel = {
-    idUser: userId,
-    idTip: this.tip.id,
-    description: text,
-    date: new Date().toISOString().split('T')[0],
-  };
-
-  this.commentService.createComment(newComment).subscribe({
-    next: (savedComment) => {
-      const enrichedComment: ExtendedCommentModel = {
-        ...savedComment,
-        username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
-      };
-
-      this.tip!.comments = [...this.tip!.comments, enrichedComment];
-      this.newComment = '';
-      this.commentError = null; 
-      this.reloadTip();
-    },
-    error: (err) => {
-      console.error('Eroare la adăugarea comentariului', err);
-      if (err.error?.errors?.Description) {
-          this.commentError = err.error.errors.Description.join(' ');
-        } else {
-          this.commentError = 'Failed to add comment. Try again.';
-        }
-        this.cdr.detectChanges();
-    },
-  });
-}
-onCommentInput(): void {
-    if (this.commentError) {
-      this.commentError = null;
-    }
-  }
-
-
  openDeleteCommentDialog(comment: CommentModel): void {
   const dialogRef = this.dialog.open(ConfirmDeleteModal, {
     width: '400px',
     data: { type: 'comment' }
   });
+
   dialogRef.afterClosed().subscribe((confirmed: boolean) => {
     if (confirmed) {
       this.deleteComment(comment);

@@ -40,6 +40,60 @@
       </mat-form-field>
     </div>
 
+    <div class="image-upload-container">
+      <div
+        class="image-preview"
+        [style.background-image]="
+          imagePreviewUrl ? 'url(' + imagePreviewUrl + ')' : null
+        "
+      >
+        @if (!imagePreviewUrl) {
+          <div class="placeholder">
+            <mat-icon style="color: #6b7d57;">image</mat-icon>
+            <span>Add an image</span>
+          </div>
+        }
+
+        <input
+          type="file"
+          #fileInput
+          hidden
+          accept="image/*"
+          (change)="onAddPhoto($event)"
+        />
+
+        <div class="image-actions">
+          <button mat-mini-fab color="primary" type="button" (click)="fileInput.click()">
+            <mat-icon>add</mat-icon>
+          </button>
+
+          <button mat-mini-fab type="button" (click)="openGalleryModal()">
+            <mat-icon>photo_library</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plant -->
+    <div class="field">
+      <mat-form-field appearance="outline" class="form-field" *ngIf="plants.length > 0">
+        <mat-label>Plant</mat-label>
+        <mat-select formControlName="plantId" (selectionChange)="onPlantSelected($event.value)">
+          <mat-option *ngFor="let plant of plants" [value]="plant.id">
+            {{ plant.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="tipForm.get('plantId')?.hasError('required')">
+          Please select a plant.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field" *ngIf="plants.length === 0">
+        <mat-label>Plant</mat-label>
+        <input matInput readonly value="No plants available" />
+      </mat-form-field>
+    </div>
+
     <!-- Season -->
     <div class="field">
       <mat-form-field appearance="outline" class="form-field">

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -105,13 +105,15 @@ export class CreateTip {
     });
   }
 
+ 
+
+
   onPlantSelected(plantId: string): void {
     this.selectedPlantId = plantId;
   }
 
-  // --- Photo selection / preview / validation ---
-
-  onFileSelected(event: Event): void {
+  
+   onAddPhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (!input.files || input.files.length === 0) return;
 
