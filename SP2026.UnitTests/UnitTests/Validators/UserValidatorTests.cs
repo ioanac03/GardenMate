@@ -17,7 +17,7 @@ namespace SP2026.UnitTests.UnitTests.Validators
                 Email = "gold@gmail.com",
                 Username = "Tywin",
                 PasswordHash = "lannister",
-                Picture = ProfilePictures.Poza5
+                ProfilePicture = ProfilePictures.Poza5
             };
 
             var result = _validator.TestValidate(model);
