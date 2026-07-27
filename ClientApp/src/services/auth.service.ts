@@ -15,6 +15,7 @@ export class AuthService {
 
   // Key used to persist the JWT access token in localStorage.
   private readonly tokenKey = 'access_token';
+  private readonly profilePictureKey = 'profilePicture';
 
   // Internal writable signal holding the current username (null when logged out).
   private readonly _username = signal<string | null>(this.parseUsernameFromToken());
@@ -39,7 +40,7 @@ export class AuthService {
   }
 
   public getProfilePicture(): string | null {
-    const value = localStorage.getItem('profilePicture');
+    const value = sessionStorage.getItem('profilePicture');
     if (!value) {
       return null;
     }
@@ -96,19 +97,20 @@ register(registerRequestModel: RegisterRequestModel) {
 
   // Returns the stored JWT or null if the user is not logged in.
   getToken(): string | null {
-    return localStorage.getItem(this.tokenKey);
+    return sessionStorage.getItem(this.tokenKey);
   }
 
   // Store the token and update the username signal.
   private storeToken(token: string): void {
-    localStorage.setItem(this.tokenKey, token);
+    sessionStorage.setItem(this.tokenKey, token);
     this._username.set(this.parseUsernameFromToken());
     this._userId.set(this.parseUserIdFromToken());
   }
 
   // Remove the token and clear the username signal.
   clearToken(): void {
-    localStorage.removeItem(this.tokenKey);
+    sessionStorage.removeItem(this.tokenKey);
+    sessionStorage.removeItem(this.profilePictureKey);
     this._username.set(null);
     this._userId.set(null);
   }
@@ -117,7 +119,7 @@ register(registerRequestModel: RegisterRequestModel) {
   // ASP.NET Core writes ClaimTypes.Name as "unique_name" in older JWT libraries
   // and as the full URI in newer ones — so we check the most common keys.
   private parseUsernameFromToken(): string | null {
-    const token = localStorage.getItem(this.tokenKey);
+    const token = sessionStorage.getItem(this.tokenKey);
     if (!token) {
       return null;
     }
@@ -141,7 +143,7 @@ register(registerRequestModel: RegisterRequestModel) {
   }
   // Decode the JWT payload (middle segment) and read the user ID claim.
   private parseUserIdFromToken(): string | null {
-    const token = localStorage.getItem(this.tokenKey);
+    const token = sessionStorage.getItem(this.tokenKey);
     if (!token) {
       return null;
     }
@@ -163,7 +165,7 @@ register(registerRequestModel: RegisterRequestModel) {
 
   //at the moment we do not need it
   public isUserRole(): boolean {
-    const token = localStorage.getItem(this.tokenKey);
+    const token = sessionStorage.getItem(this.tokenKey);
     if (!token) {
       return false;
     }
@@ -180,6 +182,10 @@ register(registerRequestModel: RegisterRequestModel) {
     } catch {
       return false;
     }
+  }
+
+  public isAdmin(): boolean {
+    return this.getUsername() === 'admin';
   }
   
 }

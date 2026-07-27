@@ -71,7 +71,7 @@ public class UserService : IUserService
         _repository.Add(entity);
         await _repository.SaveChangesAsync();
     }
-     
+
     // Modificarie pe care le vom scrie in JSON pentru Plants ( din Swagger ) nu se vor face, poti sa le stergi
     // Modificarile pentru plante se fac din CRUD-ul de la Plants
     public async Task Update(Guid id, UserCreateModel model)

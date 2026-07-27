@@ -40,7 +40,7 @@ namespace SP2026.Business.Services
             return CommentMapper.ToModel(entity);
         }
 
-        public async Task Create(CommentCreateModel model)
+        public async Task<CommentModel> Create(CommentCreateModel model)
         {
             var validationResult = await _validator.ValidateAsync(model);
 
@@ -71,6 +71,15 @@ namespace SP2026.Business.Services
             };
             _repository.Add(entity);
             await _repository.SaveChangesAsync();
+
+            return new CommentModel
+            {
+                Id = entity.Id,
+                IdUser = user.Id,
+                IdTip = tip.Id,
+                Description = entity.Description,
+                Date = entity.Date
+            };
 
         }
 

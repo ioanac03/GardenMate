@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
-import { RegisterRequestModel } from '../../models/register-request.interface'; 
 
 @Component({
   selector: 'app-register',
@@ -24,115 +23,70 @@ export class Register {
   errorMessage = '';
   isLoading = false;
 
-  fieldErrors: { [key: string]: string } = {};
+  readonly profilePictures: ProfilePictures[] = Object.values(ProfilePictures);
+  selectedProfilePicture: ProfilePictures | null = null;
 
-  profilePictures: string[] = [
-    '/profile-pictures/1.png',
-    '/profile-pictures/2.png',
-    '/profile-pictures/3.png',
-    '/profile-pictures/4.png',
-    '/profile-pictures/5.png',
-  ];
-  selectedProfilePicture: string | null = null;
-  private readonly pictureEnumNames = ['Poza1', 'Poza2', 'Poza3', 'Poza4', 'Poza5'];
+  private readonly allowedDomains = ['gmail.com', 'yahoo.com', 'centric.eu'];
+
+  private isEmailDomainAllowed(email: string): boolean {
+    const parts = email.toLowerCase().split('@');
+    if (parts.length !== 2) return false;
+    const domain = parts[1];
+    return this.allowedDomains.includes(domain);
+  }
+
+  selectProfilePicture(pic: ProfilePictures): void {
+    this.selectedProfilePicture = pic;
+    console.log(
+      'selected:',
+      this.selectedProfilePicture,
+      'index:',
+      this.profilePictures.indexOf(this.selectedProfilePicture!),
+    );
+  }
 
   constructor(
     private router: Router,
     private authService: AuthService,
   ) {}
 
-  selectProfilePicture(pic: string): void {
-    this.selectedProfilePicture = pic;
-    delete this.fieldErrors['profilePicture']; 
-  }
-
-  validateEmail(): void {
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!emailRegex.test(this.email)) {
-      this.fieldErrors['email'] = 'Invalid email format or contains forbidden characters.';
-    } else {
-      delete this.fieldErrors['email'];
-    }
-  }
-
-  validateUsername(): void {
-    if (!this.username) {
-      this.fieldErrors['username'] = 'Username is required.';
-    } else if (this.username.length > 30) {
-      this.fieldErrors['username'] = 'Username cannot exceed 30 characters.';
-    } else if (!/^[a-zA-Z0-9_ -]+$/.test(this.username)) {
-      this.fieldErrors['username'] = 'Username can only contain letters, numbers, spaces, underscore and dash.';
-    } else {
-      delete this.fieldErrors['username'];
-    }
-  }
-
-  validatePassword(): void {
-    if (!this.password) {
-      this.fieldErrors['password'] = 'Password is required.';
-    } else if (this.password.length < 8) {
-      this.fieldErrors['password'] = 'Password must have at least 8 characters.';
-    } else if (!/^[a-zA-Z0-9_ -]+$/.test(this.password)) {
-      this.fieldErrors['password'] = 'Password can only contain letters, numbers, spaces, underscore and dash.';
-    } else {
-      delete this.fieldErrors['password'];
-    }
-
-    if (this.confirmPassword) {
-      this.validateConfirmPassword();
-    }
-  }
-
-  validateConfirmPassword(): void {
-    if (!this.confirmPassword) {
-      this.fieldErrors['confirmPassword'] = 'Confirm password is required.';
-    } else if (this.password && this.confirmPassword !== this.password) {
-      this.fieldErrors['confirmPassword'] = 'Passwords do not match.';
-    } else if (this.password && !/^[a-zA-Z0-9_ -]+$/.test(this.confirmPassword)) {
-      this.fieldErrors['confirmPassword'] = 'Confirm password can only contain letters, numbers, spaces, underscore and dash.';
-    } else {
-      delete this.fieldErrors['confirmPassword'];
-    }
-  }
-
-  private validateForm(): boolean {
-    this.validateEmail();
-    this.validateUsername();
-    this.validatePassword();
-    this.validateConfirmPassword();
-
-    if (!this.selectedProfilePicture) {
-      this.fieldErrors['profilePicture'] = 'Please choose a profile picture.';
-    }
-
-    return Object.keys(this.fieldErrors).length === 0;
-  }
-
   onRegister(): void {
-    this.errorMessage = '';
-
-    if (!this.validateForm()) {
+    if (!this.email || !this.username || !this.password || !this.confirmPassword) {
+      this.errorMessage = 'Please fill in every field to continue.';
+      return;
+    }
+    if (!this.isEmailDomainAllowed(this.email)) {
+      this.errorMessage = 'Email must end in @gmail.com, @yahoo.com or @centric.eu.';
+      return;
+    }
+    if (this.password.length < 8) {
+      this.errorMessage = 'Password must be at least 8 characters.';
+      return;
+    }
+    if (this.password !== this.confirmPassword) {
+      this.errorMessage = 'Passwords do not match.';
+      return;
+    }
+    if (!this.selectedProfilePicture) {
+      this.errorMessage = 'Please choose a profile picture.';
       return;
     }
 
+    this.errorMessage = '';
     this.isLoading = true;
 
-    // In backend va ajunge "Poza4" nu calea de la poza4, altfel da eroare
-    const pictureIndex = this.profilePictures.indexOf(this.selectedProfilePicture!);
-    const pictureEnumValue = this.pictureEnumNames[pictureIndex];   
-
-    const registerData: RegisterRequestModel = {
+    const registerData = {
       email: this.email,
       username: this.username,
       password: this.password,
-      profilePicture: pictureEnumValue as ProfilePictures,
-      confirmPassword: this.confirmPassword
+      confirmPassword: this.confirmPassword,
+      profilePicture: this.profilePictures.indexOf(this.selectedProfilePicture!),
     };
 
     this.authService.register(registerData).subscribe({
       next: (response) => {
         this.isLoading = false;
-        localStorage.setItem('profilePicture', this.selectedProfilePicture!);
+        localStorage.setItem('profilePicture', this.selectedProfilePicture || '');
         localStorage.setItem('memberSince', new Date().toISOString());
 
         console.log('Înregistrare reușită!', response);
@@ -140,10 +94,11 @@ export class Register {
       },
       error: (err) => {
         this.isLoading = false;
+        console.error('Eroare la înregistrare:', err);
         if (err.error && typeof err.error === 'string') {
           this.errorMessage = err.error;
-        } else if (err.error && err.error.errors) {
-          this.errorMessage = Object.values(err.error.errors).flat().join(' ');
+        } else if (err.error && err.error.message) {
+          this.errorMessage = err.error.message;
         } else {
           this.errorMessage = 'A server error occurred. Please try again.';
         }
