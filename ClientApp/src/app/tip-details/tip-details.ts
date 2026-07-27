@@ -27,6 +27,7 @@ export interface ExtendedTipWithPlantModel extends TipWithPlantModel {
 export interface ExtendedCommentModel extends CommentModel {
   username?: string;
   profilePicture?: string;
+  isOwn?: boolean;
 }
 
 @Component({
@@ -47,8 +48,10 @@ export class TipDetailsComponent {
   commentError: string | null = null;
   readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
   private readonly apiBaseUrl = 'https://localhost:7294';
-  placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
-
+  placeholderImage =
+    'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
+  isOwnTip = false;
+  canManageTip = false;
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
 
@@ -60,7 +63,7 @@ export class TipDetailsComponent {
     private readonly tipService: TipService,
     private readonly commentService: CommentService,
     public readonly authService: AuthService,
-    private readonly dialog: MatDialog
+    private readonly dialog: MatDialog,
   ) {}
 
   hasValue(val: unknown): boolean {
@@ -85,19 +88,27 @@ export class TipDetailsComponent {
   }
 
   private buildExtendedTip(tip: TipWithPlantModel): ExtendedTipWithPlantModel {
+    const currentUserId = this.authService.getUserId();
+    this.canManageTip = this.authService.isAdmin() || tip.idUser === currentUserId;
+    this.isOwnTip = tip.idUser === currentUserId;
+
+    const sortedComments = [...(tip.comments ?? [])].sort(
+      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+    );
+
     return {
       ...tip,
       imageUrl: this.placeholderImage,
       username: tip.user?.username ?? 'Anonymous',
       profilePicture: this.resolveProfilePicture(tip.user?.profilePicture),
-      comments: (tip.comments ?? []).map((comment) => ({
+      comments: sortedComments.map((comment) => ({
         ...comment,
         username: comment.user?.username ?? 'Anonymous',
         profilePicture: this.resolveProfilePicture(comment.user?.profilePicture),
+        isOwn: !!currentUserId && comment.idUser === currentUserId,
       })),
     };
   }
-
   private loadImageForTip(): void {
     if (!this.tip) {
       return;
@@ -181,7 +192,8 @@ export class TipDetailsComponent {
         const enrichedComment: ExtendedCommentModel = {
           ...savedComment,
           username: savedComment.user?.username ?? this.authService.getUsername() ?? 'You',
-          profilePicture: this.authService.getProfilePicture() || '/profile-pictures/1.png',
+          profilePicture: this.authService.profilePicture(),
+          isOwn: true,
         };
 
         this.tip!.comments = [...this.tip!.comments, enrichedComment];
@@ -201,7 +213,7 @@ export class TipDetailsComponent {
 
     const dialogRef = this.dialog.open<EditTipDialog, EditTipDialogData, boolean>(EditTipDialog, {
       width: '600px',
-      data: { tip: this.tip }
+      data: { tip: this.tip },
     });
 
     dialogRef.afterClosed().subscribe((updated) => {
@@ -212,17 +224,17 @@ export class TipDetailsComponent {
   }
 
   openDeleteTipDialog(): void {
-  const dialogRef = this.dialog.open(ConfirmDeleteModal, {
-    width: '400px',
-    data: { type: 'tip' }
-  });
+    const dialogRef = this.dialog.open(ConfirmDeleteModal, {
+      width: '400px',
+      data: { type: 'tip' },
+    });
 
-  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
-    if (confirmed) {
-      this.deleteTip();
-    }
-  });
-}
+    dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+      if (confirmed) {
+        this.deleteTip();
+      }
+    });
+  }
 
   deleteTip(): void {
     if (!this.tip?.id) {
@@ -231,7 +243,7 @@ export class TipDetailsComponent {
 
     this.tipService.deleteTip(this.tip.id).subscribe({
       next: () => {
-        this.router.navigate(['/tips']); // ← ajustează ruta la lista ta reală de tips
+        this.router.navigate(['/tips']);
       },
       error: (err) => {
         console.error('Eroare la ștergerea tip-ului:', err);
@@ -239,18 +251,18 @@ export class TipDetailsComponent {
     });
   }
 
- openDeleteCommentDialog(comment: CommentModel): void {
-  const dialogRef = this.dialog.open(ConfirmDeleteModal, {
-    width: '400px',
-    data: { type: 'comment' }
-  });
+  openDeleteCommentDialog(comment: CommentModel): void {
+    const dialogRef = this.dialog.open(ConfirmDeleteModal, {
+      width: '400px',
+      data: { type: 'comment' },
+    });
 
-  dialogRef.afterClosed().subscribe((confirmed: boolean) => {
-    if (confirmed) {
-      this.deleteComment(comment);
-    }
-  });
-}
+    dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+      if (confirmed) {
+        this.deleteComment(comment);
+      }
+    });
+  }
 
   deleteComment(comment: CommentModel): void {
     this.commentService.deleteComment(comment.id).subscribe({

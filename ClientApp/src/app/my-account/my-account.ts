@@ -198,12 +198,12 @@ export class MyAccountComponent implements OnInit {
     return '';
   }
 
-  changeProfilePicture(index: number): void {
+  /*changeProfilePicture(index: number): void {
     this.profileImage = this.availablePictures[index];
     localStorage.setItem('profilePicture', this.availablePictures[index]);
     this.showPicturePicker = false;
     this.cdr.detectChanges();
-  }
+  }*/
 
   openAddModal(): void {
     this.showAddModal = true;

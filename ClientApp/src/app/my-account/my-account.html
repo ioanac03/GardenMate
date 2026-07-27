@@ -7,23 +7,8 @@
         <div class="avatar-row">
           <div class="avatar-wrap">
             <div class="avatar" [style.backgroundImage]="'url(' + profileImage + ')'"></div>
-            <button class="avatar-btn" (click)="showPicturePicker = !showPicturePicker">
-              &#9998;
-            </button>
           </div>
           <div class="garden-chip">&#127807; {{ gardenName }}</div>
-        </div>
-
-        <!-- picker de poze predefinite -->
-        <div class="picture-picker" *ngIf="showPicturePicker">
-          <button
-            *ngFor="let pic of availablePictures; let i = index"
-            class="pick-option"
-            [class.selected]="profileImage === pic"
-            (click)="changeProfilePicture(i)"
-          >
-            <img [src]="pic" alt="Avatar option" />
-          </button>
         </div>
 
         <div class="name-block">
@@ -173,39 +158,45 @@
               </li>
             </ul>
           </div>
-          <span class="field-error" *ngIf="nameField.touched && nameField.invalid">Name is required.</span>
+          <span class="field-error" *ngIf="nameField.touched && nameField.invalid"
+            >Name is required.</span
+          >
         </label>
 
         <!-- PLANT TYPE (required) -->
-<label class="field">
-  <span class="field-label">Plant Type <span class="required-star">*</span></span>
-  <select
-    class="field-input"
-    [(ngModel)]="newFlower.plantType"
-    #plantTypeField="ngModel"
-    name="plantType"
-    required
-    [class.invalid]="plantTypeField.touched && plantTypeField.invalid"
-  >
-    <option value="" disabled selected>Select plant type</option>
-    <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
-  </select>
+        <label class="field">
+          <span class="field-label">Plant Type <span class="required-star">*</span></span>
+          <select
+            class="field-input"
+            [(ngModel)]="newFlower.plantType"
+            #plantTypeField="ngModel"
+            name="plantType"
+            required
+            [class.invalid]="plantTypeField.touched && plantTypeField.invalid"
+          >
+            <option value="" disabled selected>Select plant type</option>
+            <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+          </select>
 
-  <ng-container *ngIf="newFlower.plantType === 'Other'">
-    <input
-      class="field-input custom-type-input"
-      [(ngModel)]="customPlantType"
-      #customTypeField="ngModel"
-      name="customPlantType"
-      required
-      placeholder="Specify plant type"
-      [class.invalid]="customTypeField.touched && customTypeField.invalid"
-    />
-    <span class="field-error" *ngIf="customTypeField.touched && customTypeField.invalid">Please specify the plant type.</span>
-  </ng-container>
+          <ng-container *ngIf="newFlower.plantType === 'Other'">
+            <input
+              class="field-input custom-type-input"
+              [(ngModel)]="customPlantType"
+              #customTypeField="ngModel"
+              name="customPlantType"
+              required
+              placeholder="Specify plant type"
+              [class.invalid]="customTypeField.touched && customTypeField.invalid"
+            />
+            <span class="field-error" *ngIf="customTypeField.touched && customTypeField.invalid"
+              >Please specify the plant type.</span
+            >
+          </ng-container>
 
-  <span class="field-error" *ngIf="plantTypeField.touched && plantTypeField.invalid">Category is required.</span>
-</label>
+          <span class="field-error" *ngIf="plantTypeField.touched && plantTypeField.invalid"
+            >Category is required.</span
+          >
+        </label>
 
         <label class="field">
           <span class="field-label">Soil type</span>
@@ -215,7 +206,6 @@
           </select>
         </label>
 
-       
         <label class="field">
           <span class="field-label">Planting Date <span class="required-star">*</span></span>
           <input
@@ -228,11 +218,14 @@
             [max]="today"
             [class.invalid]="dateField.touched && dateField.invalid"
           />
-          <span class="field-error" *ngIf="dateField.touched && dateField.errors?.['required']">Planting date is required.</span>
-          <span class="field-error" *ngIf="dateField.touched && dateField.errors?.['max']">Planting date cannot be in the future.</span>
+          <span class="field-error" *ngIf="dateField.touched && dateField.errors?.['required']"
+            >Planting date is required.</span
+          >
+          <span class="field-error" *ngIf="dateField.touched && dateField.errors?.['max']"
+            >Planting date cannot be in the future.</span
+          >
         </label>
 
-       
         <label class="field">
           <span class="field-label">Maximum Temperature (°C)</span>
           <input
@@ -243,7 +236,6 @@
           />
         </label>
 
-       
         <label class="field">
           <span class="field-label">Water Frequency</span>
           <select class="field-input" [(ngModel)]="newFlower.waterFrequency">
@@ -252,7 +244,6 @@
           </select>
         </label>
 
-        
         <label class="field">
           <span class="field-label">Location <span class="required-star">*</span></span>
           <select
@@ -266,7 +257,9 @@
             <option value="" disabled selected>Select location</option>
             <option *ngFor="let loc of plantLocations" [value]="loc">{{ loc }}</option>
           </select>
-          <span class="field-error" *ngIf="locationField.touched && locationField.invalid">Location is required.</span>
+          <span class="field-error" *ngIf="locationField.touched && locationField.invalid"
+            >Location is required.</span
+          >
         </label>
 
         <!-- DIFFICULTY (optional) -->

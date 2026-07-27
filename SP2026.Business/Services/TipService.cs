@@ -241,6 +241,27 @@ public class TipService : ITipService
         {
             throw new UnauthorizedAccessException("You are not allowed to modify this tip.");
         }
+        var currentUser = await _userRepository.GetByIdAsync(userId);
+
+        if (currentUser is null)
+        {
+            throw new UnauthorizedAccessException("Current user was not found.");
+        }
+
+        var isAdmin = string.Equals(
+            currentUser.Username?.Trim(),
+            "admin",
+            StringComparison.OrdinalIgnoreCase
+        );
+
+        var isOwner = entity.User.Id == userId;
+
+        if (!isAdmin && !isOwner)
+        {
+            throw new UnauthorizedAccessException(
+                "You are not allowed to delete this tip."
+            );
+        }
 
         entity.Title = model.Title;
         entity.Category = model.Category;
@@ -267,6 +288,27 @@ public class TipService : ITipService
         if (entity.User.Id != userId)
         {
             throw new UnauthorizedAccessException("You are not allowed to delete this tip.");
+        }
+        var currentUser = await _userRepository.GetByIdAsync(userId);
+
+        if (currentUser is null)
+        {
+            throw new UnauthorizedAccessException("Current user was not found.");
+        }
+
+        var isAdmin = string.Equals(
+            currentUser.Username?.Trim(),
+            "admin",
+            StringComparison.OrdinalIgnoreCase
+        );
+
+        var isOwner = entity.User.Id == userId;
+
+        if (!isAdmin && !isOwner)
+        {
+            throw new UnauthorizedAccessException(
+                "You are not allowed to delete this tip."
+            );
         }
 
         var comments = _commentRepository.Find(c => c.Tip.Id == id).ToList();

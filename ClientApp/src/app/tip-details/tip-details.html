@@ -16,7 +16,7 @@
           class="dots-btn"
           [matMenuTriggerFor]="menu"
           aria-label="Opțiuni"
-          *ngIf="tip.idUser === authService.getUserId()"
+          *ngIf="canManageTip"
         >
           <mat-icon>more_vert</mat-icon>
         </button>
@@ -62,44 +62,6 @@
         </mat-icon>
       </div>
 
-      <!-- PLANT SECTION -->
-      <div class="plant-section" *ngIf="tip.plant">
-        <h3 class="plant-title" *ngIf="tip.plant.name">
-          <mat-icon class="plant-icon">local_florist</mat-icon>
-          {{ tip.plant.name }}
-        </h3>
-
-        <div class="plant-facts">
-          <span class="fact" *ngIf="hasValue(tip.plant.plantType)">
-            {{ tip.plant.plantType }}
-          </span>
-          <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)">·</span>
-
-          <span class="fact" *ngIf="hasValue(tip.plant.soilType)">
-            Sol {{ tip.plant.soilType }}
-          </span>
-          <span class="dot" *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)">·</span>
-
-          <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">
-            {{ tip.plant.waterFrequency }}
-          </span>
-          <span class="dot" *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)">·</span>
-
-          <span class="fact" *ngIf="hasValue(tip.plant.location)">
-            {{ tip.plant.location }}
-          </span>
-          <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)">·</span>
-
-          <span
-            class="fact difficulty"
-            *ngIf="hasValue(tip.plant.difficulty)"
-            [ngClass]="tip.plant.difficulty.toString().toLowerCase()"
-          >
-            {{ tip.plant.difficulty }}
-          </span>
-        </div>
-      </div>
-
       <!-- EXTRA DETAILS SECTION -->
       <div
         class="extra-details"
@@ -127,6 +89,56 @@
             <span class="detail-label">Common mistakes</span>
             <span class="detail-value">{{ tip.commonMistakes }}</span>
           </div>
+        </div>
+      </div>
+
+      <!-- PLANT SECTION -->
+      <div class="plant-section" *ngIf="tip.plant">
+        <h3 class="plant-title" *ngIf="tip.plant.name">
+          <mat-icon class="plant-icon">local_florist</mat-icon>
+          {{ tip.plant.name }}
+        </h3>
+
+        <div class="plant-facts">
+          <span class="fact" *ngIf="hasValue(tip.plant.plantType)">
+            {{ tip.plant.plantType }}
+          </span>
+          <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)"
+            >·</span
+          >
+
+          <span class="fact" *ngIf="hasValue(tip.plant.soilType)">
+            Sol {{ tip.plant.soilType }}
+          </span>
+          <span
+            class="dot"
+            *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)"
+            >·</span
+          >
+
+          <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">
+            {{ tip.plant.waterFrequency }}
+          </span>
+          <span
+            class="dot"
+            *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)"
+            >·</span
+          >
+
+          <span class="fact" *ngIf="hasValue(tip.plant.location)">
+            {{ tip.plant.location }}
+          </span>
+          <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)"
+            >·</span
+          >
+
+          <span
+            class="fact difficulty"
+            *ngIf="hasValue(tip.plant.difficulty)"
+            [ngClass]="tip.plant.difficulty.toString().toLowerCase()"
+          >
+            {{ tip.plant.difficulty }}
+          </span>
         </div>
       </div>
 
@@ -161,7 +173,7 @@
             class="comment-menu-btn"
             mat-icon-button
             [matMenuTriggerFor]="commentMenu"
-            *ngIf="comment.user && comment.user.id === authService.getUserId()"
+            *ngIf="comment.isOwn"
             aria-label="Comment options"
           >
             <mat-icon>more_vert</mat-icon>

@@ -63,7 +63,7 @@ public class UserService : IUserService
 
         var entity = model.Adapt<UserEntity>();
         entity.Id = Guid.NewGuid();
-        entity.ProfilePicture = model.Picture;
+        entity.ProfilePicture = model.ProfilePicture;
         entity.Plants = new List<PlantEntity>();
         entity.Images = new List<ImageEntity>();
         entity.Tips = new List<TipEntity>();
@@ -91,7 +91,7 @@ public class UserService : IUserService
 
         //entity.Email = model.Email;
         entity.Username = model.Username;
-        entity.ProfilePicture = model.Picture;
+        entity.ProfilePicture = model.ProfilePicture;
         //var password = GetHash(model.PasswordHash);
         //entity.PasswordHash = password;
 
