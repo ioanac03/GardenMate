@@ -31,7 +31,7 @@ export class TipService {
 
   getByPlantName(plantName: string): Observable<TipWithPlantModel[]> {
     return this.http.get<TipWithPlantModel[]>(
-      `${this.apiUrl}/plant-name/${encodeURIComponent(plantName)}`,
+      `${this.apiUrl}/plantName/${encodeURIComponent(plantName)}`,
     );
   }
 
