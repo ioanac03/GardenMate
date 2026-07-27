@@ -92,24 +92,7 @@
           </div>
       }
 
-       <div class="login-field">
-          <label class="login-label" for="login-email">Email address</label>
-          <input #email type="email" id="login-email" class="login-input" placeholder="ada@garden.co" />
-        </div>
-
-        <div class="login-field">
-          <label class="login-label" for="login-password">Password</label>
-          <div class="password-wrap">
-            <input
-              #password
-              id="login-password"
-              [type]="showPassword ? 'text' : 'password'"
-              class="login-input"
-              placeholder="8+ characters"
-            />
-            <button class="eye-btn" (click)="togglePassword()">&#128065;</button>
-          </div>
-        </div>
+       
 
 
         <button class="login-submit" (click)="onLoginSubmit(email.value, password.value)">Log In</button>

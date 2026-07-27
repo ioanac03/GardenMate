@@ -235,6 +235,7 @@ export class TipsComponent implements OnInit {
         this.enrichAndSetTips(tips);
         // aplica restul filtrelor local pe rezultatul de la backend
         this.applyLocalFilters();
+        this.cdr.detectChanges();
       },
       error: (e) => {
         this.userTips = [];
@@ -245,6 +246,7 @@ export class TipsComponent implements OnInit {
     // fara plant name, filtreaza local din allUserTips
     this.userTips = [...this.allUserTips];
     this.applyLocalFilters();
+    this.cdr.detectChanges();
   }
 }
 
