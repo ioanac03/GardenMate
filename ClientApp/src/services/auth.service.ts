@@ -37,7 +37,7 @@ export class AuthService {
     private readonly usersService: UsersService,
   ) {
     if (this.getUserId()) {
-      this.refreshProfilePicture();
+      setTimeout(() => this.refreshProfilePicture());
     }
   }
   // Returns the autenticated user's username from the JWT token stored in localStorage, or null if not logged in.
