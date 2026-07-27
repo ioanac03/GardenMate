@@ -7,7 +7,7 @@
       <div class="tip-head">
         <span
           class="user-avatar-sm"
-          [style.backgroundImage]="'url(' + this.authService.profilePicture() + ')'"
+          [style.backgroundImage]="'url(' + (tip.profilePicture || '/profile-pictures/1.png') + ')'"
         >
         </span>
         <span class="tip-username">{{ tip.username }}</span>
