@@ -108,6 +108,7 @@ export class TipsComponent implements OnInit {
   ) {}
 
   premadeTips: PremadeTip[] = [
+    //ca sa fie pozele din premade
     {
       theme: 'Watering',
       image: '/premadeTips/watering.png',
