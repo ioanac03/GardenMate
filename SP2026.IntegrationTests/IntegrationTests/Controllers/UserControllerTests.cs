@@ -94,7 +94,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Email = "emailNou@gmail.com",
                 Username = "Undertale",
                 PasswordHash = "AmSchimbatParola",
-                Picture = ProfilePictures.Poza1
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             var response = await HttpClient.PutAsJsonAsync($"api/User/{id}",model);
@@ -115,7 +115,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Email = "emailNou@gmail.com",
                 Username = "Undertale",
                 PasswordHash = "AmSchimbatParola",
-                Picture = ProfilePictures.Poza1
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             var id = Guid.NewGuid();
@@ -138,7 +138,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
                 Email = "emailNougmail.com",
                 Username = "Undertale",
                 PasswordHash = "AmSchimbatParola",
-                Picture = ProfilePictures.Poza1
+                ProfilePicture = ProfilePictures.Poza1
             };
 
             var id = user.Id;

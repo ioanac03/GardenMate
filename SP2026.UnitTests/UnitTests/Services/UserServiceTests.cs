@@ -35,7 +35,7 @@ namespace SP2026.UnitTests.UnitTests.Services
                 Email = "gold@gmail.com",
                 Username = "Tywin",
                 PasswordHash = "lannister",
-                Picture = ProfilePictures.Poza5
+                ProfilePicture = ProfilePictures.Poza5
             };
 
             _validatorMock.Setup(v => v.ValidateAsync(userModel, It.IsAny<CancellationToken>()))
