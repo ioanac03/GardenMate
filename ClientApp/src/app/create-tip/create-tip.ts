@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -100,9 +100,6 @@ export class CreateTip {
       },
     });
   }
-
- 
-
 
   onPlantSelected(plantId: string): void {
     this.selectedPlantId = plantId;
