@@ -1,101 +1,99 @@
 <div class="page">
- <app-header></app-header>
- <main class="main">
-  <section class="hero-card">
-    <div class="carousel">
-      <div
-        class="slides"
-        [style.transform]="'translateX(-' + currentIndex * 100 + '%)'"
-      >
+  <app-header></app-header>
+  <main class="main">
+    <section class="hero-card">
+      <div class="carousel">
         <div
-          class="slide"
-          *ngFor="let slide of slides"
-          [style.backgroundImage]="'url(' + slide.image + ')'"
-        ></div>
+          class="slides"
+          [style.transform]="'translateX(-' + currentIndex * 100 + '%)'"
+        >
+          <div
+            class="slide"
+            *ngFor="let slide of slides"
+            [style.backgroundImage]="'url(' + slide.image + ')'"
+          ></div>
+        </div>
+
+        <div class="hero-overlay">
+          <span class="hero-badge">
+            <img src="floareicon.ico" alt="logo" />
+          </span>
+
+          <h1 class="hero-title">
+            <span class="brand-garden">Garden</span>
+            <span class="brand-mate">Mate</span>
+          </h1>
+
+          <p class="hero-sub">
+            Discover, track and learn everything you need for a thriving garden.
+            From planting to problem solving &mdash; we're here to help your plants
+            grow their best.
+          </p>
+
+          <a routerLink="/register" class="cta-btn">
+            Get started <span>&#8250;</span>
+          </a>
+        </div>
+
+        <button class="arrow arrow-left" (click)="prev()">&#8249;</button>
+        <button class="arrow arrow-right" (click)="next()">&#8250;</button>
+
+        <div class="dots">
+          <span
+            class="dot"
+            *ngFor="let slide of slides; let i = index"
+            [class.active]="i === currentIndex"
+            (click)="goTo(i)"
+          ></span>
+        </div>
       </div>
+    </section>
 
-      <div class="hero-overlay">
-        <span class="hero-badge">
-          <img src="floareicon.ico" alt="logo" />
-        </span>
-
-        <h1 class="hero-title">
-          <span class="brand-garden">Garden</span>
-          <span class="brand-mate">Mate</span>
-        </h1>
-
-        <p class="hero-sub">
-          Discover, track and learn everything you need for a thriving garden.
-          From planting to problem solving &mdash; we're here to help your plants
-          grow their best.
-        </p>
-
-        <a routerLink="/register" class="cta-btn">
-          Get started <span>&#8250;</span>
-        </a>
-      </div>
-
-      <button
-        class="arrow arrow-left"
-        (click)="prev()"
-      >
-        &#8249;
-      </button>
-
-      <button
-        class="arrow arrow-right"
-        (click)="next()"
-      >
-        &#8250;
-      </button>
-
-      <div class="dots">
-        <span
-          class="dot"
-          *ngFor="let slide of slides; let i = index"
-          [class.active]="i === currentIndex"
-          (click)="goTo(i)"
-        ></span>
-      </div>
-    </div>
-  </section>
     <section class="bottom-row">
       <div class="feature-card"></div>
 
       <div id="login-form" class="login-card">
         <h2 class="login-title">Welcome back</h2>
         <p class="login-subtitle">Sign in to tend your garden.</p>
-       
+        
+        @if (errorMessage) {
+          <div class="error-banner">
+            {{ errorMessage }}
+          </div>
+        }
 
-       <div class="login-field">
-          <label class="login-label" for="login-email">Email address</label>
-          <input #email type="email" id="login-email" class="login-input" placeholder="ada@garden.co" />
+        <div class="field">
+          <input 
+            type="email" 
+            class="login-input" 
+            placeholder="Email address" 
+            [(ngModel)]="email" 
+            (blur)="validateEmail()" />
+          <span class="field-error" *ngIf="fieldErrors['email']">{{ fieldErrors['email'] }}</span>
         </div>
 
-        <div class="login-field">
-          <label class="login-label" for="login-password">Password</label>
+        <div class="field">
           <div class="password-wrap">
             <input
-              #password
-              id="login-password"
               [type]="showPassword ? 'text' : 'password'"
               class="login-input"
-              placeholder="8+ characters"
+              placeholder="Password"
+              [(ngModel)]="password"
+              (blur)="validatePassword()"
             />
-            <button class="eye-btn" (click)="togglePassword()">&#128065;</button>
+            <button type="button" class="eye-btn" (click)="togglePassword()">&#128065;</button>
           </div>
-        </div> 
+          <span class="field-error" *ngIf="fieldErrors['password']">{{ fieldErrors['password'] }}</span>
+        </div>
+        <!-- </div> 
         @if (errorMessage) {
           <div class="error-banner">
             <mat-icon class="error-icon">error_outline</mat-icon>
             <span>{{ errorMessage }}</span>
           </div>
-      }
+      } -->
 
-       
-
-
-        <button class="login-submit" (click)="onLoginSubmit(email.value, password.value)">Log In</button>
+        <button class="login-submit" (click)="onLoginSubmit()">Log In</button>
 
         <div class="login-links">
           <a routerLink="/register" class="link-create">Create Account</a>
