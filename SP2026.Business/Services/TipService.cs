@@ -285,10 +285,6 @@ public class TipService : ITipService
             throw new KeyNotFoundException("Entity not found");
         }
 
-        if (entity.User.Id != userId)
-        {
-            throw new UnauthorizedAccessException("You are not allowed to delete this tip.");
-        }
         var currentUser = await _userRepository.GetByIdAsync(userId);
 
         if (currentUser is null)

@@ -9,6 +9,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
     [Collection("IntegrationTests")]
     public class ImageControllerTest(IntegrationTestFactory factory) : BaseIntegrationTest(factory)
     {
+        private static readonly Guid TestUserId = Guid.Parse("12345678-1234-1234-1234-123456789012");
         [Fact]
         public async Task GetAll_ShouldReturnAllImagesFromDatabase()
         {
@@ -84,7 +85,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
         {
             var user = new UserEntity
             {
-                Id = Guid.NewGuid(),
+                Id = TestUserId,
                 Username = "Castamere",
                 PasswordHash = "Lanister",
                 Email = "gold@gmail.com",
@@ -127,7 +128,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
         {
             var user = new UserEntity
             {
-                Id = Guid.NewGuid(),
+                Id = TestUserId,
                 Username = "Castamere",
                 PasswordHash = "Lanister",
                 Email = "gold@gmail.com",
