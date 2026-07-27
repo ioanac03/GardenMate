@@ -23,7 +23,7 @@ namespace SP2026.Business.Services
         private readonly IFileService _fileService;
         private readonly IValidator<IFormFile> _fileValidator;
 
-        public ImageService(IImageRepository imageRepository, IRepository<UserEntity> userRepository, IWebHostEnvironment webHostEnvironment, IRepository<PlantEntity> plantRepository, IFileService fileService, IRepository<TipEntity> tipRepository, IValidator<IFormFile> fileValidator)
+        public ImageService(IImageRepository imageRepository, IRepository<UserEntity> userRepository, IWebHostEnvironment webHostEnvironment, IRepository<PlantEntity> plantRepository, IFileService fileService, IValidator<IFormFile> fileValidator)
         {
             _imageRepository = imageRepository;
             _userRepository = userRepository;
@@ -108,6 +108,10 @@ namespace SP2026.Business.Services
             {
                 throw new KeyNotFoundException("User not found");
             }
+            if (entity.User.Id != userId)
+            {
+                throw new UnauthorizedAccessException("You are not allowed to modify this image.");
+            }
             entity.FilePath = model.FilePath;
             entity.ContentType = model.ContentType;
             entity.FileName = model.FileName;
@@ -116,12 +120,17 @@ namespace SP2026.Business.Services
         }
 
         //DELETE
-        public async Task Delete(Guid id)
+        public async Task Delete(Guid id, Guid userId)
         {
-            var entity = await _imageRepository.GetByIdAsync(id);
+            var entity = await _imageRepository.GetByIdWithDetailsAsync(id);
             if (entity == null)
             {
                 throw new KeyNotFoundException("Entity was not found");
+            }
+
+            if (entity.User.Id != userId)
+            {
+                throw new UnauthorizedAccessException("You are not allowed to delete this image.");
             }
 
             string wwwRootPath = _webHostEnvironment.WebRootPath;

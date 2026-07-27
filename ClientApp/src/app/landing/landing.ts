@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from '../shared/components/header/header';
+import { MatIconModule } from '@angular/material/icon';
 
 interface Slide {
   image: string;
@@ -11,7 +12,7 @@ interface Slide {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, RouterLink, HeaderComponent],
+  imports: [CommonModule, RouterLink, HeaderComponent,MatIconModule],
   templateUrl: './landing.html',
   styleUrls: ['./landing.scss'],
 })
@@ -109,9 +110,9 @@ export class LandingComponent implements OnInit, OnDestroy {
         console.error('Invalid email or password!', err);
 
         if (err.status === 0) {
-          this.errorMessage = 'Serverul este oprit sau indisponibil.';
+          this.errorMessage = 'We couldn’t connect to the server. Please try again in a few moments.';
         } else {
-          this.errorMessage = err.error?.message || 'Email sau parolă incorectă!';
+          this.errorMessage = err.error?.message || 'The email or password you entered is incorrect.';
         }
         this.cdr.markForCheck();
     }

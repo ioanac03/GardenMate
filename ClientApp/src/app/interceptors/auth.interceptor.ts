@@ -2,17 +2,17 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
-import { catchError, switchMap, throwError } from 'rxjs';
+import { catchError, switchMap, throwError, Observable, shareReplay ,tap} from 'rxjs';
+import { AuthResponseModel } from '../../models/auth-response.interface';
 
-// Functional HTTP interceptor that runs before every outgoing request.
-// It reads the stored JWT from AuthService and adds it to the Authorization header
-// so protected API endpoints (e.g. [Authorize] or [Authorize(Roles = "Admin")]) accept the request.
+// Refresh call partajat între toate request-urile care primesc 401 în același timp.
+let refreshInProgress$: Observable<AuthResponseModel> | null = null;
+
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const router = inject(Router);
   const token = authService.getToken();
 
-  // Excludem logout ȘI refresh din logica de retry automat
   if (req.url.endsWith('/api/Auth/logout') || req.url.endsWith('/api/Auth/refresh')) {
     let clonedReq = req;
     if (token) {
@@ -21,10 +21,13 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         withCredentials: true,
       });
     }
+
     return next(clonedReq).pipe(
       catchError((err) => {
-        authService.clearToken();
-        router.navigate(['/login']);
+        if (req.url.endsWith('/api/Auth/logout') || req.url.endsWith('/api/Auth/refresh')) {
+          authService.clearToken();
+          router.navigate(['/landing']);
+        }
         return throwError(() => err);
       })
     );
@@ -40,18 +43,26 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(clonedReq).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {
-        return authService.refreshToken().pipe(
+        // Dacă un refresh e deja în desfășurare, ne "agățăm" de el în loc să pornim unul nou.
+        if (!refreshInProgress$) {
+          refreshInProgress$ = authService.refreshToken().pipe(
+            tap(() => (refreshInProgress$ = null)),
+            catchError((refreshError) => {
+              refreshInProgress$ = null;
+              authService.clearToken();
+              router.navigate(['/landing']);
+              return throwError(() => refreshError);
+            }),
+            shareReplay(1)
+          );
+        }
+
+        return refreshInProgress$.pipe(
           switchMap((response) => {
             const retryReq = req.clone({
               setHeaders: { Authorization: `Bearer ${response.accessToken}` },
-              withCredentials: true,
             });
             return next(retryReq);
-          }),
-          catchError((refreshError) => {
-            authService.clearToken();
-            router.navigate(['/landing']);
-            return throwError(() => refreshError);
           })
         );
       }

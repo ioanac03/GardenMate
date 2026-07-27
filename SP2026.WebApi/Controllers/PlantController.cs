@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
+using System.Security.Claims;
 
 namespace SP2026.WebApi.Controllers
 {
@@ -33,7 +34,8 @@ namespace SP2026.WebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] PlantCreateModel model)
         {
-
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            model.IdUser = userId;
             await _plantService.Create(model);
             return CreatedAtAction(nameof(Get), model);
 
@@ -42,7 +44,8 @@ namespace SP2026.WebApi.Controllers
         [HttpPut("{plantId}")]
         public async Task<IActionResult> Put(Guid plantId, [FromBody] PlantCreateModel model)
         {
-            await _plantService.Update(plantId, model);
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            await _plantService.Update(plantId, model, userId);
             return NoContent();
 
         }
@@ -51,8 +54,8 @@ namespace SP2026.WebApi.Controllers
         // Putem sterge plantele individual de la User, dar daca stergem User-ul, se vor sterge si plantele asociate lui.
         public async Task<IActionResult> Delete(Guid plantId)
         {
-
-            await _plantService.Delete(plantId);
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            await _plantService.Delete(plantId,userId);
             return NoContent();
 
         }

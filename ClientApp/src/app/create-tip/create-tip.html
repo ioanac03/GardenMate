@@ -1,5 +1,48 @@
 <div class="page">
   <app-header></app-header>
+    <div class="photo-preview-overlay" *ngIf="previewUrl">
+    <div class="photo-preview-card">
+      <img [src]="previewUrl" alt="Preview" />
+
+      <div class="error-message" *ngIf="photoErrorMessage">
+        <mat-icon class="error-icon">error_outline</mat-icon>
+        <span>{{ photoErrorMessage }}</span>
+      </div>
+
+      <div class="preview-actions">
+        <button type="button" (click)="removePhoto()">
+          <mat-icon>close</mat-icon> Remove
+        </button>
+        <button type="button" (click)="replacePhoto(fileInput)">
+          <mat-icon>refresh</mat-icon> Replace
+        </button>
+        <button type="button" class="submit-btn" (click)="onSubmitPhoto()">
+          <mat-icon>check</mat-icon> Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-preview-overlay" *ngIf="photoErrorMessage && !previewUrl">
+  <div class="photo-preview-card error-card">
+    <div class="dialog-title">
+      <mat-icon color="warn">error_outline</mat-icon>
+      <span>Invalid Image</span>
+    </div>
+    <div class="error-message">
+      <span>{{ photoErrorMessage }}</span>
+    </div>
+
+    <div class="preview-actions">
+      <button type="button" (click)="cancelPhotoError()">
+        <mat-icon>close</mat-icon> Cancel
+      </button>
+      <button type="button" class="submit-btn" (click)="replacePhoto(fileInput)">
+        <mat-icon>refresh</mat-icon> Replace
+      </button>
+    </div>
+  </div>
+</div>
 
   <main class="main">
 
@@ -13,14 +56,14 @@
         <p>
           Share your gardening experience with the community.
         </p>
+        <div class="error-message" *ngIf="errorMessage" #errorRef>
+            <mat-icon class="error-icon">error_outline</mat-icon>
+            <span>{{ errorMessage }}</span>
+        </div>
+
 
         <form [formGroup]="tipForm" (ngSubmit)="onSubmit()">
-          @if (errorMessage) {
-            <div class="error-banner">
-              {{ errorMessage }}
-            </div>
-          }
-
+        
           <div class="field">
             <mat-form-field appearance="outline" class="form-field">
             <mat-label>Title</mat-label>
@@ -38,6 +81,7 @@
           <mat-label>Category</mat-label>
             <mat-select formControlName="category">
               <mat-option value="Watering">Watering</mat-option>
+              <mat-option value="Pruning">Pruning</mat-option>
               <mat-option value="Fertilizing">Fertilizing</mat-option>
               <mat-option value="Repotting">Repotting</mat-option>
               <mat-option value="PestControl">PestControl</mat-option>
@@ -63,13 +107,13 @@
       </div>
     }
 
-    <input
-      type="file"
-      #fileInput
-      hidden
-      accept="image/*"
-      (change)="onAddPhoto($event)"
-    />
+  <input
+  type="file"
+  #fileInput
+  hidden
+  accept="image/jpeg,image/png"
+  (change)="onFileSelected($event)"
+/>
 
     <div class="image-actions">
       <button
@@ -196,8 +240,10 @@
   </mat-error>
   </mat-form-field>
 </div>
+          
 
           <div class="actions">
+            
             <button type="reset" class="cancel-btn">
               Cancel
             </button>

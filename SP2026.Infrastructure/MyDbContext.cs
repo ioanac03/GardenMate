@@ -25,7 +25,7 @@ public class MyDbContext : DbContext
         builder.Entity<ImageEntity>()
             .HasOne(i => i.User)
             .WithMany(u => u.Images)
-            .HasForeignKey("IdUser"); 
+            .HasForeignKey("IdUser");
         // Sunt adaugate aici aceste linii de HasForeignKey pentru 
         // a fi sigur da EFCore va folosi aceleasi nume pentru FK
 
@@ -227,5 +227,165 @@ public class MyDbContext : DbContext
                 CommonMistakes = "Cutting too much"
             }
         );
+
+        // Seed data for user 2
+        var userId2 = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
+
+        builder.Entity<UserEntity>().HasData(new UserEntity
+        {
+            Id = userId2,
+            Email = "gardenMateManager@gmail.com",
+            PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=", //the password is hash123
+            Username = "Manager",
+            ProfilePicture = ProfilePictures.Poza1
+        });
+
+        var plant1Id2 = Guid.Parse("a2b2c3d4-e5f6-47ae-a8b1-1234567890aa");
+        var plant2Id2 = Guid.Parse("b2b2c3d4-e5f6-47ae-a8b1-1234567890bb");
+        var plant3Id2 = Guid.Parse("c2b2c3d4-e5f6-47ae-a8b1-1234567890cc");
+
+        builder.Entity<PlantEntity>().HasData(
+            new
+            {
+                Id = plant1Id2,
+                IdUser = userId2,
+                Name = "Cactus",
+                SoilType = SoilType.Loam,
+                PlantType = PlantType.Succulent,
+                PlantingDate = new DateOnly(2026, 7, 26),
+                TempMax = 20.0,
+                WaterFrequency = Water.TwiceAWeek,
+                Difficulty = Difficulty.Easy,
+                Location = PlantLocation.Indoor
+            },
+            new
+            {
+                Id = plant2Id2,
+                IdUser = userId2,
+                Name = "Hydrangea",
+                SoilType = SoilType.Clay,
+                PlantType = PlantType.Flower,
+                PlantingDate = new DateOnly(2026, 6, 26),
+                TempMax = 28.0,
+                WaterFrequency = Water.FourTimesAWeek,
+                Difficulty = Difficulty.Medium,
+                Location = PlantLocation.Outdoor
+            },
+            new
+            {
+                Id = plant3Id2,
+                IdUser = userId2,
+                Name = "Peach Tree",
+                SoilType = SoilType.Clay,
+                PlantType = PlantType.Tree,
+                PlantingDate = new DateOnly(2026, 5, 25),
+                TempMax = 25.0,
+                WaterFrequency = Water.TwiceAWeek,
+                Difficulty = Difficulty.Medium,
+                Location = PlantLocation.Outdoor
+            }
+        );
+
+        // Images (each image references a plant)
+        var image1Id2 = Guid.Parse("33333333-3333-3333-3333-333333333334");
+        var image2Id2 = Guid.Parse("33333333-3333-3333-3333-333333333335");
+        var image3Id2 = Guid.Parse("33333333-3333-3333-3333-333333333336");
+
+        builder.Entity<ImageEntity>().HasData(
+            new
+            {
+                Id = image1Id2,
+                IdUser = userId2,
+                IdPlant = plant1Id2,
+                FilePath = "/uploads/images/cactus.jpg",
+                ContentType = "image/jpeg",
+                FileName = "cactus.jpg",
+                UploadedAt = new DateTime(2026, 7, 26, 0, 0, 0, DateTimeKind.Utc)
+            },
+            new
+            {
+                Id = image2Id2,
+                IdUser = userId2,
+                IdPlant = plant2Id2,
+                FilePath = "/uploads/images/hydrangea.jpg",
+                ContentType = "image/jpeg",
+                FileName = "hydrangea.jpg",
+                UploadedAt = new DateTime(2026, 7, 26, 0, 0, 0, DateTimeKind.Utc)
+            },
+            new
+            {
+                Id = image3Id2,
+                IdUser = userId2,
+                IdPlant = plant3Id2,
+                FilePath = "/uploads/images/peachtree.jpg",
+                ContentType = "image/jpeg",
+                FileName = "peachtree.jpg",
+                UploadedAt = new DateTime(2026, 7, 25, 0, 0, 0, DateTimeKind.Utc)
+            }
+        );
+
+        // Tips referencing plants and images
+        var tip1Id2 = Guid.Parse("d4b2c3d4-e5f6-47ae-a8b1-1234567890dd");
+        var tip2Id2 = Guid.Parse("d5b2c3d4-e5f6-47ae-a8b1-1234567890de");
+        var tip3Id2 = Guid.Parse("d6b2c3d4-e5f6-47ae-a8b1-1234567890df");
+
+        builder.Entity<TipEntity>().HasData(
+            new
+            {
+                Id = tip1Id2,
+                IdUser = userId2,
+                IdPlant = plant1Id2,
+                IdImage = image1Id2,
+                Title = "Watering Cactus",
+                Category = CategoryType.Watering,
+                Date = new DateOnly(2026, 7, 26),
+                Season = SeasonType.Summer,
+                Instructions = "I think i water it too much",
+                Tools = "None",
+                BestTiming = "Morning",
+                CommonMistakes = "Overwatering"
+            },
+            new
+            {
+                Id = tip2Id2,
+                IdUser = userId2,
+                IdPlant = plant2Id2,
+                IdImage = image2Id2,
+                Title = "I discovered a good fertilizer for my hydrangea",
+                Category = CategoryType.Fertilizing,
+                Date = new DateOnly(2026, 7, 26),
+                Season = SeasonType.Summer,
+                Instructions = "Fertilize every 2 weeks.",
+                Tools = "Fertilizer",
+                BestTiming = "Evening",
+                CommonMistakes = "Underfeeding"
+            },
+            new
+            {
+                Id = tip3Id2,
+                IdUser = userId2,
+                IdPlant = plant3Id2,
+                IdImage = image3Id2,
+                Title = "Peach Tree is easy to mantain",
+                Category = CategoryType.Pruning,
+                Date = new DateOnly(2026, 7, 25),
+                Season = SeasonType.Spring,
+                Instructions = "This tree only needs sun and watering",
+                Tools = "water",
+                BestTiming = "Morning",
+                CommonMistakes = "Forget to water it"
+            }
+        );
+
+        var userId3 = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccccc");
+
+        builder.Entity<UserEntity>().HasData(new UserEntity
+        {
+            Id = userId3,
+            Email = "admin@gmail.com",
+            PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=", //the password is hash123
+            Username = "admin",
+            ProfilePicture = ProfilePictures.Poza4
+        });
     }
 }

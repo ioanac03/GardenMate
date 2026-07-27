@@ -230,22 +230,19 @@ export class TipsComponent implements OnInit {
  applyFilters(): void {
   // daca filtrul de plant name e activ, ia din backend
   if (this.filterPlantName) {
-    
     this.tipsService.getByPlantName(this.filterPlantName).subscribe({
       next: (tips) => {
-       
         this.enrichAndSetTips(tips);
-       
+        // aplica restul filtrelor local pe rezultatul de la backend
         this.applyLocalFilters();
       },
       error: (e) => {
-         
         this.userTips = [];
         this.cdr.detectChanges();
       }
     });
   } else {
-    
+    // fara plant name, filtreaza local din allUserTips
     this.userTips = [...this.allUserTips];
     this.applyLocalFilters();
   }

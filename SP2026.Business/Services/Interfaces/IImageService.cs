@@ -16,6 +16,6 @@ namespace SP2026.Business.Services.Interfaces
 
         Task Update(Guid id, Guid userId, ImageCreateModel model);
 
-        Task Delete(Guid id);
+        Task Delete(Guid id, Guid userId);
     }
 }
