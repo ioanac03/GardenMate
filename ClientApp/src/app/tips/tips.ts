@@ -27,9 +27,9 @@ interface UserTip {
   idUser: string;
   idImage?: string | null;
   title: string;
-  category: string | number;    
+  category: string | number;
   date: string;
-  season: string | number;      
+  season: string | number;
   instructions: string;
   imageUrl: string;
   username?: string;
@@ -53,8 +53,6 @@ interface UserTip {
   templateUrl: './tips.html',
   styleUrls: ['./tips.scss'],
 })
-
-
 export class TipsComponent implements OnInit {
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage =
@@ -67,14 +65,35 @@ export class TipsComponent implements OnInit {
   filterSeason = '';
   filterPlantType = '';
   filterPlantName = '';
-  plantNames : string[] = [];
+  plantNames: string[] = [];
   sortOrder: 'newest' | 'oldest' = 'newest';
 
-  categories = ['Watering', 'Pruning', 'Fertilizing', 'Planting', 'Harvesting', ,'Repotting','PestControl', 'GeneralCare'];
+  categories = [
+    'Watering',
+    'Pruning',
+    'Fertilizing',
+    'Planting',
+    'Harvesting',
+    ,
+    'Repotting',
+    'PestControl',
+    'GeneralCare',
+  ];
   seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
-  plantTypes = ['Succulent', 'Cactus', 'Flower', 'Vegetable', 'Herb', 'Tree', 'Shrub', 'Fern', 'Vine', 'Other'];
+  plantTypes = [
+    'Succulent',
+    'Cactus',
+    'Flower',
+    'Vegetable',
+    'Herb',
+    'Tree',
+    'Shrub',
+    'Fern',
+    'Vine',
+    'Other',
+  ];
 
-  allUserTips: UserTip[] = [];  
+  allUserTips: UserTip[] = [];
   userTips: UserTip[] = [];
   isPaused = false;
 
@@ -85,7 +104,7 @@ export class TipsComponent implements OnInit {
     private userService: UsersService,
     private cdr: ChangeDetectorRef,
     private dialog: MatDialog,
-    private plantService: PlantService
+    private plantService: PlantService,
   ) {}
 
   premadeTips: PremadeTip[] = [
@@ -150,12 +169,10 @@ export class TipsComponent implements OnInit {
       flipped: false,
     },
   ];
-  
+
   get latestTips(): UserTip[] {
-  return [...this.userTips]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 3);
-}
+    return [...this.userTips].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  }
 
   ngOnInit(): void {
     this.loadAllTips();
@@ -163,21 +180,22 @@ export class TipsComponent implements OnInit {
   }
 
   private loadPlantNames(): void {
-  this.plantService.getAllPlants().subscribe({
-    next: (plants) => {
-      this.plantNames = [...new Set(plants.map((p: any) => p.name))].sort();
-      this.cdr.detectChanges();
-    }
-  });
-}
+    this.plantService.getAllPlants().subscribe({
+      next: (plants) => {
+        this.plantNames = [...new Set(plants.map((p: any) => p.name))].sort();
+        this.cdr.detectChanges();
+      },
+    });
+  }
 
   private loadAllTips(): void {
     this.tipsService.getAll().subscribe({
       next: (tips) => {
-        this.userTips = tips.map(tip => ({
+        this.userTips = tips.map((tip) => ({
           ...tip,
           imageUrl: this.placeholderImage,
           username: 'Loading...',
+          profilePicture: this.resolveProfilePicture(tip.user),
           plantName: tip.plant?.name || '—',
           plantType: tip.plant?.plantType || '—',
         }));
@@ -185,8 +203,8 @@ export class TipsComponent implements OnInit {
         this.allUserTips = [...this.userTips];
         this.cdr.detectChanges();
 
-        this.userTips.forEach(tip => this.loadTipExtras(tip));
-      }
+        this.userTips.forEach((tip) => this.loadTipExtras(tip));
+      },
     });
   }
 
@@ -200,25 +218,34 @@ export class TipsComponent implements OnInit {
             const formattedPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
             tip.imageUrl = `${this.apiBaseUrl}${formattedPath}`;
 
-            const allTip = this.allUserTips.find(t => t.id === tip.id);
+            const allTip = this.allUserTips.find((t) => t.id === tip.id);
             if (allTip) allTip.imageUrl = tip.imageUrl;
 
             this.cdr.detectChanges();
           }
-        }
+        },
       });
     }
     const userId = tip.idUser || (tip as any).userId;
     if (userId) {
-      this.userService.getUsernameById(userId).subscribe({
-        next: (username) => {
-          tip.username = username;
+      this.userService.getUserById(userId).subscribe({
+        next: (user) => {
+          tip.username = user.username || 'Anonymous';
+          tip.profilePicture = this.resolveProfilePicture(user);
 
-          const allTip = this.allUserTips.find(t => t.id === tip.id);
-          if (allTip) allTip.username = username;
+          const allTip = this.allUserTips.find((t) => t.id === tip.id);
+          if (allTip) {
+            allTip.username = tip.username;
+            allTip.profilePicture = tip.profilePicture;
+          }
 
           this.cdr.detectChanges();
-        }
+        },
+        error: () => {
+          tip.username = 'Anonymous';
+          tip.profilePicture = '/profile-pictures/1.png';
+          this.cdr.detectChanges();
+        },
       });
     }
   }
@@ -227,48 +254,48 @@ export class TipsComponent implements OnInit {
     this.showFilters = !this.showFilters;
   }
 
- applyFilters(): void {
-  // daca filtrul de plant name e activ, ia din backend
-  if (this.filterPlantName) {
-    this.tipsService.getByPlantName(this.filterPlantName).subscribe({
-      next: (tips) => {
-        this.enrichAndSetTips(tips);
-        // aplica restul filtrelor local pe rezultatul de la backend
-        this.applyLocalFilters();
-      },
-      error: () => {
-        this.userTips = [];
-        this.cdr.detectChanges();
+  applyFilters(): void {
+    // daca filtrul de plant name e activ, ia din backend
+    if (this.filterPlantName) {
+      this.tipsService.getByPlantName(this.filterPlantName).subscribe({
+        next: (tips) => {
+          this.enrichAndSetTips(tips);
+          // aplica restul filtrelor local pe rezultatul de la backend
+          this.applyLocalFilters();
+        },
+        error: () => {
+          this.userTips = [];
+          this.cdr.detectChanges();
+        },
+      });
+    } else {
+      // fara plant name, filtreaza local din allUserTips
+      this.userTips = [...this.allUserTips];
+      this.applyLocalFilters();
+    }
+  }
+
+  private applyLocalFilters(): void {
+    let filtered = this.userTips.filter((tip) => {
+      if (this.filterCategory && tip.category !== this.filterCategory) return false;
+      if (this.filterSeason && tip.season !== this.filterSeason) return false;
+      if (this.filterPlantType && tip.plantType !== this.filterPlantType) return false;
+      return true;
+    });
+
+    filtered.sort((a, b) => {
+      if (this.sortOrder === 'newest') {
+        return b.date.localeCompare(a.date);
+      } else {
+        return a.date.localeCompare(b.date);
       }
     });
-  } else {
-    // fara plant name, filtreaza local din allUserTips
-    this.userTips = [...this.allUserTips];
-    this.applyLocalFilters();
+
+    this.userTips = filtered;
+    this.cdr.detectChanges();
   }
-}
 
-private applyLocalFilters(): void {
-  let filtered = this.userTips.filter(tip => {
-    if (this.filterCategory && tip.category !== this.filterCategory) return false;
-    if (this.filterSeason && tip.season !== this.filterSeason) return false;
-    if (this.filterPlantType && tip.plantType !== this.filterPlantType) return false;
-    return true;
-  });
-
-  filtered.sort((a, b) => {
-    if (this.sortOrder === 'newest') {
-      return b.date.localeCompare(a.date);
-    } else {
-      return a.date.localeCompare(b.date);
-    }
-  });
-
-  this.userTips = filtered;
-  this.cdr.detectChanges();
-}
-
-private resolveProfilePicture(profilePicture: unknown): string {
+  private resolveProfilePicture(profilePicture: unknown): string {
     if (profilePicture == null) {
       return '/profile-pictures/1.png';
     }
@@ -304,16 +331,15 @@ private resolveProfilePicture(profilePicture: unknown): string {
   }
 
   clearFilters(): void {
-  this.filterCategory = '';
-  this.filterSeason = '';
-  this.filterPlantType = '';
-  this.filterPlantName = '';
-  this.sortOrder = 'newest';
-  this.userTips = [...this.allUserTips];
-  this.userTips.sort((a, b) => b.date.localeCompare(a.date));
-  this.cdr.detectChanges();
-}
-
+    this.filterCategory = '';
+    this.filterSeason = '';
+    this.filterPlantType = '';
+    this.filterPlantName = '';
+    this.sortOrder = 'newest';
+    this.userTips = [...this.allUserTips];
+    this.userTips.sort((a, b) => b.date.localeCompare(a.date));
+    this.cdr.detectChanges();
+  }
 
   onSearch(): void {
     const keyword = this.searchTerm.trim();
@@ -347,13 +373,13 @@ private resolveProfilePicture(profilePicture: unknown): string {
       plantType: String(tip.plant?.plantType ?? '—'),
       category: String(tip.category),
       season: String(tip.season),
-  }));
-   this.cdr.detectChanges();
+    }));
+    this.cdr.detectChanges();
 
-   // sortare by newest (default)
-  this.userTips.sort((a, b) => b.date.localeCompare(a.date));
-  this.allUserTips = [...this.userTips];
-  this.cdr.detectChanges();
+    // sortare by newest (default)
+    this.userTips.sort((a, b) => b.date.localeCompare(a.date));
+    this.allUserTips = [...this.userTips];
+    this.cdr.detectChanges();
 
     this.userTips.forEach((tip) => {
       const imgId = tip.idImage || (tip as any).imageId;
@@ -372,13 +398,13 @@ private resolveProfilePicture(profilePicture: unknown): string {
 
       const userId = tip.idUser || (tip as any).userId;
       if (userId) {
-        this.userService.getUsernameById(userId).subscribe({
-          next: (username) => {
-            tip.username = username;
-            tip.profilePicture = this.resolveProfilePicture(userId.profilePicture)
+        this.userService.getUserById(userId).subscribe({
+          next: (user) => {
+            tip.username = user.username || 'Anonymous';
+            tip.profilePicture = this.resolveProfilePicture(user);
             this.cdr.detectChanges();
           },
-           error: () => {
+          error: () => {
             tip.username = 'Anonymous';
             tip.profilePicture = '/profile-pictures/1.png';
             this.cdr.detectChanges();
