@@ -12,8 +12,8 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260726223641_Seed data 2")]
-    partial class Seeddata2
+    [Migration("20260727084324_Seed data")]
+    partial class Seeddata
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -127,7 +127,7 @@ namespace SP2026.Infrastructure.Migrations
                             FilePath = "/uploads/images/cactus.jpg",
                             IdPlant = new Guid("a2b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
                             IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                            UploadedAt = new DateTime(2026, 7, 27, 0, 0, 0, 0, DateTimeKind.Utc)
+                            UploadedAt = new DateTime(2026, 7, 26, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -239,7 +239,7 @@ namespace SP2026.Infrastructure.Migrations
                             Location = 0,
                             Name = "Cactus",
                             PlantType = 0,
-                            PlantingDate = new DateOnly(2026, 7, 27),
+                            PlantingDate = new DateOnly(2026, 7, 26),
                             SoilType = 4,
                             TempMax = 20.0,
                             WaterFrequency = 2
@@ -401,7 +401,7 @@ namespace SP2026.Infrastructure.Migrations
                             BestTiming = "Morning",
                             Category = 0,
                             CommonMistakes = "Overwatering",
-                            Date = new DateOnly(2026, 7, 27),
+                            Date = new DateOnly(2026, 7, 26),
                             IdImage = new Guid("33333333-3333-3333-3333-333333333334"),
                             IdPlant = new Guid("a2b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
                             IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
@@ -483,6 +483,14 @@ namespace SP2026.Infrastructure.Migrations
                             PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=",
                             ProfilePicture = 0,
                             Username = "Manager"
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
+                            Email = "admin@gmail.com",
+                            PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=",
+                            ProfilePicture = 3,
+                            Username = "admin"
                         });
                 });
 

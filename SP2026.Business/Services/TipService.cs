@@ -237,9 +237,26 @@ public class TipService : ITipService
             throw new KeyNotFoundException("Entity not found");
         }
 
-        if (entity.User.Id != userId)
+        var currentUser = await _userRepository.GetByIdAsync(userId);
+
+        if (currentUser is null)
         {
-            throw new UnauthorizedAccessException("You are not allowed to modify this tip.");
+            throw new UnauthorizedAccessException("Current user was not found.");
+        }
+
+        var isAdmin = string.Equals(
+            currentUser.Username?.Trim(),
+            "admin",
+            StringComparison.OrdinalIgnoreCase
+        );
+
+        var isOwner = entity.User.Id == userId;
+
+        if (!isAdmin && !isOwner)
+        {
+            throw new UnauthorizedAccessException(
+                "You are not allowed to delete this tip."
+            );
         }
 
         entity.Title = model.Title;
@@ -264,12 +281,26 @@ public class TipService : ITipService
             throw new KeyNotFoundException("Entity not found");
         }
 
-        var isAdmin = string.Equals(entity.User?.Username?.Trim(), "admin", StringComparison.OrdinalIgnoreCase);
-        var isOwner = entity.User?.Id == userId;
+        var currentUser = await _userRepository.GetByIdAsync(userId);
+
+        if (currentUser is null)
+        {
+            throw new UnauthorizedAccessException("Current user was not found.");
+        }
+
+        var isAdmin = string.Equals(
+            currentUser.Username?.Trim(),
+            "admin",
+            StringComparison.OrdinalIgnoreCase
+        );
+
+        var isOwner = entity.User.Id == userId;
 
         if (!isAdmin && !isOwner)
         {
-            throw new UnauthorizedAccessException("You are not allowed to delete this tip.");
+            throw new UnauthorizedAccessException(
+                "You are not allowed to delete this tip."
+            );
         }
 
         var comments = _commentRepository.Find(c => c.Tip.Id == id).ToList();

@@ -376,5 +376,16 @@ public class MyDbContext : DbContext
                 CommonMistakes = "Forget to water it"
             }
         );
+
+        var userId3 = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccccc");
+
+        builder.Entity<UserEntity>().HasData(new UserEntity
+        {
+            Id = userId3,
+            Email = "admin@gmail.com",
+            PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=", //the password is hash123
+            Username = "admin",
+            ProfilePicture = ProfilePictures.Poza4
+        });
     }
 }

@@ -30,12 +30,12 @@ namespace SP2026.WebApi.Controllers
 
         [Authorize]
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] CommentCreateModel model)
+        public async Task<ActionResult<CommentModel>> Post([FromBody] CommentCreateModel model)
         {
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             model.IdUser = userId;
-            await _commentService.Create(model);
-            return CreatedAtAction(nameof(Get), model);
+            var createdComment = await _commentService.Create(model);
+            return CreatedAtAction(nameof(Get), new { id = createdComment.Id }, createdComment);
 
         }
 
