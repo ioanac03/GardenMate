@@ -10,7 +10,7 @@
       </div>
 
       <div class="preview-actions">
-        <button type="button" (click)="removePhoto()">
+        <button type="button" (click)="removePhoto()" style="color: #8a5a62;">
           <mat-icon>close</mat-icon> Remove
         </button>
         <button type="button" (click)="replacePhoto(fileInput)">
@@ -157,9 +157,9 @@
   </mat-form-field>
 
   <mat-form-field appearance="outline" class="form-field" *ngIf="plants.length === 0">
-    <mat-label>Plant</mat-label>
-    
-  </mat-form-field>
+  <mat-label>Plant</mat-label>
+  <input matInput disabled placeholder="No plants available" />
+</mat-form-field>
 </div>
 
 <!-- Season -->

@@ -47,7 +47,7 @@ export class CreateTip {
   errorMessage: string | null = null;
   tipForm!: FormGroup;
   
-  readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
+  readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'""()\-]+$/;
 
   previewUrl: string | null = null;
   photoErrorMessage = '';
