@@ -11,5 +11,5 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./loading-spinner.scss']
 })
 export class LoadingSpinnerComponent {
-  @Input() size: number = 20; // Poți schimba dimensiunea din exterior dacă ai nevoie
+  @Input() size: number = 20; 
 }

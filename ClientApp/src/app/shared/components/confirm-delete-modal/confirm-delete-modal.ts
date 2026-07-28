@@ -4,7 +4,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 export interface ConfirmDeleteData {
   type: 'tip' | 'plant' | 'comment';
-  name?: string ;
+  name?: string;
   icon?: string;
 }
 
@@ -18,22 +18,18 @@ export interface ConfirmDeleteData {
 export class ConfirmDeleteModal {
   constructor(
     private dialogRef: MatDialogRef<ConfirmDeleteModal>,
-    @Inject(MAT_DIALOG_DATA) public data: ConfirmDeleteData
+    @Inject(MAT_DIALOG_DATA) public data: ConfirmDeleteData,
   ) {}
 
   get itemName(): string {
-    return this.data.type === 'tip' ? 'Tip'
-     : this.data.type === 'plant' ? 'Plant'
-     : 'Comment';
+    return this.data.type === 'tip' ? 'Tip' : this.data.type === 'plant' ? 'Plant' : 'Comment';
   }
 
   get displayName(): string {
-    return this.data.name
-      ? `${this.itemName}: ${this.data.name}`
-      : this.itemName;
+    return this.data.name ? `${this.itemName}: ${this.data.name}` : this.itemName;
   }
 
-   get iconSrc(): string {
+  get iconSrc(): string {
     if (this.data.icon) {
       return this.data.icon;
     }

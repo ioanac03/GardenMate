@@ -50,14 +50,14 @@
         >Dashboard</a
       >
       <a
-    *ngIf="authService.isAdmin()"
-    class="nav-item"
-    routerLink="/admin-dashboard"
-    routerLinkActive="active"
-    (click)="closeSidebar()"
-  >
-    Admin Dashboard
-  </a>
+        *ngIf="authService.isAdmin()"
+        class="nav-item"
+        routerLink="/admin-dashboard"
+        routerLinkActive="active"
+        (click)="closeSidebar()"
+      >
+        Admin Dashboard
+      </a>
       <a class="nav-item" routerLink="/tips" routerLinkActive="active" (click)="closeSidebar()"
         >Tips</a
       >

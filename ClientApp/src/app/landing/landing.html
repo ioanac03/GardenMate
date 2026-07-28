@@ -90,13 +90,6 @@
             >{{ fieldErrors['password'] }}</span
           >
         </div>
-        <!-- </div> 
-        @if (errorMessage) {
-          <div class="error-banner">
-            <mat-icon class="error-icon">error_outline</mat-icon>
-            <span>{{ errorMessage }}</span>
-          </div>
-      } -->
 
         <button
           class="login-submit"
@@ -104,10 +97,8 @@
           [disabled]="isLoading"
           [class.is-loading]="isLoading"
         >
-          <!-- Textul butonului dispare sau rămâne, în funcție de preferință -->
           <span class="btn-text" *ngIf="!isLoading">Log In</span>
 
-          <!-- Loaderul reutilizabil -->
           <app-loading-spinner *ngIf="isLoading" [size]="18"></app-loading-spinner>
         </button>
         <div class="login-links">

@@ -20,74 +20,93 @@
     </section>
 
     <section class="filters" *ngIf="showFilters">
-  <div class="filters-grid">
-    <div class="filter-field">
-      <label class="filter-label">Plant Name</label>
-      <select class="filter-input" [(ngModel)]="filterPlantName" (ngModelChange)="applyFilters()">
-        <option value="">All plants</option>
-        <option *ngFor="let name of plantNames" [value]="name">{{ name }}</option>
-      </select>
-    </div>
+      <div class="filters-grid">
+        <div class="filter-field">
+          <label class="filter-label">Plant Name</label>
+          <select
+            class="filter-input"
+            [(ngModel)]="filterPlantName"
+            (ngModelChange)="applyFilters()"
+          >
+            <option value="">All plants</option>
+            <option *ngFor="let name of plantNames" [value]="name">{{ name }}</option>
+          </select>
+        </div>
 
-    <div class="filter-field">
-      <label class="filter-label">Plant Type</label>
-      <select class="filter-input" [(ngModel)]="filterPlantType" (ngModelChange)="applyFilters()">
-        <option value="">All types</option>
-        <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
-      </select>
-    </div>
+        <div class="filter-field">
+          <label class="filter-label">Plant Type</label>
+          <select
+            class="filter-input"
+            [(ngModel)]="filterPlantType"
+            (ngModelChange)="applyFilters()"
+          >
+            <option value="">All types</option>
+            <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
 
-    <div class="filter-field">
-      <label class="filter-label">Category</label>
-      <select class="filter-input" [(ngModel)]="filterCategory" (ngModelChange)="applyFilters()">
-        <option value="">All categories</option>
-        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
-      </select>
-    </div>
+        <div class="filter-field">
+          <label class="filter-label">Category</label>
+          <select
+            class="filter-input"
+            [(ngModel)]="filterCategory"
+            (ngModelChange)="applyFilters()"
+          >
+            <option value="">All categories</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
 
-    <div class="filter-field">
-      <label class="filter-label">Season</label>
-      <select class="filter-input" [(ngModel)]="filterSeason" (ngModelChange)="applyFilters()">
-        <option value="">All seasons</option>
-        <option *ngFor="let s of seasons" [value]="s">{{ s }}</option>
-      </select>
-    </div>
+        <div class="filter-field">
+          <label class="filter-label">Season</label>
+          <select class="filter-input" [(ngModel)]="filterSeason" (ngModelChange)="applyFilters()">
+            <option value="">All seasons</option>
+            <option *ngFor="let s of seasons" [value]="s">{{ s }}</option>
+          </select>
+        </div>
 
-    <div class="filter-field">
-      <label class="filter-label">Sort by date</label>
-      <div class="radio-group">
-        <label class="radio-option" [class.selected]="sortOrder === 'newest'">
-          <input type="radio" name="sortOrder" value="newest" [(ngModel)]="sortOrder" (ngModelChange)="applyFilters()" hidden />
-          Newest first
-        </label>
-        <label class="radio-option" [class.selected]="sortOrder === 'oldest'">
-          <input type="radio" name="sortOrder" value="oldest" [(ngModel)]="sortOrder" (ngModelChange)="applyFilters()" hidden />
-          Oldest first
-        </label>
+        <div class="filter-field">
+          <label class="filter-label">Sort by date</label>
+          <div class="radio-group">
+            <label class="radio-option" [class.selected]="sortOrder === 'newest'">
+              <input
+                type="radio"
+                name="sortOrder"
+                value="newest"
+                [(ngModel)]="sortOrder"
+                (ngModelChange)="applyFilters()"
+                hidden
+              />
+              Newest first
+            </label>
+            <label class="radio-option" [class.selected]="sortOrder === 'oldest'">
+              <input
+                type="radio"
+                name="sortOrder"
+                value="oldest"
+                [(ngModel)]="sortOrder"
+                (ngModelChange)="applyFilters()"
+                hidden
+              />
+              Oldest first
+            </label>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <div class="filter-actions">
-    <button class="filter-btn clear" (click)="clearFilters()">Clear all</button>
-  </div>
-</section>
+      <div class="filter-actions">
+        <button class="filter-btn clear" (click)="clearFilters()">Clear all</button>
+      </div>
+    </section>
 
     <section class="premade">
       <h2 class="section-title">Relevant Tips</h2>
       <div class="carousel-viewport">
         <div class="cards-track" [class.paused]="isPaused">
-          <div
-            class="flip-card"
-            *ngFor="let tip of loopedTips"
-            (click)="flipCard(tip)"
-          >
+          <div class="flip-card" *ngFor="let tip of loopedTips" (click)="flipCard(tip)">
             <div class="flip-inner" [class.flipped]="tip.flipped">
               <div class="flip-front">
-                <div
-                  class="card-image"
-                  [style.backgroundImage]="'url(' + tip.image + ')'"
-                ></div>
+                <div class="card-image" [style.backgroundImage]="'url(' + tip.image + ')'"></div>
                 <div class="card-theme">{{ tip.theme }}</div>
               </div>
               <div class="flip-back">
@@ -105,13 +124,15 @@
       <div class="posts">
         <article class="post" *ngFor="let post of latestTips" [routerLink]="['/tips', post.id]">
           <div class="post-head">
-            <span class="post-avatar" [style.backgroundImage]="'url(' + (post.profilePicture || '/profile-pictures/1.png') + ')'"></span>
+            <span
+              class="post-avatar"
+              [style.backgroundImage]="
+                'url(' + (post.profilePicture || '/profile-pictures/1.png') + ')'
+              "
+            ></span>
             <span class="post-user">{{ post.username }}</span>
           </div>
-          <div
-            class="post-image"
-            [style.backgroundImage]="'url(' + post.imageUrl + ')'"
-          ></div>
+          <div class="post-image" [style.backgroundImage]="'url(' + post.imageUrl + ')'"></div>
           <div class="post-body">
             <h3 class="post-title">{{ post.title }}</h3>
             <span class="post-category">{{ post.category }}</span>

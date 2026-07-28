@@ -33,7 +33,7 @@
             <p class="stat-value">{{ tips.length }}</p>
             <p class="stat-label">Posted Tips</p>
           </div>
-          <!--adaugat inapoii member since-->
+
           <div class="stat" *ngIf="memberSince">
             <p class="stat-value">{{ memberSince }}</p>
             <p class="stat-label">Member Since</p>
@@ -194,6 +194,7 @@
               name="customPlantType"
               required
               placeholder="Specify plant type"
+              [ngClass]="{ invalid: formErrors['plantType'] }"
               (input)="validateNewFlower()"
               [class.invalid]="
                 formErrors['customPlantTypeFormat'] ||

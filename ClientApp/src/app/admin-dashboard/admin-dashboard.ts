@@ -73,15 +73,18 @@ export class AdminDashboardComponent implements OnInit {
       next: ({ tips, users, plants, comments, reports }) => {
         this.reports = reports;
         const uniquePlants = new Set(
-          tips
-            .map((t: any) => t.plant?.id ?? t.idPlant)
-            .filter((id: any) => id != null)
+          tips.map((t: any) => t.plant?.id ?? t.idPlant).filter((id: any) => id != null),
         );
 
         this.stats = [
           { label: 'Tips uploaded', value: tips.length, icon: 'eco', color: 'sage' },
           { label: 'Registered users', value: users.length, icon: 'group', color: 'rose' },
-          { label: 'Plants registered', value: uniquePlants.size, icon: 'local_florist', color: 'ink' },
+          {
+            label: 'Plants registered',
+            value: uniquePlants.size,
+            icon: 'local_florist',
+            color: 'ink',
+          },
         ];
 
         this.buildCategoryBreakdown(tips);

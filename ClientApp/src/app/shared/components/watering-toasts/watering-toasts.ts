@@ -35,7 +35,6 @@ export class WateringToastsComponent implements OnInit {
 
   private checkReminders(): void {
     const userId = this.authService.getUserId();
-    console.log('TOAST userId:', userId);
     if (!userId) return;
 
     this.usersService.getUserById(userId).subscribe({

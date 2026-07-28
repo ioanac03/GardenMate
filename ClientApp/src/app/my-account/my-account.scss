@@ -698,8 +698,6 @@ $accent: #c97b3a;
   }
 }
 
-//stilizare pt picker
-
 .picture-picker {
   display: flex;
   gap: 10px;
@@ -758,7 +756,6 @@ $accent: #c97b3a;
   color: #d32f2f;
 }
 
-/* forțează un border vizibil, nu doar culoarea */
 .field-input.invalid,
 .field-input.invalid:focus {
   border: 1px solid #d32f2f !important;

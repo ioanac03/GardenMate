@@ -3,13 +3,16 @@
 
   <main class="main">
     <div class="plant-card">
-
       <div class="plant-head">
         <span class="plant-avatar">&#127793;</span>
         <span class="plant-head-name">{{ plant.name }}</span>
 
-        <button class="dots-btn" [matMenuTriggerFor]="menu" aria-label="Options"
-          *ngIf="plant.idUser === authService.getUserId()">
+        <button
+          class="dots-btn"
+          [matMenuTriggerFor]="menu"
+          aria-label="Options"
+          *ngIf="plant.idUser === authService.getUserId()"
+        >
           <mat-icon>more_vert</mat-icon>
         </button>
         <mat-menu #menu="matMenu">
@@ -34,34 +37,36 @@
 
       <div
         class="plant-image"
-        [style.backgroundImage]="'url(' + (plantImageUrl || placeholderImage) + ')'">
-      </div>
+        [style.backgroundImage]="'url(' + (plantImageUrl || placeholderImage) + ')'"
+      ></div>
 
       <div class="plant-info" *ngIf="!isEditing">
         <h1 class="plant-title">{{ plant.name }}</h1>
 
         <div class="plant-meta">
-          <span class="plant-type-badge" *ngIf="hasValue(plant.plantType)">{{ plant.plantType }}</span>
+          <span class="plant-type-badge" *ngIf="hasValue(plant.plantType)">{{
+            plant.plantType
+          }}</span>
           <span class="dot" *ngIf="hasValue(plant.plantType) && hasValue(plant.soilType)">·</span>
           <span class="meta-text" *ngIf="hasValue(plant.soilType)">{{ plant.soilType }} soil</span>
         </div>
 
         <div class="plant-facts">
           <div class="fact-row" *ngIf="hasValue(plant.waterFrequency)">
-  <mat-icon class="fact-icon">water_drop</mat-icon>
-  <div class="fact-text">
-    <span class="fact-label">Water Frequency</span>
-    <span class="fact-value">{{ plant.waterFrequency }}</span>
-  </div>
-</div>
+            <mat-icon class="fact-icon">water_drop</mat-icon>
+            <div class="fact-text">
+              <span class="fact-label">Water Frequency</span>
+              <span class="fact-value">{{ plant.waterFrequency }}</span>
+            </div>
+          </div>
 
-<div class="fact-row" *ngIf="lastWateredText">
-  <mat-icon class="fact-icon">schedule</mat-icon>
-  <div class="fact-text">
-    <span class="fact-label">Last watered</span>
-    <span class="fact-value">{{ lastWateredText }}</span>
-  </div>
-</div>
+          <div class="fact-row" *ngIf="lastWateredText">
+            <mat-icon class="fact-icon">schedule</mat-icon>
+            <div class="fact-text">
+              <span class="fact-label">Last watered</span>
+              <span class="fact-value">{{ lastWateredText }}</span>
+            </div>
+          </div>
           <div class="fact-row" *ngIf="hasValue(plant.location)">
             <mat-icon class="fact-icon">place</mat-icon>
             <div class="fact-text">
@@ -90,7 +95,10 @@
             <mat-icon class="fact-icon">signal_cellular_alt</mat-icon>
             <div class="fact-text">
               <span class="fact-label">Difficulty</span>
-              <span class="fact-value difficulty" [ngClass]="plant.difficulty.toString().toLowerCase()">
+              <span
+                class="fact-value difficulty"
+                [ngClass]="plant.difficulty.toString().toLowerCase()"
+              >
                 {{ plant.difficulty }}
               </span>
             </div>
@@ -106,29 +114,28 @@
           <input class="field-input" [(ngModel)]="editDraft.name" />
         </label>
 
-       <label class="field">
-  <span class="field-label">Plant Type</span>
-  <select
-    class="field-input"
-    [(ngModel)]="editDraft.plantType"
-    #editTypeField="ngModel"
-    name="editPlantType"
-  >
-    <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
-  </select>
+        <label class="field">
+          <span class="field-label">Plant Type</span>
+          <select
+            class="field-input"
+            [(ngModel)]="editDraft.plantType"
+            #editTypeField="ngModel"
+            name="editPlantType"
+          >
+            <option *ngFor="let type of plantTypes" [value]="type">{{ type }}</option>
+          </select>
 
-  <!-- input custom, apare doar cand e Other -->
-  <input
-    *ngIf="editDraft.plantType === 'Other'"
-    class="field-input custom-type-input"
-    [(ngModel)]="customPlantType"
-    #editCustomType="ngModel"
-    name="editCustomType"
-    required
-    placeholder="Specify plant type"
-    [class.invalid]="editCustomType.touched && editCustomType.invalid"
-  />
-</label>
+          <input
+            *ngIf="editDraft.plantType === 'Other'"
+            class="field-input custom-type-input"
+            [(ngModel)]="customPlantType"
+            #editCustomType="ngModel"
+            name="editCustomType"
+            required
+            placeholder="Specify plant type"
+            [class.invalid]="editCustomType.touched && editCustomType.invalid"
+          />
+        </label>
 
         <label class="field">
           <span class="field-label">Soil Type</span>
@@ -175,7 +182,6 @@
           </button>
         </div>
       </div>
-
     </div>
   </main>
 </div>

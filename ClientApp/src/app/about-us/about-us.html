@@ -10,12 +10,9 @@
 
     <section class="team">
       <div class="team-member" *ngFor="let member of team">
-        <div
-          class="member-photo"
-          [style.backgroundImage]="'url(' + member.image + ')'"
-        ></div>
+        <div class="member-photo" [style.backgroundImage]="'url(' + member.image + ')'"></div>
         <h3 class="member-name">{{ member.name }}</h3>
-        <p class="member-role">{{ member.role }}</p>
+        
         <p class="member-desc">{{ member.description }}</p>
       </div>
     </section>
@@ -24,20 +21,25 @@
       <h2 class="tech-title">About the Application</h2>
       <p class="tech-version">Version 1.0.0</p>
       <p class="tech-desc">
-        Garden Mate is a web application built with a modern frontend stack.
-        The interface is developed using Angular and TypeScript, with SCSS for
-        styling and a component-based architecture. The application communicates
-        with a REST API backend for authentication and data management, using a
-        relational database to store user and garden information. The design
-        follows responsive and accessible principles to ensure a smooth
-        experience across devices.
+        Garden Mate is a web application built with a modern frontend stack. The interface is
+        developed using Angular and TypeScript, with SCSS for styling and a component-based
+        architecture. The application communicates with a REST API backend for authentication and
+        data management, using a relational database to store user and garden information. The
+        design follows responsive and accessible principles to ensure a smooth experience across
+        devices.
       </p>
       <div class="tech-stack">
         <span class="stack-item">Angular</span>
         <span class="stack-item">TypeScript</span>
         <span class="stack-item">SCSS</span>
         <span class="stack-item">REST API</span>
-        <span class="stack-item">Relational DB</span>
+        <span class="stack-item">Relational DB (MySQL)</span>
+        <span class="stack-item">EF Core</span>
+        <span class="stack-item">C#</span>
+        <span class="stack-item">.NET10</span>
+        <span class="stack-item">Microsoft Excel</span>
+        <span class="stack-item">Third party Microsoft Forms</span>
+        
       </div>
     </section>
   </main>

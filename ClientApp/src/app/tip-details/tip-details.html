@@ -3,7 +3,6 @@
 
   <main class="main">
     <div class="tip-card">
-      <!-- HEADER TIP (Avatar + Username + Menu) -->
       <div class="tip-head">
         <span
           class="user-avatar-sm"
@@ -32,7 +31,6 @@
         </mat-menu>
       </div>
 
-      <!-- TIP INFO (Titlu, Instrucțiuni, Meta) -->
       <div class="tip-info">
         <h1 class="tip-title">{{ tip.title }}</h1>
         <p class="tip-instructions">{{ tip.instructions }}</p>
@@ -50,7 +48,6 @@
         </div>
       </div>
 
-      <!-- DETAILS TOGGLE BUTTON -->
       <div
         class="details-toggle-btn"
         (click)="toggleDetails()"
@@ -62,7 +59,6 @@
         </mat-icon>
       </div>
 
-      <!-- EXTRA DETAILS SECTION -->
       <div
         class="extra-details"
         *ngIf="isExpanded && (tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes)"
@@ -194,10 +190,16 @@
             [(ngModel)]="newComment"
             (keyup.enter)="addComment()"
           />
-          
+          <div
+            *ngIf="commentError"
+            class="comment-error-message"
+            style="color: #f44336; font-size: 13px; margin-top: 4px"
+          >
+            {{ commentError }}
+          </div>
 
           <button class="send-btn" (click)="addComment()" aria-label="Trimite">
-            <mat-icon style="font-size: 18px; width: 18px; height: 18px;">send</mat-icon>
+            <mat-icon style="font-size: 18px; width: 18px; height: 18px">send</mat-icon>
           </button>
         </div>
         <div

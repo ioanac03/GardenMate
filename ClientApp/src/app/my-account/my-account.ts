@@ -111,7 +111,6 @@ export class MyAccountComponent implements OnInit {
   showPicturePicker = false;
   availablePictures: string[] = Object.values(ProfilePictures);
 
-  //lifecycle
   ngOnInit(): void {
     this.loadUserProfile();
 
@@ -271,13 +270,13 @@ export class MyAccountComponent implements OnInit {
       } else {
         const customTypeRegex = /^[a-zA-Z0-9_ -]+$/;
         if (!customTypeRegex.test(this.customPlantType)) {
-          this.formErrors['customPlantTypeFormat'] =
+          this.formErrors['plantType'] =
             'Plant type can only contain letters, numbers, spaces, underscore and dash.';
         }
       }
     }
 
-    // 3. Temperatura maximă (doar cifre și să fie mai mică decât 50, conform backend-ului .LessThan(50))
+    //  Temperatura maximă
     if (this.newFlower.tempMax !== null && this.newFlower.tempMax !== undefined) {
       const numRegex = /^-?[0-9]+$/;
       if (!numRegex.test(this.newFlower.tempMax.toString())) {
@@ -292,7 +291,7 @@ export class MyAccountComponent implements OnInit {
       this.formErrors['location'] = 'Location is required.';
     }
 
-    // Poză obligatorie (fie fișier nou încărcat, fie una aleasă din galerie)
+    // Poză obligatorie
     if (!this.selectedFile && !this.selectedImageId) {
       this.formErrors['image'] = 'A photo is required.';
     }
@@ -403,7 +402,6 @@ export class MyAccountComponent implements OnInit {
   }
 
   onNameBlur(): void {
-    // small delay so the click on a suggestion registers before the list closes
     setTimeout(() => (this.showNameSuggestions = false), 150);
   }
 
@@ -476,7 +474,7 @@ export class MyAccountComponent implements OnInit {
   cancelEditName(): void {
     this.editName = false;
   }
-  // nu cred ca mai trebuie daca nu schimb poza la planta
+
   onChangePhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
