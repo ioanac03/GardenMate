@@ -204,7 +204,6 @@ $ink: #2f3a2c;
   }
 }
 
-// --- Button Toggle Detalii ---
 .details-toggle-btn {
   margin: 12px 22px 8px;
   padding: 12px 16px;
@@ -233,7 +232,6 @@ $ink: #2f3a2c;
   }
 }
 
-// --- Extra details ---
 .extra-details {
   padding: 6px 22px 4px;
   display: flex;
@@ -342,8 +340,8 @@ $ink: #2f3a2c;
   background: $sage;
   border: none;
   color: #fff;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -370,8 +368,22 @@ $ink: #2f3a2c;
   margin-left: auto;
   color: rgba(0, 0, 0, 0.6);
 }
+.comment-error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0px 10px ;
 
-// --- Material Overrides ---
+  .error-icon {
+    color: #721c24;
+    flex-shrink: 0;
+  }
+}
+
 ::ng-deep {
   .mat-mdc-menu-panel {
     background: #f7f2e8 !important;

@@ -1,6 +1,10 @@
 :host {
   display: block;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   color: #3a4038;
 }
 
@@ -12,7 +16,7 @@ $bg: #f1f3ec;
 $card: #ffffff;
 $ink: #2f3a2c;
 .page {
-    overflow: auto;
+  overflow: auto;
 }
 .main {
   max-width: 1240px;
@@ -24,34 +28,34 @@ $ink: #2f3a2c;
 }
 .create-card {
   display: flex;
-  background: #ffffff; 
+  background: #ffffff;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
   min-height: 800px;
-  width: 90%;            
-  max-width: 1000px;      
-  margin-left: auto;    
+  width: 90%;
+  max-width: 1000px;
+  margin-left: auto;
   margin-right: auto;
 }
 
 .card-image {
-  flex: 1; 
-  background-image: url('https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); 
+  flex: 1;
+  background-image: url('https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
 .card-form {
-  flex: 1; 
-  padding: 32px; 
+  flex: 1;
+  padding: 32px;
   display: flex;
   flex-direction: column;
-  justify-content: center; 
-  gap: 16px; 
+  justify-content: center;
+  gap: 16px;
 }
-.card-form h1{
+.card-form h1 {
   font-family: 'Fraunces', serif;
   font-size: 30px;
   font-weight: 700;
@@ -64,29 +68,29 @@ $ink: #2f3a2c;
   margin-top: -8px;
   margin-bottom: 8px;
 }
-.field{
-    margin-top: 10px;
-    margin-bottom: 10px;
+.field {
+  margin-top: 10px;
+  margin-bottom: 10px;
 }
- .save-btn{
-    background: $sage;
-    color: #fff;
-    border: none;
-    padding: 15px;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 4px;
-    transition: background 0.2s ease;
+.save-btn {
+  background: $sage;
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.2s ease;
 
-    &:hover {
-        background: $sage-dark;
-    }
+  &:hover {
+    background: $sage-dark;
+  }
 }
-.cancel-btn{
+.cancel-btn {
   background: transparent;
-  color: $sage; 
+  color: $sage;
   border: 1.5px solid $sage;
   padding: 10px 16px;
   border-radius: 20px;
@@ -96,14 +100,13 @@ $ink: #2f3a2c;
   cursor: pointer;
   transition: all 0.2s ease;
   &:hover {
-  background: #f1f3ec;
+    background: #f1f3ec;
+  }
 }
+.actions {
+  display: flex;
+  justify-content: space-between;
 }
-.actions{
-    display: flex;
-    justify-content: space-between;
-}
-
 
 .image-form-row {
   display: flex;
@@ -112,7 +115,6 @@ $ink: #2f3a2c;
   padding: 10px 0;
   width: 100%;
 }
-
 
 .image-upload-container {
   width: 100%;
@@ -159,13 +161,12 @@ $ink: #2f3a2c;
   display: flex;
   gap: 8px;
 }
-.image-actions button{
+.image-actions button {
   background: transparent;
-  color: $sage; 
-
+  color: $sage;
 }
 
-.form-field{
+.form-field {
   width: 100%;
 }
 
@@ -177,7 +178,7 @@ $ink: #2f3a2c;
   color: #721c24;
   padding: 10px;
   border-radius: 5px;
-  margin: 10px 0px 10px ;
+  margin: 10px 0px 10px;
 
   .error-icon {
     color: #721c24;
@@ -242,14 +243,18 @@ $ink: #2f3a2c;
     font-size: 14px;
     font-weight: 600;
 
-    &:hover { background: #f7f8f3; }
+    &:hover {
+      background: #f7f8f3;
+    }
 
     &.submit-btn {
       background: #6b7d57;
       color: #fff;
       border-color: #6b7d57;
 
-      &:hover { background: #566647; }
+      &:hover {
+        background: #566647;
+      }
     }
   }
 }
@@ -304,6 +309,6 @@ $ink: #2f3a2c;
 }
 .photo-preview-card.error-card {
   img {
-    display: none; 
+    display: none;
   }
 }

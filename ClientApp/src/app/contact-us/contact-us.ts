@@ -6,13 +6,11 @@ import { SafePipe } from '../shared/pipes/safe.pipe';
 @Component({
   selector: 'app-contact-us',
   standalone: true,
-  imports: [CommonModule, HeaderComponent,SafePipe],
+  imports: [CommonModule, HeaderComponent, SafePipe],
   templateUrl: './contact-us.html',
-  styleUrl: './contact-us.scss'
+  styleUrl: './contact-us.scss',
 })
 export class ContactComponent {
-  // 👇 pune aici link-ul de embed din Microsoft Forms
-  // Il iei din Forms > Share > Embed > copiezi URL-ul din src="..."
-  formsUrl = 'https://forms.office.com/Pages/ResponsePage.aspx?id=ymN9YDaf2EqfcYs-_DkusZxiKEHoL1dKj33RlBZ_1KhUOVUyUjVJODZBTlIyU1lBWEtDWURUNklMVS4u&embed=true';
+  formsUrl =
+    'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ymN9YDaf2EqfcYs-_DkusZxiKEHoL1dKj33RlBZ_1KhUMEVaSUJWSzNMQ0FLVjA1V08yQUtBNDgyMC4u&embed=true';
 }
-

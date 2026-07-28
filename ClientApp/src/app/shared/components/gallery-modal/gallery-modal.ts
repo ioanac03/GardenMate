@@ -14,7 +14,7 @@ import { ImageModel } from '../../../../models/image.interface';
 export class GalleryModal {
   constructor(
     public dialogRef: MatDialogRef<GalleryModal>,
-    @Inject(MAT_DIALOG_DATA) public data: { images: ImageModel[]; baseUrl: string }
+    @Inject(MAT_DIALOG_DATA) public data: { images: ImageModel[]; baseUrl: string },
   ) {}
 
   onSelectImage(image: ImageModel): void {

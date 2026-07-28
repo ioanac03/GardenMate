@@ -6,7 +6,7 @@ import {
   MAT_DIALOG_DATA,
   MatDialog,
   MatDialogModule,
-  MatDialogRef
+  MatDialogRef,
 } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -37,9 +37,7 @@ export function noWhitespaceValidator(): ValidatorFn {
       return null;
     }
 
-    return typeof value === 'string' && value.trim().length === 0
-      ? { whitespace: true }
-      : null;
+    return typeof value === 'string' && value.trim().length === 0 ? { whitespace: true } : null;
   };
 }
 
@@ -54,10 +52,10 @@ export function noWhitespaceValidator(): ValidatorFn {
     MatIconModule,
     MatInputModule,
     MatFormFieldModule,
-    MatSelectModule
+    MatSelectModule,
   ],
   templateUrl: './edit-tip-dialog.html',
-  styleUrl: './edit-tip-dialog.scss'
+  styleUrl: './edit-tip-dialog.scss',
 })
 export class EditTipDialog {
   tipForm!: FormGroup;
@@ -84,7 +82,7 @@ export class EditTipDialog {
     private readonly imageService: ImageService,
     private readonly dialog: MatDialog,
     private readonly dialogRef: MatDialogRef<EditTipDialog>,
-    @Inject(MAT_DIALOG_DATA) public data: EditTipDialogData
+    @Inject(MAT_DIALOG_DATA) public data: EditTipDialogData,
   ) {
     this.originalDate = this.data.tip.date;
     this.originalUserId = this.data.tip.idUser;
@@ -106,13 +104,12 @@ export class EditTipDialog {
       instructions: [tip.instructions, [Validators.required, Validators.maxLength(500)]],
       tools: [tip.tools ?? '', Validators.maxLength(1000)],
       bestTiming: [tip.bestTiming ?? '', Validators.maxLength(500)],
-      commonMistakes: [tip.commonMistakes ?? '', Validators.maxLength(200)]
+      commonMistakes: [tip.commonMistakes ?? '', Validators.maxLength(200)],
     });
 
     this.selectedImageId = tip.idImage ?? null;
     if (tip.idImage) {
-      // presupunem că imaginea curentă e deja disponibilă în galerie; dacă vine doar path-ul, îl setăm direct
-      this.imagePreviewUrl = null; // se va completa după ce încărcăm galeria de imagini a userului, mai jos
+      this.imagePreviewUrl = null;
     }
   }
 
@@ -137,7 +134,7 @@ export class EditTipDialog {
       },
       error: (err) => {
         console.error('Error loading user info:', err);
-      }
+      },
     });
   }
 
@@ -160,7 +157,7 @@ export class EditTipDialog {
 
     const dialogRef = this.dialog.open(SelectPlantDialogComponent, {
       width: '400px',
-      data: { userId }
+      data: { userId },
     });
 
     dialogRef.afterClosed().subscribe((plantId: string | undefined) => {
@@ -180,7 +177,7 @@ export class EditTipDialog {
         },
         error: (err) => {
           console.error('Eroare la adăugarea pozei', err);
-        }
+        },
       });
     });
   }
@@ -190,8 +187,8 @@ export class EditTipDialog {
       width: '600px',
       data: {
         images: this.userImages,
-        baseUrl: this.apiBaseUrl
-      }
+        baseUrl: this.apiBaseUrl,
+      },
     });
 
     dialogRef.afterClosed().subscribe((selectedImage: ImageModel | null) => {
@@ -237,7 +234,7 @@ export class EditTipDialog {
       instructions: formValue.instructions,
       tools: formValue.tools,
       bestTiming: formValue.bestTiming,
-      commonMistakes: formValue.commonMistakes
+      commonMistakes: formValue.commonMistakes,
     };
 
     this.tipsService.updateTip(this.data.tip.id, payload).subscribe({
@@ -248,7 +245,7 @@ export class EditTipDialog {
         console.error('Eroare la actualizarea tip-ului:', err);
         this.errorMessage = 'A apărut o eroare la salvare. Încearcă din nou.';
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 }

@@ -1,76 +1,167 @@
-<div class="leaf l1"><svg viewBox="0 0 100 120" fill="currentColor"><path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/></svg></div>
-<div class="leaf l2"><svg viewBox="0 0 100 120" fill="currentColor"><path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/></svg></div>
-<div class="leaf l3"><svg viewBox="0 0 100 120" fill="currentColor"><path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/></svg></div>
-<div class="leaf l4"><svg viewBox="0 0 100 120" fill="currentColor"><path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/></svg></div>
-<div class="leaf l5"><svg viewBox="0 0 100 120" fill="currentColor"><path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/></svg></div>
+<div class="leaf l1">
+  <svg viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z" />
+  </svg>
+</div>
+<div class="leaf l2">
+  <svg viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z" />
+  </svg>
+</div>
+<div class="leaf l3">
+  <svg viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z" />
+  </svg>
+</div>
+<div class="leaf l4">
+  <svg viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z" />
+  </svg>
+</div>
+<div class="leaf l5">
+  <svg viewBox="0 0 100 120" fill="currentColor">
+    <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z" />
+  </svg>
+</div>
 
 <div class="stage">
   <div class="screen">
     <div class="eyebrow">
-      <svg viewBox="0 0 100 120"><path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/></svg>
+      <svg viewBox="0 0 100 120">
+        <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z" />
+      </svg>
       Garden Mate
-      <svg viewBox="0 0 100 120"><path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z"/></svg>
+      <svg viewBox="0 0 100 120">
+        <path d="M50 0C20 25 0 60 10 95c8 25 30 25 40 20 10-20 15-55 5-90C55 20 52 8 50 0z" />
+      </svg>
     </div>
     <h1 class="headline">Grow with us</h1>
     <p class="sub">Join a community of gardeners, growers, and plant lovers.</p>
 
     <div class="card">
-        <div class="avatar-picker">
-  <span class="avatar-label">Choose a profile picture</span>
-  <div class="avatar-grid">
-    <button
-      type="button"
-      *ngFor="let pic of profilePictures"
-      class="avatar-option"
-      [class.selected]="selectedProfilePicture === pic"
-      (click)="selectProfilePicture(pic)">
-      <img [src]="pic" [alt]="'Profile picture option'">
-    </button>
-  </div>
-  <span class="field-error" *ngIf="fieldErrors['profilePicture']">{{ fieldErrors['profilePicture'] }}</span>
-</div>
-<div class="field">
-  <label for="reg-email">Email address</label>
-  <input type="email" id="reg-email" placeholder="ada@email.com" [(ngModel)]="email" (blur)="validateEmail()">
-  <span class="field-error" *ngIf="fieldErrors['email']">{{ fieldErrors['email'] }}</span>
-</div>
-
-<div class="field">
-  <label for="reg-username">Username</label>
-  <input type="text" id="reg-username" placeholder="user_name" [(ngModel)]="username" (blur)="validateUsername()">
-  <span class="field-error" *ngIf="fieldErrors['username']">{{ fieldErrors['username'] }}</span>
-</div>
-
-<div class="field">
-  <label for="reg-password">Password</label>
-  <div class="input-wrap">
-    <input [type]="showPassword ? 'text' : 'password'" id="reg-password" placeholder="8+ characters" [(ngModel)]="password" (blur)="validatePassword()">
-    <button type="button" class="toggle-eye" (click)="showPassword = !showPassword" aria-label="Show password">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
-    </button>
-  </div>
-  <span class="field-error" *ngIf="fieldErrors['password']">{{ fieldErrors['password'] }}</span>
-</div>
-
-<div class="field">
-  <label for="reg-confirm">Confirm password</label>
-  <div class="input-wrap">
-    <input [type]="showConfirm ? 'text' : 'password'" id="reg-confirm" placeholder="Repeat password" [(ngModel)]="confirmPassword" (blur)="validateConfirmPassword()">
-    <button type="button" class="toggle-eye" (click)="showConfirm = !showConfirm" aria-label="Show password">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
-    </button>
-  </div>
-  <span class="field-error" *ngIf="fieldErrors['confirmPassword']">{{ fieldErrors['confirmPassword'] }}</span>
-</div>
-
-      <div class="checkbox-row">
-        <input type="checkbox" [(ngModel)]="subscribeNews">
-        <p>Send me seasonal planting guides, harvest tips, and garden inspiration.</p>
+      <div class="avatar-picker">
+        <span class="avatar-label">Choose a profile picture</span>
+        <div class="avatar-grid">
+          <button
+            type="button"
+            *ngFor="let pic of profilePictures"
+            class="avatar-option"
+            [class.selected]="selectedProfilePicture === pic"
+            (click)="selectProfilePicture(pic)"
+          >
+            <img [src]="pic" [alt]="'Profile picture option'" />
+          </button>
+        </div>
+        <span
+          class="field-error"
+          *ngIf="fieldErrors['profilePicture']"
+          style="color: #a24a3f !important"
+          >{{ fieldErrors['profilePicture'] }}</span
+        >
+      </div>
+      <div class="field">
+        <label for="reg-email">Email address</label>
+        <input
+          type="email"
+          id="reg-email"
+          placeholder="ada@email.com"
+          [(ngModel)]="email"
+          (blur)="validateEmail()"
+          [ngClass]="{ invalid: fieldErrors['email'] }"
+        />
+        <div *ngIf="fieldErrors['email']" class="field-error" style="color: #a24a3f !important">
+          {{ fieldErrors['email'] }}
+        </div>
       </div>
 
-      <button class="btn-primary" (click)="onRegister()">Next</button>
+      <div class="field">
+        <label for="reg-username">Username</label>
+        <input
+          type="text"
+          id="reg-username"
+          placeholder="Enter username: "
+          [(ngModel)]="username"
+          (blur)="validateUsername()"
+          [ngClass]="{ invalid: fieldErrors['username'] }"
+        />
+        <div *ngIf="fieldErrors['username']" class="field-error" style="color: #a24a3f !important">
+          {{ fieldErrors['username'] }}
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="reg-password">Password</label>
+        <div class="input-wrap">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="reg-password"
+            placeholder="8+ characters"
+            [(ngModel)]="password"
+            (blur)="validatePassword()"
+          />
+          <button
+            type="button"
+            class="toggle-eye"
+            (click)="showPassword = !showPassword"
+            aria-label="Show password"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+        <span
+          class="field-error"
+          *ngIf="fieldErrors['password']"
+          style="color: #a24a3f !important"
+          >{{ fieldErrors['password'] }}</span
+        >
+      </div>
+
+      <div class="field">
+        <label for="reg-confirm">Confirm password</label>
+        <div class="input-wrap">
+          <input
+            [type]="showConfirm ? 'text' : 'password'"
+            id="reg-confirm"
+            placeholder="Repeat password"
+            [(ngModel)]="confirmPassword"
+            (blur)="validateConfirmPassword()"
+          />
+          <button
+            type="button"
+            class="toggle-eye"
+            (click)="showConfirm = !showConfirm"
+            aria-label="Show password"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+        <span
+          class="field-error"
+          *ngIf="fieldErrors['confirmPassword']"
+          style="color: #a24a3f !important"
+          >{{ fieldErrors['confirmPassword'] }}</span
+        >
+      </div>
+
+      <button
+        class="btn-primary"
+        (click)="onRegister()"
+        [disabled]="isLoading"
+        [class.is-loading]="isLoading"
+      >
+        <span class="btn-text" *ngIf="!isLoading">Next</span>
+        <app-loading-spinner *ngIf="isLoading" [size]="18"></app-loading-spinner>
+      </button>
       <div class="switch-line">Already growing with us? <a routerLink="/login">Sign in</a></div>
     </div>
-    <div class="legal">By registering you agree to our <a href="#">Terms of Growth</a> &amp; <a href="#">Privacy Policy</a>.</div>
+    <div class="legal">
+      By registering you agree to our <a href="#">Terms of Growth</a> &amp;
+    </div>
   </div>
 </div>

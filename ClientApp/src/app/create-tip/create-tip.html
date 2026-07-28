@@ -1,6 +1,6 @@
 <div class="page">
   <app-header></app-header>
-    <div class="photo-preview-overlay" *ngIf="previewUrl">
+  <div class="photo-preview-overlay" *ngIf="previewUrl">
     <div class="photo-preview-card">
       <img [src]="previewUrl" alt="Preview" />
 
@@ -10,9 +10,22 @@
       </div>
 
       <div class="preview-actions">
-        <button type="button" (click)="removePhoto()">
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> Maria
+        <button type="button" (click)="removePhoto()" style="color: #8a5a62;">
           <mat-icon>close</mat-icon> Remove
         </button>
+=======
+        <button type="button" (click)="removePhoto()"><mat-icon>close</mat-icon> Remove</button>
+>>>>>>> Denisa
+=======
+        <button type="button" (click)="removePhoto()" style="color: #8a5a62;">
+          <mat-icon>close</mat-icon> Remove
+        </button>
+>>>>>>> Denisa
         <button type="button" (click)="replacePhoto(fileInput)">
           <mat-icon>refresh</mat-icon> Replace
         </button>
@@ -24,51 +37,44 @@
   </div>
 
   <div class="photo-preview-overlay" *ngIf="photoErrorMessage && !previewUrl">
-  <div class="photo-preview-card error-card">
-    <div class="dialog-title">
-      <mat-icon color="warn">error_outline</mat-icon>
-      <span>Invalid Image</span>
-    </div>
-    <div class="error-message">
-      <span>{{ photoErrorMessage }}</span>
-    </div>
+    <div class="photo-preview-card error-card">
+      <div class="dialog-title">
+        <mat-icon color="warn">error_outline</mat-icon>
+        <span>Invalid Image</span>
+      </div>
+      <div class="error-message">
+        <span>{{ photoErrorMessage }}</span>
+      </div>
 
-    <div class="preview-actions">
-      <button type="button" (click)="cancelPhotoError()">
-        <mat-icon>close</mat-icon> Cancel
-      </button>
-      <button type="button" class="submit-btn" (click)="replacePhoto(fileInput)">
-        <mat-icon>refresh</mat-icon> Replace
-      </button>
+      <div class="preview-actions">
+        <button type="button" (click)="cancelPhotoError()">
+          <mat-icon>close</mat-icon> Cancel
+        </button>
+        <button type="button" class="submit-btn" (click)="replacePhoto(fileInput)">
+          <mat-icon>refresh</mat-icon> Replace
+        </button>
+      </div>
     </div>
   </div>
-</div>
 
   <main class="main">
-
     <div class="create-card">
-
       <div class="card-image"></div>
 
       <div class="card-form">
-
         <h1>Create a new tip</h1>
-        <p>
-          Share your gardening experience with the community.
-        </p>
+        <p>Share your gardening experience with the community.</p>
         <div class="error-message" *ngIf="errorMessage" #errorRef>
-            <mat-icon class="error-icon">error_outline</mat-icon>
-            <span>{{ errorMessage }}</span>
+          <mat-icon class="error-icon">error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
         </div>
 
-
         <form [formGroup]="tipForm" (ngSubmit)="onSubmit()">
-        
           <div class="field">
             <mat-form-field appearance="outline" class="form-field">
-            <mat-label>Title</mat-label>
-            <input matInput formControlName="title" placeholder="How to..." />
-            <mat-error *ngIf="tipForm.get('title')?.hasError('required')">
+              <mat-label>Title</mat-label>
+              <input matInput formControlName="title" placeholder="How to..." />
+              <mat-error *ngIf="tipForm.get('title')?.hasError('required')">
                 Title is required.
               </mat-error>
               <mat-error *ngIf="tipForm.get('title')?.hasError('maxlength')">
@@ -157,9 +163,9 @@
   </mat-form-field>
 
   <mat-form-field appearance="outline" class="form-field" *ngIf="plants.length === 0">
-    <mat-label>Plant</mat-label>
-    
-  </mat-form-field>
+  <mat-label>Plant</mat-label>
+  <input matInput disabled placeholder="No plants available" />
+</mat-form-field>
 </div>
 
 <!-- Season -->
@@ -262,11 +268,5 @@
             </button>
           </div>
 
-        </form>
 
-      </div>
-
-    </div>
-
-  </main>
-</div>
+    
