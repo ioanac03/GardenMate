@@ -1,10 +1,13 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../shared/components/header/header';
 import { TipService } from '../../services/tips.service';
 import { UsersService } from '../../services/users.service';
 import { forkJoin } from 'rxjs';
+import { ContactReport } from '../../models/contact-report.interface';
+import { ContactReportsService } from '../../services/contact-reports.service';
 
 interface AdminStat {
   label: string;
@@ -16,11 +19,14 @@ interface AdminStat {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, MatIconModule, HeaderComponent],
+  imports: [CommonModule, FormsModule, MatIconModule, HeaderComponent],
   templateUrl: './admin-dashboard.html',
   styleUrls: ['./admin-dashboard.scss'],
 })
 export class AdminDashboardComponent implements OnInit {
+  reports: ContactReport[] = [];
+  selectedTopic = 'All';
+
   loading = true;
   errorMessage = '';
 
@@ -33,15 +39,18 @@ export class AdminDashboardComponent implements OnInit {
   constructor(
     private readonly tipService: TipService,
     private readonly usersService: UsersService,
-    private readonly cdr: ChangeDetectorRef
+    private readonly cdr: ChangeDetectorRef,
+    private readonly reportsService: ContactReportsService
   ) {}
-
+  
   ngOnInit(): void {
     forkJoin({
       tips: this.tipService.getAll(),
       users: this.usersService.getAllUsers(),
+      reports: this.reportsService.getReports(),
     }).subscribe({
-      next: ({ tips, users }) => {
+      next: ({ tips, users, reports }) => {
+        this.reports = reports;
         const uniquePlants = new Set(
           tips
             .map((t: any) => t.plant?.id ?? t.idPlant)
@@ -84,4 +93,50 @@ export class AdminDashboardComponent implements OnInit {
   barWidth(count: number): number {
     return Math.round((count / this.maxCategoryCount) * 100);
   }
+
+  get topics(): string[] {
+    return [
+      'All',
+      ...new Set(
+        this.reports
+          .map(report => report.topic)
+          .filter(Boolean)
+      )
+    ];
+  }
+
+  get filteredReports(): ContactReport[] {
+    if (this.selectedTopic === 'All') {
+      return this.reports;
+    }
+
+    return this.reports.filter(
+      report => report.topic === this.selectedTopic
+    );
+  }
+
+  getTopicCount(topic: string): number {
+    return this.reports.filter(
+      report => report.topic === topic
+    ).length;
+  }
+
+  loadReports(): void {
+  this.loading = true;
+  this.errorMessage = '';
+
+  this.reportsService.getReports().subscribe({
+    next: (reports) => {
+      this.reports = reports;
+      this.loading = false;
+      this.cdr.detectChanges();
+    },
+    error: (err) => {
+      console.error('Error loading reports:', err);
+      this.errorMessage = 'Unable to load contact reports.';
+      this.loading = false;
+      this.cdr.detectChanges();
+    }
+  });
+}
 }
