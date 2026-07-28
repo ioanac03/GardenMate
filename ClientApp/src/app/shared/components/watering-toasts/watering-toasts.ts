@@ -37,11 +37,8 @@ export class WateringToastsComponent implements OnInit {
 
     this.usersService.getUserById(userId).subscribe({
       next: (user) => {
-        const plants = user.plants ?? [];
-        console.log('TOAST plants:', plants.map(p => p.id));
-        
+        const plants = user.plants ?? [];   
         this.reminders = this.reminderService.getDueReminders(plants);
-        console.log('TOAST due reminders:', this.reminders)
         this.cdr.detectChanges();
       },
     });

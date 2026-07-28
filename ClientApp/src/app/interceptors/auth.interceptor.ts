@@ -2,7 +2,7 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
-import { catchError, switchMap, throwError, Observable, shareReplay ,tap} from 'rxjs';
+import { catchError, switchMap, throwError, Observable, shareReplay, tap } from 'rxjs';
 import { AuthResponseModel } from '../../models/auth-response.interface';
 
 // Refresh call partajat între toate request-urile care primesc 401 în același timp.
@@ -13,10 +13,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const token = authService.getToken();
 
-  const isAuthEndpoint = 
-    req.url.endsWith('/api/Auth/login') || 
-    req.url.endsWith('/api/Auth/register') || 
-    req.url.endsWith('/api/Auth/logout') || 
+  const isAuthEndpoint =
+    req.url.endsWith('/api/Auth/login') ||
+    req.url.endsWith('/api/Auth/register') ||
+    req.url.endsWith('/api/Auth/logout') ||
     req.url.endsWith('/api/Auth/refresh');
 
   if (isAuthEndpoint) {
@@ -35,7 +35,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           router.navigate(['/landing']);
         }
         return throwError(() => err);
-      })
+      }),
     );
   }
 
@@ -59,7 +59,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
               router.navigate(['/landing']);
               return throwError(() => refreshError);
             }),
-            shareReplay(1)
+            shareReplay(1),
           );
         }
 
@@ -69,13 +69,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
               setHeaders: { Authorization: `Bearer ${response.accessToken}` },
             });
             return next(retryReq);
-          })
+          }),
         );
       }
       return throwError(() => error);
-    })
+    }),
   );
 };
-
-
-

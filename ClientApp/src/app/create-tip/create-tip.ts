@@ -46,7 +46,7 @@ export class CreateTip {
   selectedImageId: string | null = null;
   errorMessage: string | null = null;
   tipForm!: FormGroup;
-  
+
   readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
 
   previewUrl: string | null = null;
@@ -65,7 +65,7 @@ export class CreateTip {
     private dialog: MatDialog,
     private tipsService: TipService,
     private imageService: ImageService,
-    private plantService: PlantService
+    private plantService: PlantService,
   ) {}
 
   ngOnInit(): void {
@@ -85,7 +85,6 @@ export class CreateTip {
     });
   }
 
-  
   private loadUserInfo(): void {
     const userId = this.authService.getUserId();
     if (!userId) {
@@ -109,8 +108,6 @@ export class CreateTip {
     this.selectedPlantId = plantId;
   }
 
-  // --- Photo selection / preview / validation ---
-
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (!input.files || input.files.length === 0) return;
@@ -121,7 +118,8 @@ export class CreateTip {
     this.photoErrorMessage = '';
 
     if (!this.allowedTypes.includes(file.type)) {
-      this.photoErrorMessage = 'Looks like this file isn\u2019t supported. Please upload a JPG or PNG image.';
+      this.photoErrorMessage =
+        'Looks like this file isn\u2019t supported. Please upload a JPG or PNG image.';
       return;
     }
 
@@ -156,8 +154,6 @@ export class CreateTip {
     this.previewUrl = null;
     this.photoErrorMessage = '';
   }
-
-  // --- Photo upload (now opens the plant selection dialog, like dashboard) ---
 
   onSubmitPhoto(): void {
     if (!this.selectedFile) return;
@@ -222,11 +218,7 @@ export class CreateTip {
       plantId: ['', Validators.required],
       title: [
         '',
-        [
-          Validators.required,
-          Validators.maxLength(100),
-          Validators.pattern(this.allowedTextRegex)
-        ]
+        [Validators.required, Validators.maxLength(100), Validators.pattern(this.allowedTextRegex)],
       ],
       category: ['', Validators.required],
       season: ['', Validators.required],
@@ -234,31 +226,13 @@ export class CreateTip {
         '',
         [
           Validators.required,
-          Validators.maxLength(1000), 
-          Validators.pattern(this.allowedTextRegex)
-        ]
+          Validators.maxLength(1000),
+          Validators.pattern(this.allowedTextRegex),
+        ],
       ],
-      tools: [
-        '',
-        [
-          Validators.maxLength(500), 
-          Validators.pattern(this.allowedTextRegex)
-        ]
-      ],
-      bestTiming: [
-        '',
-        [
-          Validators.maxLength(200),
-          Validators.pattern(this.allowedTextRegex)
-        ]
-      ],
-      commonMistakes: [
-        '',
-        [
-          Validators.maxLength(1000), 
-          Validators.pattern(this.allowedTextRegex)
-        ]
-      ],
+      tools: ['', [Validators.maxLength(500), Validators.pattern(this.allowedTextRegex)]],
+      bestTiming: ['', [Validators.maxLength(200), Validators.pattern(this.allowedTextRegex)]],
+      commonMistakes: ['', [Validators.maxLength(1000), Validators.pattern(this.allowedTextRegex)]],
     });
   }
 
@@ -278,46 +252,46 @@ export class CreateTip {
     return null;
   }
 
-onSubmit(): void {
-  this.errorMessage = null;
-  if (this.tipForm.invalid) {
-    this.tipForm.markAllAsTouched();
-    console.error('Form is invalid.');
-    this.errorMessage = 'Please complete all required fields.';
-    this.cdr.markForCheck();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
-  }
-
-  const userId = this.authService.getUserId();
-
-  if (!userId) {
-    console.error('No user ID found.');
-    return;
-  }
-
-  if (!this.selectedImageId) {
-    console.error('No image selected.');
-    this.errorMessage = 'Please select an image for your tip.';
-    this.cdr.markForCheck();
-    return;
+  onSubmit(): void {
+    this.errorMessage = null;
+    if (this.tipForm.invalid) {
+      this.tipForm.markAllAsTouched();
+      console.error('Form is invalid.');
+      this.errorMessage = 'Please complete all required fields.';
+      this.cdr.markForCheck();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
 
-  const formValue = this.tipForm.value;
+    const userId = this.authService.getUserId();
 
-  const payload = {
-    idUser: userId,
-    idImage: this.selectedImageId,
-    idPlant: formValue.plantId,
-    title: formValue.title,
-    category: formValue.category,
-    date: new Date().toISOString().split('T')[0],
-    season: formValue.season,
-    instructions: formValue.instructions,
-    tools: formValue.tools,
-    bestTiming: formValue.bestTiming,
-    commonMistakes: formValue.commonMistakes,
-  };
+    if (!userId) {
+      console.error('No user ID found.');
+      return;
+    }
+
+    if (!this.selectedImageId) {
+      console.error('No image selected.');
+      this.errorMessage = 'Please select an image for your tip.';
+      this.cdr.markForCheck();
+      return;
+    }
+
+    const formValue = this.tipForm.value;
+
+    const payload = {
+      idUser: userId,
+      idImage: this.selectedImageId,
+      idPlant: formValue.plantId,
+      title: formValue.title,
+      category: formValue.category,
+      date: new Date().toISOString().split('T')[0],
+      season: formValue.season,
+      instructions: formValue.instructions,
+      tools: formValue.tools,
+      bestTiming: formValue.bestTiming,
+      commonMistakes: formValue.commonMistakes,
+    };
 
     this.tipsService.createTip(payload).subscribe({
       next: () => {
@@ -332,7 +306,7 @@ onSubmit(): void {
         this.errorMessage = 'Please try again.';
         this.cdr.markForCheck();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      },
     });
   }
 }

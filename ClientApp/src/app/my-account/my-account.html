@@ -33,7 +33,7 @@
             <p class="stat-value">{{ tips.length }}</p>
             <p class="stat-label">Posted Tips</p>
           </div>
-          <!--adaugat inapoii member since-->
+
           <div class="stat" *ngIf="memberSince">
             <p class="stat-value">{{ memberSince }}</p>
             <p class="stat-label">Member Since</p>
@@ -57,9 +57,7 @@
           <h2 class="section-title">My Garden</h2>
           <p class="section-sub">{{ flowers.length }} plants saved in collection</p>
         </div>
-        <button type="button" class="modal-title-btn" (click)="openAddModal()">
-           Add a plant
-        </button>
+        <button type="button" class="modal-title-btn" (click)="openAddModal()">Add a plant</button>
       </div>
 
       <div class="grid">
@@ -94,9 +92,7 @@
           <h2 class="section-title">My Tips</h2>
           <p class="section-sub">{{ tips.length }} tips published</p>
         </div>
-        <button type="button" class="link-action-btn" (click)="writeTip()">
-           Write a Tip 
-         </button>
+        <button type="button" class="link-action-btn" (click)="writeTip()">Write a Tip</button>
       </div>
 
       <div class="grid">
@@ -136,7 +132,9 @@
               #nameField="ngModel"
               name="plantName"
               required
-              [ngClass]="{'invalid': formErrors['name'] || (nameField.touched && nameField.invalid)}"
+              [ngClass]="{
+                invalid: formErrors['name'] || (nameField.touched && nameField.invalid),
+              }"
               (input)="onNameInput(); validateNewFlower()"
               (focus)="onNameFocus()"
               (blur)="onNameBlur(); validateNewFlower()"
@@ -162,7 +160,10 @@
               </li>
             </ul>
           </div>
-          <span class="field-error" *ngIf="formErrors['name'] || (nameField.touched && nameField.invalid)">
+          <span
+            class="field-error"
+            *ngIf="formErrors['name'] || (nameField.touched && nameField.invalid)"
+          >
             {{ formErrors['name'] || 'Name is required.' }}
           </span>
         </label>
@@ -176,7 +177,7 @@
             #plantTypeField="ngModel"
             name="plantType"
             required
-            [ngClass]="{'invalid': formErrors['plantType']}"
+            [ngClass]="{ invalid: formErrors['plantType'] }"
             (change)="validateNewFlower()"
             [class.invalid]="plantTypeField.touched && plantTypeField.invalid"
           >
@@ -192,7 +193,7 @@
               name="customPlantType"
               required
               placeholder="Specify plant type"
-              [ngClass]="{'invalid': formErrors['plantType']}"
+              [ngClass]="{ invalid: formErrors['plantType'] }"
               (input)="validateNewFlower()"
               [class.invalid]="customTypeField.touched && customTypeField.invalid"
             />
@@ -239,14 +240,14 @@
           <input
             type="number"
             class="field-input"
-            [ngClass] = "{'invalid' : formErrors['tempMax']}"
+            [ngClass]="{ invalid: formErrors['tempMax'] }"
             [(ngModel)]="newFlower.tempMax"
-            #tempMaxField = "ngModel"
-            (input) = "validateNewFlower()"
+            #tempMaxField="ngModel"
+            (input)="validateNewFlower()"
             placeholder="ex: 30"
           />
           <div *ngIf="formErrors['tempMax']" class="field-error">
-              {{ formErrors['tempMax'] }}
+            {{ formErrors['tempMax'] }}
           </div>
         </label>
 

@@ -108,7 +108,6 @@ export class TipsComponent implements OnInit {
   ) {}
 
   premadeTips: PremadeTip[] = [
-    //ca sa fie pozele din premade
     {
       theme: 'Watering',
       image: '/premadeTips/watering.png',
@@ -256,7 +255,6 @@ export class TipsComponent implements OnInit {
   }
 
   applyFilters(): void {
-    // daca filtrul de plant name e activ, ia din backend
     if (this.filterPlantName) {
       this.tipsService.getByPlantName(this.filterPlantName).subscribe({
         next: (tips) => {
@@ -270,7 +268,6 @@ export class TipsComponent implements OnInit {
         },
       });
     } else {
-      // fara plant name, filtreaza local din allUserTips
       this.userTips = [...this.allUserTips];
       this.applyLocalFilters();
     }
@@ -360,7 +357,6 @@ export class TipsComponent implements OnInit {
 
   private enrichAndSetTips(tips: any[]): void {
     const sortedTips = [...tips].sort((a, b) => {
-      // Înlocuiește `createdAt` cu numele exact al proprietății din TipModel (ex: a.date, a.createdDate etc.)
       const dateA = new Date(a.date || 0).getTime();
       const dateB = new Date(b.date || 0).getTime();
       return dateB - dateA; // Ordine descrescătoare
@@ -377,7 +373,6 @@ export class TipsComponent implements OnInit {
     }));
     this.cdr.detectChanges();
 
-    // sortare by newest (default)
     this.userTips.sort((a, b) => b.date.localeCompare(a.date));
     this.allUserTips = [...this.userTips];
     this.cdr.detectChanges();

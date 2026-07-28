@@ -12,13 +12,11 @@ interface TeamMember {
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule,HeaderComponent],
+  imports: [CommonModule, HeaderComponent],
   templateUrl: './about-us.html',
   styleUrls: ['./about-us.scss'],
 })
 export class AboutUs {
-
-
   team: TeamMember[] = [
     {
       name: 'Stefania',
@@ -51,6 +49,4 @@ export class AboutUs {
       image: '/team/denisa.jpeg',
     },
   ];
-
- 
 }

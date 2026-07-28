@@ -111,7 +111,6 @@ export class MyAccountComponent implements OnInit {
   showPicturePicker = false;
   availablePictures: string[] = Object.values(ProfilePictures);
 
-  //lifecycle
   ngOnInit(): void {
     this.loadUserProfile();
 
@@ -252,33 +251,32 @@ export class MyAccountComponent implements OnInit {
     // Nume obligatoriu
     if (!this.newFlower.name || !this.newFlower.name.trim()) {
       this.formErrors['name'] = 'Name is required.';
-    }
-    else
-    {
+    } else {
       const nameRegex = /^[a-zA-Z0-9_ -]+$/;
       if (!nameRegex.test(this.newFlower.name)) {
-        this.formErrors['name'] = 'Plants can only contain letters, numbers, spaces, underscore and dash.';
+        this.formErrors['name'] =
+          'Plants can only contain letters, numbers, spaces, underscore and dash.';
       } else if (this.newFlower.name.length > 50) {
         this.formErrors['name'] = 'Name cannot exceed 50 characters.';
       }
-
     }
 
     // Categorie (plantType) obligatorie
     if (!this.newFlower.plantType) {
       this.formErrors['plantType'] = 'Category is required.';
-    } else if (this.newFlower.plantType === 'Other' ) { 
+    } else if (this.newFlower.plantType === 'Other') {
       if (!this.customPlantType.trim()) {
         this.formErrors['plantType'] = 'Please specify the plant type.';
       } else {
         const customTypeRegex = /^[a-zA-Z0-9_ -]+$/;
         if (!customTypeRegex.test(this.customPlantType)) {
-          this.formErrors['plantType'] = 'Plant type can only contain letters, numbers, spaces, underscore and dash.';
+          this.formErrors['plantType'] =
+            'Plant type can only contain letters, numbers, spaces, underscore and dash.';
         }
       }
     }
 
-    // 3. Temperatura maximă (doar cifre și să fie mai mică decât 50, conform backend-ului .LessThan(50))
+    //  Temperatura maximă
     if (this.newFlower.tempMax !== null && this.newFlower.tempMax !== undefined) {
       const numRegex = /^-?[0-9]+$/;
       if (!numRegex.test(this.newFlower.tempMax.toString())) {
@@ -293,7 +291,7 @@ export class MyAccountComponent implements OnInit {
       this.formErrors['location'] = 'Location is required.';
     }
 
-    // Poză obligatorie (fie fișier nou încărcat, fie una aleasă din galerie)
+    // Poză obligatorie
     if (!this.selectedFile && !this.selectedImageId) {
       this.formErrors['image'] = 'A photo is required.';
     }
@@ -404,7 +402,6 @@ export class MyAccountComponent implements OnInit {
   }
 
   onNameBlur(): void {
-    // small delay so the click on a suggestion registers before the list closes
     setTimeout(() => (this.showNameSuggestions = false), 150);
   }
 
@@ -477,7 +474,7 @@ export class MyAccountComponent implements OnInit {
   cancelEditName(): void {
     this.editName = false;
   }
-  // nu cred ca mai trebuie daca nu schimb poza la planta
+
   onChangePhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {

@@ -13,6 +13,6 @@ export const authGuard: CanActivateFn = () => {
     return true;
   }
 
-  // Redirect to login and preserve the original URL so we could resume after login.
+  
   return router.createUrlTree(['/login']);
 };

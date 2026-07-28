@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
-import { RegisterRequestModel } from '../../models/register-request.interface'; 
+import { RegisterRequestModel } from '../../models/register-request.interface';
 import { LoadingSpinnerComponent } from '../shared/components/loading-spinner/loading-spinner';
 import { UsersService } from '../../services/users.service';
 @Component({
@@ -45,7 +45,7 @@ export class Register {
 
   selectProfilePicture(pic: string): void {
     this.selectedProfilePicture = pic;
-    delete this.fieldErrors['profilePicture']; 
+    delete this.fieldErrors['profilePicture'];
   }
 
   validateEmail(): void {
@@ -61,14 +61,15 @@ export class Register {
       this.usersService.getAllUsers().subscribe({
         next: (users: any[]) => {
           const emailExists = users.some(
-            (u) => u.email?.toLowerCase() === this.email.toLowerCase()
+            (u) => u.email?.toLowerCase() === this.email.toLowerCase(),
           );
           if (emailExists) {
             this.fieldErrors['email'] = 'This email is already in use.';
           }
-        },error: (err) => {
+        },
+        error: (err) => {
           console.error('Could not verify email uniqueness', err);
-        }
+        },
       });
     }
   }
@@ -81,13 +82,14 @@ export class Register {
     } else if (this.username.length > 30) {
       this.fieldErrors['username'] = 'Username cannot exceed 30 characters.';
     } else if (!/^[a-zA-Z0-9_ -]+$/.test(this.username)) {
-      this.fieldErrors['username'] = 'Username can only contain letters, numbers, spaces, underscore and dash.';
+      this.fieldErrors['username'] =
+        'Username can only contain letters, numbers, spaces, underscore and dash.';
     } else {
       // Verificare unicitate username din lista de utilizatori
       this.usersService.getAllUsers().subscribe({
         next: (users: any[]) => {
           const userExists = users.some(
-            (u) => u.username?.toLowerCase() === this.username.toLowerCase()
+            (u) => u.username?.toLowerCase() === this.username.toLowerCase(),
           );
           if (userExists) {
             this.fieldErrors['username'] = 'This username is already taken.';
@@ -95,7 +97,7 @@ export class Register {
         },
         error: (err) => {
           console.error('Could not verify username uniqueness', err);
-        }
+        },
       });
     }
   }
@@ -106,7 +108,8 @@ export class Register {
     } else if (this.password.length < 8) {
       this.fieldErrors['password'] = 'Password must have at least 8 characters.';
     } else if (!/^[a-zA-Z0-9_ -]+$/.test(this.password)) {
-      this.fieldErrors['password'] = 'Password can only contain letters, numbers, spaces, underscore and dash.';
+      this.fieldErrors['password'] =
+        'Password can only contain letters, numbers, spaces, underscore and dash.';
     } else {
       delete this.fieldErrors['password'];
     }
@@ -122,7 +125,8 @@ export class Register {
     } else if (this.password && this.confirmPassword !== this.password) {
       this.fieldErrors['confirmPassword'] = 'Passwords do not match.';
     } else if (this.password && !/^[a-zA-Z0-9_ -]+$/.test(this.confirmPassword)) {
-      this.fieldErrors['confirmPassword'] = 'Confirm password can only contain letters, numbers, spaces, underscore and dash.';
+      this.fieldErrors['confirmPassword'] =
+        'Confirm password can only contain letters, numbers, spaces, underscore and dash.';
     } else {
       delete this.fieldErrors['confirmPassword'];
     }
@@ -142,34 +146,33 @@ export class Register {
   }
 
   onRegister(): void {
-
     this.errorMessage = '';
 
     const hasErrors = Object.keys(this.fieldErrors).some(
-    key => this.fieldErrors[key] !== null && this.fieldErrors[key] !== ''
+      (key) => this.fieldErrors[key] !== null && this.fieldErrors[key] !== '',
     );
 
     if (!this.validateForm()) {
       return;
     }
-    
+
     if (hasErrors) {
-    console.log('Formularul conține erori. Corectează-le înainte de a continua.');
-    return; 
+      console.log('Formularul conține erori. Corectează-le înainte de a continua.');
+      return;
     }
 
     this.isLoading = true;
 
     // In backend va ajunge "Poza4" nu calea de la poza4, altfel da eroare
     const pictureIndex = this.profilePictures.indexOf(this.selectedProfilePicture!);
-    const pictureEnumValue = this.pictureEnumNames[pictureIndex];   
+    const pictureEnumValue = this.pictureEnumNames[pictureIndex];
 
     const registerData: RegisterRequestModel = {
       email: this.email,
       username: this.username,
       password: this.password,
       profilePicture: pictureEnumValue as ProfilePictures,
-      confirmPassword: this.confirmPassword
+      confirmPassword: this.confirmPassword,
     };
 
     this.authService.register(registerData).subscribe({
@@ -203,7 +206,7 @@ export class Register {
           if (!errors['Username'] && !errors['username'] && !errors['Email'] && !errors['email']) {
             this.errorMessage = Object.values(errors).flat().join(' ');
           }
-          } else {
+        } else {
           this.errorMessage = 'A server error occurred. Please try again.';
         }
       },

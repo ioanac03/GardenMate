@@ -26,14 +26,13 @@ export class AdminDashboardComponent implements OnInit {
 
   stats: AdminStat[] = [];
 
-  // Tips breakdown by category, used for the bar chart
   categoryBreakdown: { label: string; count: number }[] = [];
   maxCategoryCount = 0;
 
   constructor(
     private readonly tipService: TipService,
     private readonly usersService: UsersService,
-    private readonly cdr: ChangeDetectorRef
+    private readonly cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -43,15 +42,18 @@ export class AdminDashboardComponent implements OnInit {
     }).subscribe({
       next: ({ tips, users }) => {
         const uniquePlants = new Set(
-          tips
-            .map((t: any) => t.plant?.id ?? t.idPlant)
-            .filter((id: any) => id != null)
+          tips.map((t: any) => t.plant?.id ?? t.idPlant).filter((id: any) => id != null),
         );
 
         this.stats = [
           { label: 'Tips uploaded', value: tips.length, icon: 'eco', color: 'sage' },
           { label: 'Registered users', value: users.length, icon: 'group', color: 'rose' },
-          { label: 'Plants registered', value: uniquePlants.size, icon: 'local_florist', color: 'ink' },
+          {
+            label: 'Plants registered',
+            value: uniquePlants.size,
+            icon: 'local_florist',
+            color: 'ink',
+          },
         ];
 
         this.buildCategoryBreakdown(tips);

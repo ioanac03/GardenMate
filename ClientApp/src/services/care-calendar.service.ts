@@ -21,15 +21,15 @@ export class CareCalendarService {
     'July', 'August', 'September', 'October', 'November', 'December',
   ];
 
-  // ---- PALETA (pink + sage, girly) ----
-  private readonly pink: [number, number, number] = [233, 106, 148];      // pink dulce
-  private readonly pinkLight: [number, number, number] = [252, 226, 236]; // pink foarte deschis
-  private readonly pinkSoft: [number, number, number] = [248, 210, 224];  // pink mediu
-  private readonly sage: [number, number, number] = [143, 163, 128];      // sage
-  private readonly sageLight: [number, number, number] = [228, 234, 219]; // sage deschis
-  private readonly cream: [number, number, number] = [253, 248, 245];     // crem fundal
-  private readonly ink: [number, number, number] = [90, 74, 80];          // mov-gri text
-  private readonly muted: [number, number, number] = [168, 150, 158];     // text sters
+ 
+  private readonly pink: [number, number, number] = [233, 106, 148];      
+  private readonly pinkLight: [number, number, number] = [252, 226, 236]; 
+  private readonly pinkSoft: [number, number, number] = [248, 210, 224];  
+  private readonly sage: [number, number, number] = [143, 163, 128];      
+  private readonly sageLight: [number, number, number] = [228, 234, 219]; 
+  private readonly cream: [number, number, number] = [253, 248, 245];     
+  private readonly ink: [number, number, number] = [90, 74, 80];          
+  private readonly muted: [number, number, number] = [168, 150, 158];    
 
   private season(monthIndex: number): Season {
     if ([11, 0, 1].includes(monthIndex)) return 'Winter';
@@ -45,7 +45,7 @@ export class CareCalendarService {
     const plantType = String(plant.plantType ?? 'plant');
     const location = String(plant.location ?? 'Outdoor');
 
-    // ---------- FUNDAL CREM ----------
+    
     doc.setFillColor(...this.cream);
     doc.rect(0, 0, pageW, pageH, 'F');
 
@@ -54,28 +54,28 @@ export class CareCalendarService {
     doc.setLineWidth(1.2);
     doc.roundedRect(6, 6, pageW - 12, pageH - 12, 4, 4, 'S');
 
-    // ---------- HEADER ----------
+   
     doc.setFillColor(...this.pinkLight);
     doc.roundedRect(10, 12, pageW - 20, 38, 4, 4, 'F');
 
-    // ghirlandă de floricele în header
+    
     this.drawFlower(doc, 22, 29, this.pink, this.sage, 1);
     this.drawFlower(doc, pageW - 22, 22, this.sage, this.pink, 0.8);
     this.drawFlower(doc, pageW - 34, 34, this.pink, this.sage, 0.6);
 
-    //titlu
+    
     doc.setTextColor(196,62,106);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(21);
     doc.text('Seasonal Care Calendar', pageW / 2, 26, { align: 'center' });
 
-    //subtitlu
+    
     doc.setFont('helvetica', 'italic');
     doc.setFontSize(12);
     doc.setTextColor(95,118,80);
     doc.text(`~ a little love plan for ${plant.name} ~`, pageW / 2, 33, { align: 'center' });
 
-    //categorie
+    
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(11);
     doc.setTextColor(0,0,0);
@@ -84,7 +84,7 @@ export class CareCalendarService {
       pageW / 2, 41, { align: 'center' }
     );
 
-    // ---------- TABEL LUNAR ----------
+   
     const rows: MonthlyCare[] = this.months.map((m, i) => {
       const s = this.season(i);
       return {
@@ -137,10 +137,10 @@ export class CareCalendarService {
       },
     });
 
-    // ---------- SFATURI PE SEZON ----------
+   
     let y = (doc as any).lastAutoTable.finalY + 12;
 
-    // titlu cu floricică
+    
     this.drawFlower(doc, 16, y - 1, this.pink, this.sage, 0.6);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
@@ -160,7 +160,7 @@ export class CareCalendarService {
       const tip = this.seasonalTip(plantType, location, region, s);
       if (y > 262) { doc.addPage(); y = 20; doc.setFillColor(...this.cream); doc.rect(0, 0, pageW, pageH, 'F'); }
 
-      // pastilă rotunjită cu numele sezonului
+      
       doc.setFillColor(...seasonColor[s]);
       doc.roundedRect(14, y - 4.5, 28, 8, 4, 4, 'F');
       doc.setTextColor(255, 255, 255);
@@ -168,7 +168,7 @@ export class CareCalendarService {
       doc.setFontSize(8);
       doc.text(s, 28, y, { align: 'center' });
 
-      // textul sfatului
+      
       doc.setTextColor(...this.ink);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
@@ -177,7 +177,7 @@ export class CareCalendarService {
       y += Math.max(lines.length * 4.5, 8) + 5;
     }
 
-    // ---------- FOOTER ----------
+   
     doc.setFillColor(...this.pinkLight);
     doc.roundedRect(10, pageH - 20, pageW - 20, 12, 3, 3, 'F');
     this.drawFlower(doc, 18, pageH - 14, this.sage, this.pink, 0.5);
@@ -192,7 +192,7 @@ export class CareCalendarService {
     doc.save(`${plant.name}-care-calendar.pdf`);
   }
 
-  // floricică: petale + centru, cu scală ajustabilă
+  
   private drawFlower(
     doc: jsPDF, cx: number, cy: number,
     petalColor: [number, number, number], centerColor: [number, number, number],
@@ -212,7 +212,7 @@ export class CareCalendarService {
     doc.circle(cx, cy, 1.9 * scale, 'F');
   }
 
-  // ================= REGULI DE ÎNGRIJIRE PE CATEGORIE =================
+  
 
   private watering(type: string, location: string, region: string, season: Season): string {
     const dry = region === 'Arid' || region === 'Mediterranean';

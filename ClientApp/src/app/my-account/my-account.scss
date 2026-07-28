@@ -552,7 +552,7 @@ $accent: #c97b3a;
 }
 
 .modal-title-btn,
-.link-action-btn  {
+.link-action-btn {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -567,15 +567,15 @@ $accent: #c97b3a;
   font-weight: 500;
   cursor: pointer;
   text-align: left;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
 
   &:hover {
     background-color: var(--primary-hover, #2e412c);
     opacity: 0.95;
   }
 }
-
-
 
 .modal-title {
   font-family: 'Fraunces', serif;
@@ -712,8 +712,6 @@ $accent: #c97b3a;
   }
 }
 
-//stilizare pt picker
-
 .picture-picker {
   display: flex;
   gap: 10px;
@@ -772,7 +770,6 @@ $accent: #c97b3a;
   color: #d32f2f;
 }
 
-/* forțează un border vizibil, nu doar culoarea */
 .field-input.invalid,
 .field-input.invalid:focus {
   border: 1px solid #d32f2f !important;

@@ -10,10 +10,7 @@
 
     <section class="team">
       <div class="team-member" *ngFor="let member of team">
-        <div
-          class="member-photo"
-          [style.backgroundImage]="'url(' + member.image + ')'"
-        ></div>
+        <div class="member-photo" [style.backgroundImage]="'url(' + member.image + ')'"></div>
         <h3 class="member-name">{{ member.name }}</h3>
         <p class="member-role">{{ member.role }}</p>
         <p class="member-desc">{{ member.description }}</p>
@@ -24,13 +21,12 @@
       <h2 class="tech-title">About the Application</h2>
       <p class="tech-version">Version 1.0.0</p>
       <p class="tech-desc">
-        Garden Mate is a web application built with a modern frontend stack.
-        The interface is developed using Angular and TypeScript, with SCSS for
-        styling and a component-based architecture. The application communicates
-        with a REST API backend for authentication and data management, using a
-        relational database to store user and garden information. The design
-        follows responsive and accessible principles to ensure a smooth
-        experience across devices.
+        Garden Mate is a web application built with a modern frontend stack. The interface is
+        developed using Angular and TypeScript, with SCSS for styling and a component-based
+        architecture. The application communicates with a REST API backend for authentication and
+        data management, using a relational database to store user and garden information. The
+        design follows responsive and accessible principles to ensure a smooth experience across
+        devices.
       </p>
       <div class="tech-stack">
         <span class="stack-item">Angular</span>
