@@ -44,9 +44,13 @@ namespace SP2026.UnitTests.IntegrationTests
                 });
 
                 var mockEvaluator = new Mock<IPolicyEvaluator>();
+                var testUserId = "12345678-1234-1234-1234-123456789012";
 
                 var ticket = new AuthenticationTicket(
-                    new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Role, "RequireAdminRole")], "Test")),
+                    new ClaimsPrincipal(new ClaimsIdentity([
+                        new Claim(ClaimTypes.NameIdentifier, testUserId),
+                        new Claim(ClaimTypes.Role, "RequireAdminRole")
+                    ], "Test")),
                     "TestScheme");
 
                 mockEvaluator.Setup(x => x.AuthenticateAsync(It.IsAny<AuthorizationPolicy>(), It.IsAny<HttpContext>()))
