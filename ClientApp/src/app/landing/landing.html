@@ -69,7 +69,7 @@
             placeholder="Email address" 
             [(ngModel)]="email" 
             (blur)="validateEmail()" />
-          <span class="field-error" *ngIf="fieldErrors['email']">{{ fieldErrors['email'] }}</span>
+          <span class="field-error" *ngIf="fieldErrors['email'] " style="color: #a24a3f !important;">{{ fieldErrors['email'] }}</span>
         </div>
 
         <div class="field">
@@ -83,7 +83,7 @@
             />
             <button type="button" class="eye-btn" (click)="togglePassword()">&#128065;</button>
           </div>
-          <span class="field-error" *ngIf="fieldErrors['password']">{{ fieldErrors['password'] }}</span>
+          <span class="field-error" *ngIf="fieldErrors['password']" style="color: #a24a3f !important;">{{ fieldErrors['password'] }}</span>
         </div>
         <!-- </div> 
         @if (errorMessage) {

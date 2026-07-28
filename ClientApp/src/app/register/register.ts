@@ -142,11 +142,20 @@ export class Register {
   }
 
   onRegister(): void {
-    this.isLoading = true;
+
     this.errorMessage = '';
+
+    const hasErrors = Object.keys(this.fieldErrors).some(
+    key => this.fieldErrors[key] !== null && this.fieldErrors[key] !== ''
+    );
 
     if (!this.validateForm()) {
       return;
+    }
+    
+    if (hasErrors) {
+    console.log('Formularul conține erori. Corectează-le înainte de a continua.');
+    return; 
     }
 
     this.isLoading = true;
