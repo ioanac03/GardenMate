@@ -115,5 +115,64 @@
         </div>
       </div>
     </ng-container>
+
+    <section class="reports-page">
+      <div class="reports-header">
+        <div>
+          <h1>Contact reports</h1>
+          <p>Questions submitted through Microsoft Forms.</p>
+        </div>
+
+        <button type="button" class="refresh-button" (click)="loadReports()">Refresh</button>
+      </div>
+
+      <p *ngIf="loading">Loading reports...</p>
+
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <ng-container *ngIf="!loading && !errorMessage">
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span>Total reports</span>
+            <strong>{{ reports.length }}</strong>
+          </article>
+
+          <article class="summary-card" *ngFor="let topic of topics.slice(1)">
+            <span>{{ topic }}</span>
+            <strong>{{ getTopicCount(topic) }}</strong>
+          </article>
+        </div>
+
+        <div class="filter-row">
+          <label for="topic-filter">Filter by topic</label>
+
+          <select id="topic-filter" [(ngModel)]="selectedTopic">
+            <option *ngFor="let topic of topics" [value]="topic">
+              {{ topic }}
+            </option>
+          </select>
+        </div>
+
+        <div class="reports-grid">
+          <article class="report-card" *ngFor="let report of filteredReports">
+            <div class="report-card-header">
+              <span class="topic-badge">
+                {{ report.topic || 'No topic' }}
+              </span>
+            </div>
+
+            <h2>{{ report.question }}</h2>
+
+            <a class="email-link" [href]="'mailto:' + report.emailAddress">
+              {{ report.emailAddress }}
+            </a>
+          </article>
+        </div>
+
+        <p *ngIf="filteredReports.length === 0">No reports were found.</p>
+      </ng-container>
+    </section>
   </main>
 </div>
