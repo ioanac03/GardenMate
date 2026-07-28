@@ -6,6 +6,7 @@ import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 import { RegisterRequestModel } from '../../models/register-request.interface'; 
 import { LoadingSpinnerComponent } from '../shared/components/loading-spinner/loading-spinner';
+import { UsersService } from '../../services/users.service';
 @Component({
   selector: 'app-register',
   standalone: true,
@@ -39,6 +40,7 @@ export class Register {
   constructor(
     private router: Router,
     private authService: AuthService,
+    private usersService: UsersService,
   ) {}
 
   selectProfilePicture(pic: string): void {
@@ -47,15 +49,33 @@ export class Register {
   }
 
   validateEmail(): void {
+    delete this.fieldErrors['email'];
+
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!emailRegex.test(this.email)) {
+    if (!this.email) {
+      this.fieldErrors['email'] = 'Email is required.';
+    } else if (!emailRegex.test(this.email)) {
       this.fieldErrors['email'] = 'Invalid email format or contains forbidden characters.';
     } else {
-      delete this.fieldErrors['email'];
+      // Verificare unicitate email din lista de utilizatori
+      this.usersService.getAllUsers().subscribe({
+        next: (users: any[]) => {
+          const emailExists = users.some(
+            (u) => u.email?.toLowerCase() === this.email.toLowerCase()
+          );
+          if (emailExists) {
+            this.fieldErrors['email'] = 'This email is already in use.';
+          }
+        },error: (err) => {
+          console.error('Could not verify email uniqueness', err);
+        }
+      });
     }
   }
 
   validateUsername(): void {
+    delete this.fieldErrors['username'];
+
     if (!this.username) {
       this.fieldErrors['username'] = 'Username is required.';
     } else if (this.username.length > 30) {
@@ -63,7 +83,20 @@ export class Register {
     } else if (!/^[a-zA-Z0-9_ -]+$/.test(this.username)) {
       this.fieldErrors['username'] = 'Username can only contain letters, numbers, spaces, underscore and dash.';
     } else {
-      delete this.fieldErrors['username'];
+      // Verificare unicitate username din lista de utilizatori
+      this.usersService.getAllUsers().subscribe({
+        next: (users: any[]) => {
+          const userExists = users.some(
+            (u) => u.username?.toLowerCase() === this.username.toLowerCase()
+          );
+          if (userExists) {
+            this.fieldErrors['username'] = 'This username is already taken.';
+          }
+        },
+        error: (err) => {
+          console.error('Could not verify username uniqueness', err);
+        }
+      });
     }
   }
 
@@ -109,11 +142,20 @@ export class Register {
   }
 
   onRegister(): void {
-    this.isLoading = true;
+
     this.errorMessage = '';
+
+    const hasErrors = Object.keys(this.fieldErrors).some(
+    key => this.fieldErrors[key] !== null && this.fieldErrors[key] !== ''
+    );
 
     if (!this.validateForm()) {
       return;
+    }
+    
+    if (hasErrors) {
+    console.log('Formularul conține erori. Corectează-le înainte de a continua.');
+    return; 
     }
 
     this.isLoading = true;
@@ -141,11 +183,27 @@ export class Register {
       },
       error: (err) => {
         this.isLoading = false;
-        if (err.error && typeof err.error === 'string') {
+        const errorMsg = err.error?.message || err.error || '';
+        const errorString = typeof errorMsg === 'string' ? errorMsg.toLowerCase() : '';
+
+        if (errorString.includes('username') || errorString.includes('already taken')) {
+          this.fieldErrors['username'] = 'This username is already taken.';
+        } else if (errorString.includes('email') || errorString.includes('already in use')) {
+          this.fieldErrors['email'] = 'This email is already in use.';
+        } else if (err.error && typeof err.error === 'string') {
           this.errorMessage = err.error;
         } else if (err.error && err.error.errors) {
-          this.errorMessage = Object.values(err.error.errors).flat().join(' ');
-        } else {
+          const errors = err.error.errors;
+          if (errors['Username'] || errors['username']) {
+            this.fieldErrors['username'] = 'This username is already taken.';
+          }
+          if (errors['Email'] || errors['email']) {
+            this.fieldErrors['email'] = 'This email is already in use.';
+          }
+          if (!errors['Username'] && !errors['username'] && !errors['Email'] && !errors['email']) {
+            this.errorMessage = Object.values(errors).flat().join(' ');
+          }
+          } else {
           this.errorMessage = 'A server error occurred. Please try again.';
         }
       },

@@ -54,7 +54,7 @@
       <div
         class="details-toggle-btn"
         (click)="toggleDetails()"
-        *ngIf="tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes"
+        *ngIf=" tip.tools || tip.bestTiming || tip.commonMistakes"
       >
         <span>{{ isExpanded ? 'Hide' : 'See more' }}</span>
         <mat-icon class="arrow-icon">
@@ -190,21 +190,24 @@
           <input
             type="text"
             placeholder="Add comment ..."
+            (input)="onCommentInput()"
             [(ngModel)]="newComment"
             (keyup.enter)="addComment()"
           />
-          <div
-            *ngIf="commentError"
-            class="comment-error-message"
-            style="color: #f44336; font-size: 13px; margin-top: 4px"
-          >
-            {{ commentError }}
-          </div>
+          
 
           <button class="send-btn" (click)="addComment()" aria-label="Trimite">
             <mat-icon style="font-size: 18px; width: 18px; height: 18px;">send</mat-icon>
           </button>
         </div>
+        <div
+            *ngIf="commentError"
+            class="comment-error-message"
+            style="color: #721c24; font-size: 13px; margin-top: 4px"
+          >
+            <mat-icon class="error-icon">error_outline</mat-icon>
+            <span>{{ commentError }}</span>
+          </div>
       </div>
     </div>
   </main>

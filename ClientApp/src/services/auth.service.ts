@@ -36,6 +36,7 @@ export class AuthService {
     private readonly usersService: UsersService,
   ) {
     if (this.getUserId()) {
+      this.refreshProfilePicture();
       setTimeout(() => this.refreshProfilePicture());
     }
   }

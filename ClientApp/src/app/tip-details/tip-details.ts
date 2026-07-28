@@ -46,7 +46,8 @@ export interface ExtendedCommentModel extends CommentModel {
 export class TipDetailsComponent {
   newComment = '';
   commentError: string | null = null;
-  readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'"()\-]+$/;
+  readonly allowedTextRegex = /^[a-zA-Z0-9_ -]+$/;
+  readonly maxCommentLength = 500;
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage =
     'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
@@ -54,6 +55,7 @@ export class TipDetailsComponent {
   canManageTip = false;
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
+  
 
   constructor(
     private readonly cdr: ChangeDetectorRef,
@@ -168,10 +170,33 @@ export class TipDetailsComponent {
 
     return '/profile-pictures/1.png';
   }
+  onCommentInput(): void {
+  if (this.commentError) {
+    this.commentError = null;
+  }
+}
 
-  addComment(): void {
+    addComment(): void {
     const text = this.newComment.trim();
-    if (!text || !this.tip?.id  ) {
+
+    if (!text) {
+      this.commentError = 'Comment is required.';
+      return;
+    }
+
+    if (text.length > this.maxCommentLength) {
+      this.commentError = `Comment cannot be longer than ${this.maxCommentLength} characters.`;
+      return;
+    }
+
+    if (!this.allowedTextRegex.test(text)) {
+      this.commentError = 'Comments can only contain letters, numbers, spaces, underscore and dash.';
+      return;
+    }
+
+    this.commentError = null;
+
+    if (!this.tip?.id) {
       return;
     }
 
@@ -198,10 +223,12 @@ export class TipDetailsComponent {
 
         this.tip!.comments = [...this.tip!.comments, enrichedComment];
         this.newComment = '';
+        this.commentError = null;
         this.cdr.detectChanges();
       },
       error: (err) => {
-        console.error('Eroare la adăugarea comentariului', err);
+        console.error('Error adding comment', err);
+        this.commentError = 'An error occurred while submitting the comment.';
       },
     });
   }
