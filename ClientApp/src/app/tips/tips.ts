@@ -328,15 +328,14 @@ export class TipsComponent implements OnInit {
     return '/profile-pictures/1.png';
   }
 
-  clearFilters(): void {
+ clearFilters(): void {
     this.filterCategory = '';
     this.filterSeason = '';
     this.filterPlantType = '';
     this.filterPlantName = '';
     this.sortOrder = 'newest';
-    this.userTips = [...this.allUserTips];
-    this.userTips.sort((a, b) => b.date.localeCompare(a.date));
-    this.cdr.detectChanges();
+    this.searchTerm = '';
+    this.loadAllTips();
   }
 
   onSearch(): void {
