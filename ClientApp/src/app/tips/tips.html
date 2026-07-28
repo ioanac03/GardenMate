@@ -9,7 +9,21 @@
           [(ngModel)]="searchTerm"
           (keyup.enter)="onSearch()"
         />
-        <span class="search-icon" (click)="onSearch()">&#128269;</span>
+        <svg
+          class="search-icon"
+          (click)="onSearch()"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
       </div>
       <div class="toolbar-actions">
         <button class="tool-btn" (click)="addTip()">Add a tip <span class="plus">+</span></button>
