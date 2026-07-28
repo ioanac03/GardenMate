@@ -172,6 +172,8 @@
             #plantTypeField="ngModel"
             name="plantType"
             required
+            [ngClass]="{'invalid': formErrors['plantType']}"
+            (change)="validateNewFlower()"
             [class.invalid]="plantTypeField.touched && plantTypeField.invalid"
           >
             <option value="" disabled selected>Select plant type</option>
@@ -186,11 +188,13 @@
               name="customPlantType"
               required
               placeholder="Specify plant type"
+              [ngClass]="{'invalid': formErrors['plantType']}"
+              (input)="validateNewFlower()"
               [class.invalid]="customTypeField.touched && customTypeField.invalid"
             />
-            <span class="field-error" *ngIf="customTypeField.touched && customTypeField.invalid"
-              >Please specify the plant type.</span
-            >
+            <span class="field-error" *ngIf="formErrors['plantType']">
+              {{ formErrors['plantType'] }}
+            </span>
           </ng-container>
 
           <span class="field-error" *ngIf="plantTypeField.touched && plantTypeField.invalid"
