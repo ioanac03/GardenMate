@@ -173,7 +173,7 @@
             class="comment-menu-btn"
             mat-icon-button
             [matMenuTriggerFor]="commentMenu"
-            *ngIf="comment.isOwn"
+            *ngIf="comment.isOwn || canManageTip"
             aria-label="Comment options"
           >
             <mat-icon>more_vert</mat-icon>
@@ -193,12 +193,16 @@
             [(ngModel)]="newComment"
             (keyup.enter)="addComment()"
           />
-        <div *ngIf="commentError" class="comment-error-message" style="color: #f44336; font-size: 13px; margin-top: 4px;">
+          <div
+            *ngIf="commentError"
+            class="comment-error-message"
+            style="color: #f44336; font-size: 13px; margin-top: 4px"
+          >
             {{ commentError }}
-        </div>
+          </div>
 
           <button class="send-btn" (click)="addComment()" aria-label="Trimite">
-            <mat-icon>send</mat-icon>
+            <mat-icon style="font-size: 18px; width: 18px; height: 18px;">send</mat-icon>
           </button>
         </div>
       </div>

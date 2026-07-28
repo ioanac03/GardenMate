@@ -75,7 +75,8 @@ export class Community implements OnInit {
   private loadAllTips(): void {
     this.tipService.getAll().subscribe({
       next: (tips) => this.enrichAndSetTips(tips),
-      error: (err) => console.error('Error loading tips', err),
+      
+       error: (err) => console.error('Error loading tips', err),
     });
   }
 

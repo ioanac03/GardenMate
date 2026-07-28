@@ -132,10 +132,12 @@
               #nameField="ngModel"
               name="plantName"
               required
-              [class.invalid]="nameField.touched && nameField.invalid"
-              (input)="onNameInput()"
+              [ngClass]="{
+                invalid: formErrors['name'] || (nameField.touched && nameField.invalid),
+              }"
+              (input)="onNameInput(); validateNewFlower()"
               (focus)="onNameFocus()"
-              (blur)="onNameBlur()"
+              (blur)="onNameBlur(); validateNewFlower()"
               placeholder="ex: Lavender"
               autocomplete="off"
             />
@@ -158,9 +160,12 @@
               </li>
             </ul>
           </div>
-          <span class="field-error" *ngIf="nameField.touched && nameField.invalid"
-            >Name is required.</span
+          <span
+            class="field-error"
+            *ngIf="formErrors['name'] || (nameField.touched && nameField.invalid)"
           >
+            {{ formErrors['name'] || 'Name is required.' }}
+          </span>
         </label>
 
         <!-- PLANT TYPE (required) -->
@@ -172,6 +177,8 @@
             #plantTypeField="ngModel"
             name="plantType"
             required
+            [ngClass]="{ invalid: formErrors['plantType'] && plantTypeField.touched }"
+            (change)="validateNewFlower()"
             [class.invalid]="plantTypeField.touched && plantTypeField.invalid"
           >
             <option value="" disabled selected>Select plant type</option>
@@ -186,11 +193,21 @@
               name="customPlantType"
               required
               placeholder="Specify plant type"
-              [class.invalid]="customTypeField.touched && customTypeField.invalid"
+              (input)="validateNewFlower()"
+              [class.invalid]="
+                formErrors['customPlantTypeFormat'] ||
+                (formErrors['customPlantTypeRequired'] && customTypeField.touched)
+              "
             />
-            <span class="field-error" *ngIf="customTypeField.touched && customTypeField.invalid"
-              >Please specify the plant type.</span
+            <span class="field-error" *ngIf="formErrors['customPlantTypeFormat']">
+              {{ formErrors['customPlantTypeFormat'] }}
+            </span>
+            <span
+              class="field-error"
+              *ngIf="formErrors['customPlantTypeRequired'] && customTypeField.touched"
             >
+              {{ formErrors['customPlantTypeRequired'] }}
+            </span>
           </ng-container>
 
           <span class="field-error" *ngIf="plantTypeField.touched && plantTypeField.invalid"
@@ -206,7 +223,6 @@
           </select>
         </label>
 
-       
         <label class="field">
           <span class="field-label">Planting Date <span class="required-star">*</span></span>
           <input
@@ -227,18 +243,22 @@
           >
         </label>
 
-       
         <label class="field">
           <span class="field-label">Maximum Temperature (°C)</span>
           <input
             type="number"
             class="field-input"
+            [ngClass]="{ invalid: formErrors['tempMax'] }"
             [(ngModel)]="newFlower.tempMax"
+            #tempMaxField="ngModel"
+            (input)="validateNewFlower()"
             placeholder="ex: 30"
           />
+          <div *ngIf="formErrors['tempMax']" class="field-error">
+            {{ formErrors['tempMax'] }}
+          </div>
         </label>
 
-       
         <label class="field">
           <span class="field-label">Water Frequency</span>
           <select class="field-input" [(ngModel)]="newFlower.waterFrequency">
@@ -247,7 +267,6 @@
           </select>
         </label>
 
-        
         <label class="field">
           <span class="field-label">Location <span class="required-star">*</span></span>
           <select
