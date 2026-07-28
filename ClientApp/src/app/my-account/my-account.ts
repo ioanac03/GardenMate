@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { switchMap } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
@@ -198,12 +199,12 @@ export class MyAccountComponent implements OnInit {
     return '';
   }
 
-  changeProfilePicture(index: number): void {
+  /*changeProfilePicture(index: number): void {
     this.profileImage = this.availablePictures[index];
     localStorage.setItem('profilePicture', this.availablePictures[index]);
     this.showPicturePicker = false;
     this.cdr.detectChanges();
-  }
+  }*/
 
   openAddModal(): void {
     this.showAddModal = true;
@@ -246,44 +247,44 @@ export class MyAccountComponent implements OnInit {
   }
 
   private validateNewFlower(): boolean {
-  this.formErrors = {};
+    this.formErrors = {};
 
-  // Nume obligatoriu
-  if (!this.newFlower.name.trim()) {
-    this.formErrors['name'] = 'Name is required.';
-  }
-
-  // Categorie (plantType) obligatorie
-  if (!this.newFlower.plantType) {
-  this.formErrors['plantType'] = 'Category is required.';
-  } else if (this.newFlower.plantType === 'Other' && !this.customPlantType.trim()) {
-  this.formErrors['plantType'] = 'Please specify the plant type.';
-  }
-
-  // Locație obligatorie
-  if (!this.newFlower.location) {
-    this.formErrors['location'] = 'Location is required.';
-  }
-
-  // Poză obligatorie (fie fișier nou încărcat, fie una aleasă din galerie)
-  if (!this.selectedFile && !this.selectedImageId) {
-    this.formErrors['image'] = 'A photo is required.';
-  }
-
-  // Planting date obligatorie + să nu fie din viitor
-  if (!this.newFlower.plantingDate) {
-    this.formErrors['plantingDate'] = 'Planting date is required.';
-  } else {
-    const selected = new Date(this.newFlower.plantingDate);
-    const today = new Date();
-    today.setHours(23, 59, 59, 999); // acceptă și ziua de azi
-    if (selected > today) {
-      this.formErrors['plantingDate'] = 'Planting date cannot be in the future.';
+    // Nume obligatoriu
+    if (!this.newFlower.name.trim()) {
+      this.formErrors['name'] = 'Name is required.';
     }
-  }
 
-  return Object.keys(this.formErrors).length === 0;
-}
+    // Categorie (plantType) obligatorie
+    if (!this.newFlower.plantType) {
+      this.formErrors['plantType'] = 'Category is required.';
+    } else if (this.newFlower.plantType === 'Other' && !this.customPlantType.trim()) {
+      this.formErrors['plantType'] = 'Please specify the plant type.';
+    }
+
+    // Locație obligatorie
+    if (!this.newFlower.location) {
+      this.formErrors['location'] = 'Location is required.';
+    }
+
+    // Poză obligatorie (fie fișier nou încărcat, fie una aleasă din galerie)
+    if (!this.selectedFile && !this.selectedImageId) {
+      this.formErrors['image'] = 'A photo is required.';
+    }
+
+    // Planting date obligatorie + să nu fie din viitor
+    if (!this.newFlower.plantingDate) {
+      this.formErrors['plantingDate'] = 'Planting date is required.';
+    } else {
+      const selected = new Date(this.newFlower.plantingDate);
+      const today = new Date();
+      today.setHours(23, 59, 59, 999); // acceptă și ziua de azi
+      if (selected > today) {
+        this.formErrors['plantingDate'] = 'Planting date cannot be in the future.';
+      }
+    }
+
+    return Object.keys(this.formErrors).length === 0;
+  }
 
   saveFlower(): void {
     if (!this.validateNewFlower()) {
@@ -304,9 +305,10 @@ export class MyAccountComponent implements OnInit {
       tempMax: this.newFlower.tempMax ?? 25,
       waterFrequency: this.newFlower.waterFrequency || 'TwiceAWeek',
       location: this.newFlower.location || 'Outdoor',
-      plantType: this.newFlower.plantType === 'Other'
-          ? (this.customPlantType.trim() || 'Other')
-          : (this.newFlower.plantType || 'Flower'),
+      plantType:
+        this.newFlower.plantType === 'Other'
+          ? this.customPlantType.trim() || 'Other'
+          : this.newFlower.plantType || 'Flower',
       difficulty: this.newFlower.difficulty || 'Easy',
     };
 
@@ -423,7 +425,7 @@ export class MyAccountComponent implements OnInit {
           email: this.currentUser.email,
           passwordHash: this.currentUser.passwordHash,
           username: newName,
-          picture: this.currentUser.profilePicture,
+          profilePicture: this.currentUser.profilePicture,
         };
 
         this.usersService.updateUser(userId as any, updatedUser).subscribe({

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models;
 using SP2026.Business.Services.Interfaces;
+using System.Security.Claims;
 
 namespace SP2026.WebApi.Controllers
 {
@@ -29,10 +30,12 @@ namespace SP2026.WebApi.Controllers
 
         [Authorize]
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] CommentCreateModel model)
+        public async Task<ActionResult<CommentModel>> Post([FromBody] CommentCreateModel model)
         {
-            await _commentService.Create(model);
-            return CreatedAtAction(nameof(Get), model);
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            model.IdUser = userId;
+            var createdComment = await _commentService.Create(model);
+            return CreatedAtAction(nameof(Get), new { id = createdComment.Id }, createdComment);
 
         }
 
@@ -40,8 +43,8 @@ namespace SP2026.WebApi.Controllers
         [HttpPut("{commentId}")]
         public async Task<IActionResult> Put(Guid commentId, [FromBody] CommentCreateModel model)
         {
-
-            await _commentService.Update(commentId, model);
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            await _commentService.Update(commentId, model, userId);
             return NoContent();
 
         }
@@ -50,8 +53,8 @@ namespace SP2026.WebApi.Controllers
         [HttpDelete("{commentId}")]
         public async Task<IActionResult> Delete(Guid commentId)
         {
-
-            await _commentService.Delete(commentId);
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            await _commentService.Delete(commentId, userId);
             return NoContent();
 
         }

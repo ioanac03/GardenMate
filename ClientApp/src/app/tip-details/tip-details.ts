@@ -45,12 +45,17 @@ export interface ExtendedCommentModel extends CommentModel {
 })
 export class TipDetailsComponent {
   newComment = '';
+  commentError: string | null = null;
+  readonly allowedTextRegex = /^[a-zA-Z0-9_ -]+$/;
+  readonly maxCommentLength = 500;
   private readonly apiBaseUrl = 'https://localhost:7294';
-  placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
+  placeholderImage =
+    'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDkxfHx8ZW58MHx8fHx8';
   isOwnTip = false;
-
+  canManageTip = false;
   tip: ExtendedTipWithPlantModel | null = null;
   isExpanded = false;
+  
 
   constructor(
     private readonly cdr: ChangeDetectorRef,
@@ -60,7 +65,7 @@ export class TipDetailsComponent {
     private readonly tipService: TipService,
     private readonly commentService: CommentService,
     public readonly authService: AuthService,
-    private readonly dialog: MatDialog
+    private readonly dialog: MatDialog,
   ) {}
 
   hasValue(val: unknown): boolean {

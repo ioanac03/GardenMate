@@ -27,9 +27,9 @@ interface UserTip {
   idUser: string;
   idImage?: string | null;
   title: string;
-  category: string | number;    
+  category: string | number;
   date: string;
-  season: string | number;      
+  season: string | number;
   instructions: string;
   imageUrl: string;
   username?: string;
@@ -67,14 +67,35 @@ export class TipsComponent implements OnInit {
   filterSeason = '';
   filterPlantType = '';
   filterPlantName = '';
-  plantNames : string[] = [];
+  plantNames: string[] = [];
   sortOrder: 'newest' | 'oldest' = 'newest';
 
-  categories = ['Watering', 'Pruning', 'Fertilizing', 'Planting', 'Harvesting', ,'Repotting','PestControl', 'GeneralCare'];
+  categories = [
+    'Watering',
+    'Pruning',
+    'Fertilizing',
+    'Planting',
+    'Harvesting',
+    ,
+    'Repotting',
+    'PestControl',
+    'GeneralCare',
+  ];
   seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
-  plantTypes = ['Succulent', 'Cactus', 'Flower', 'Vegetable', 'Herb', 'Tree', 'Shrub', 'Fern', 'Vine', 'Other'];
+  plantTypes = [
+    'Succulent',
+    'Cactus',
+    'Flower',
+    'Vegetable',
+    'Herb',
+    'Tree',
+    'Shrub',
+    'Fern',
+    'Vine',
+    'Other',
+  ];
 
-  allUserTips: UserTip[] = [];  
+  allUserTips: UserTip[] = [];
   userTips: UserTip[] = [];
   isPaused = false;
 
@@ -85,77 +106,76 @@ export class TipsComponent implements OnInit {
     private userService: UsersService,
     private cdr: ChangeDetectorRef,
     private dialog: MatDialog,
-    private plantService: PlantService
+    private plantService: PlantService,
   ) {}
 
   premadeTips: PremadeTip[] = [
+    //ca sa fie pozele din premade
     {
       theme: 'Watering',
-      image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80',
+      image: '/premadeTips/watering.png',
       tip: 'Water your plants early in the morning to reduce evaporation and prevent fungal growth.',
       flipped: false,
     },
     {
       theme: 'Sunlight',
-      image: 'https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=600&q=80',
+      image: '/premadeTips/sunlight.png',
       tip: 'Most vegetables need at least 6 hours of direct sunlight per day to thrive.',
       flipped: false,
     },
     {
       theme: 'Soil',
-      image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=600&q=80',
+      image: '/premadeTips/soil.png',
       tip: 'Test your soil pH regularly. Most plants prefer a slightly acidic to neutral range.',
       flipped: false,
     },
     {
       theme: 'Pruning',
-      image: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=600&q=80',
+      image: '/premadeTips/pruning.png',
       tip: 'Prune dead or diseased branches to encourage healthy new growth.',
       flipped: false,
     },
     {
       theme: 'Composting',
-      image: 'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=600&q=80',
+      image: '/premadeTips/composting.png',
       tip: 'Add kitchen scraps and dry leaves to your compost for nutrient-rich soil.',
       flipped: false,
     },
     {
       theme: 'Pests',
-      image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&q=80',
+      image: '/premadeTips/pests.png',
       tip: 'Introduce ladybugs to naturally control aphids without chemicals.',
       flipped: false,
     },
     {
       theme: 'Seeds',
-      image: 'https://images.unsplash.com/photo-1462530260150-162092dbf011?w=600&q=80',
+      image: '/premadeTips/seeds.png',
       tip: 'Start seeds indoors a few weeks before the last frost for an early harvest.',
       flipped: false,
     },
     {
       theme: 'Mulching',
-      image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80',
+      image: 'premadeTips/mulching.png',
       tip: 'Apply mulch around plants to retain moisture and suppress weeds.',
       flipped: false,
     },
     {
       theme: 'Fertilizing',
-      image: 'https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=600&q=80',
+      image: 'premadeTips/fertilizing.png',
       tip: 'Use organic fertilizers to feed your plants and improve soil health over time.',
       flipped: false,
     },
     {
       theme: 'Watering Cans',
-      image: 'https://images.unsplash.com/photo-1524055988636-436cfa46e59e?w=600&q=80',
+      image: 'premadeTips/wateringCan.png',
       tip: 'Deep, infrequent watering encourages stronger, deeper root systems.',
       flipped: false,
     },
   ];
-  
+
   get latestTips(): UserTip[] {
-  return [...this.userTips]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 3);
-}
+    return [...this.userTips].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  }
 
   ngOnInit(): void {
     this.loadAllTips();
@@ -174,10 +194,11 @@ export class TipsComponent implements OnInit {
   private loadAllTips(): void {
     this.tipsService.getAll().subscribe({
       next: (tips) => {
-        this.userTips = tips.map(tip => ({
+        this.userTips = tips.map((tip) => ({
           ...tip,
           imageUrl: this.placeholderImage,
           username: 'Loading...',
+          profilePicture: this.resolveProfilePicture(tip.user),
           plantName: tip.plant?.name || '—',
           plantType: tip.plant?.plantType || '—',
         }));
@@ -185,8 +206,8 @@ export class TipsComponent implements OnInit {
         this.allUserTips = [...this.userTips];
         this.cdr.detectChanges();
 
-        this.userTips.forEach(tip => this.loadTipExtras(tip));
-      }
+        this.userTips.forEach((tip) => this.loadTipExtras(tip));
+      },
     });
   }
 
@@ -200,25 +221,34 @@ export class TipsComponent implements OnInit {
             const formattedPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
             tip.imageUrl = `${this.apiBaseUrl}${formattedPath}`;
 
-            const allTip = this.allUserTips.find(t => t.id === tip.id);
+            const allTip = this.allUserTips.find((t) => t.id === tip.id);
             if (allTip) allTip.imageUrl = tip.imageUrl;
 
             this.cdr.detectChanges();
           }
-        }
+        },
       });
     }
     const userId = tip.idUser || (tip as any).userId;
     if (userId) {
-      this.userService.getUsernameById(userId).subscribe({
-        next: (username) => {
-          tip.username = username;
+      this.userService.getUserById(userId).subscribe({
+        next: (user) => {
+          tip.username = user.username || 'Anonymous';
+          tip.profilePicture = this.resolveProfilePicture(user);
 
-          const allTip = this.allUserTips.find(t => t.id === tip.id);
-          if (allTip) allTip.username = username;
+          const allTip = this.allUserTips.find((t) => t.id === tip.id);
+          if (allTip) {
+            allTip.username = tip.username;
+            allTip.profilePicture = tip.profilePicture;
+          }
 
           this.cdr.detectChanges();
-        }
+        },
+        error: () => {
+          tip.username = 'Anonymous';
+          tip.profilePicture = '/profile-pictures/1.png';
+          this.cdr.detectChanges();
+        },
       });
     }
   }
@@ -304,16 +334,15 @@ private resolveProfilePicture(profilePicture: unknown): string {
   }
 
   clearFilters(): void {
-  this.filterCategory = '';
-  this.filterSeason = '';
-  this.filterPlantType = '';
-  this.filterPlantName = '';
-  this.sortOrder = 'newest';
-  this.userTips = [...this.allUserTips];
-  this.userTips.sort((a, b) => b.date.localeCompare(a.date));
-  this.cdr.detectChanges();
-}
-
+    this.filterCategory = '';
+    this.filterSeason = '';
+    this.filterPlantType = '';
+    this.filterPlantName = '';
+    this.sortOrder = 'newest';
+    this.userTips = [...this.allUserTips];
+    this.userTips.sort((a, b) => b.date.localeCompare(a.date));
+    this.cdr.detectChanges();
+  }
 
   onSearch(): void {
     const keyword = this.searchTerm.trim();
@@ -347,13 +376,13 @@ private resolveProfilePicture(profilePicture: unknown): string {
       plantType: String(tip.plant?.plantType ?? '—'),
       category: String(tip.category),
       season: String(tip.season),
-  }));
-   this.cdr.detectChanges();
+    }));
+    this.cdr.detectChanges();
 
-   // sortare by newest (default)
-  this.userTips.sort((a, b) => b.date.localeCompare(a.date));
-  this.allUserTips = [...this.userTips];
-  this.cdr.detectChanges();
+    // sortare by newest (default)
+    this.userTips.sort((a, b) => b.date.localeCompare(a.date));
+    this.allUserTips = [...this.userTips];
+    this.cdr.detectChanges();
 
     this.userTips.forEach((tip) => {
       const imgId = tip.idImage || (tip as any).imageId;
@@ -372,13 +401,13 @@ private resolveProfilePicture(profilePicture: unknown): string {
 
       const userId = tip.idUser || (tip as any).userId;
       if (userId) {
-        this.userService.getUsernameById(userId).subscribe({
-          next: (username) => {
-            tip.username = username;
-            tip.profilePicture = this.resolveProfilePicture(userId.profilePicture)
+        this.userService.getUserById(userId).subscribe({
+          next: (user) => {
+            tip.username = user.username || 'Anonymous';
+            tip.profilePicture = this.resolveProfilePicture(user);
             this.cdr.detectChanges();
           },
-           error: () => {
+          error: () => {
             tip.username = 'Anonymous';
             tip.profilePicture = '/profile-pictures/1.png';
             this.cdr.detectChanges();

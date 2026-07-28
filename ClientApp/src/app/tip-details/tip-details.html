@@ -92,7 +92,7 @@
         </div>
       </div>
 
-            <!-- PLANT SECTION -->
+      <!-- PLANT SECTION -->
       <div class="plant-section" *ngIf="tip.plant">
         <h3 class="plant-title" *ngIf="tip.plant.name">
           <mat-icon class="plant-icon">local_florist</mat-icon>
@@ -103,22 +103,34 @@
           <span class="fact" *ngIf="hasValue(tip.plant.plantType)">
             {{ tip.plant.plantType }}
           </span>
-          <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)">·</span>
+          <span class="dot" *ngIf="hasValue(tip.plant.plantType) && hasValue(tip.plant.soilType)"
+            >·</span
+          >
 
           <span class="fact" *ngIf="hasValue(tip.plant.soilType)">
             Sol {{ tip.plant.soilType }}
           </span>
-          <span class="dot" *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)">·</span>
+          <span
+            class="dot"
+            *ngIf="hasValue(tip.plant.soilType) && hasValue(tip.plant.waterFrequency)"
+            >·</span
+          >
 
           <span class="fact" *ngIf="hasValue(tip.plant.waterFrequency)">
             {{ tip.plant.waterFrequency }}
           </span>
-          <span class="dot" *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)">·</span>
+          <span
+            class="dot"
+            *ngIf="hasValue(tip.plant.waterFrequency) && hasValue(tip.plant.location)"
+            >·</span
+          >
 
           <span class="fact" *ngIf="hasValue(tip.plant.location)">
             {{ tip.plant.location }}
           </span>
-          <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)">·</span>
+          <span class="dot" *ngIf="hasValue(tip.plant.location) && hasValue(tip.plant.difficulty)"
+            >·</span
+          >
 
           <span
             class="fact difficulty"
@@ -161,7 +173,7 @@
             class="comment-menu-btn"
             mat-icon-button
             [matMenuTriggerFor]="commentMenu"
-            *ngIf="comment.isOwn"
+            *ngIf="comment.isOwn || canManageTip"
             aria-label="Comment options"
           >
             <mat-icon>more_vert</mat-icon>
@@ -178,13 +190,24 @@
           <input
             type="text"
             placeholder="Add comment ..."
+            (input)="onCommentInput()"
             [(ngModel)]="newComment"
             (keyup.enter)="addComment()"
           />
+          
+
           <button class="send-btn" (click)="addComment()" aria-label="Trimite">
             <mat-icon>send</mat-icon>
           </button>
         </div>
+        <div
+            *ngIf="commentError"
+            class="comment-error-message"
+            style="color: #721c24; font-size: 13px; margin-top: 4px"
+          >
+            <mat-icon class="error-icon">error_outline</mat-icon>
+            <span>{{ commentError }}</span>
+          </div>
       </div>
     </div>
   </main>

@@ -2,11 +2,22 @@
   <app-header></app-header>
 
   <svg class="vine" viewBox="0 0 1200 90" preserveAspectRatio="none">
-    <path d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path
+      d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+    />
   </svg>
-  <svg class="leaf-deco leaf-1" viewBox="0 0 90 108"><path d="M45 0 C90 20 90 88 45 108 C0 88 0 20 45 0 Z" fill="currentColor"/></svg>
-  <svg class="leaf-deco leaf-2" viewBox="0 0 110 132"><path d="M55 0 C110 24 110 108 55 132 C0 108 0 24 55 0 Z" fill="currentColor"/></svg>
-  <svg class="leaf-deco leaf-3" viewBox="0 0 70 84"><path d="M35 0 C70 16 70 68 35 84 C0 68 0 16 35 0 Z" fill="currentColor"/></svg>
+  <svg class="leaf-deco leaf-1" viewBox="0 0 90 108">
+    <path d="M45 0 C90 20 90 88 45 108 C0 88 0 20 45 0 Z" fill="currentColor" />
+  </svg>
+  <svg class="leaf-deco leaf-2" viewBox="0 0 110 132">
+    <path d="M55 0 C110 24 110 108 55 132 C0 108 0 24 55 0 Z" fill="currentColor" />
+  </svg>
+  <svg class="leaf-deco leaf-3" viewBox="0 0 70 84">
+    <path d="M35 0 C70 16 70 68 35 84 C0 68 0 16 35 0 Z" fill="currentColor" />
+  </svg>
 
   <main class="main">
     <div class="community-head">
@@ -24,7 +35,6 @@
     </div>
 
     <ng-container *ngIf="!loading && !errorMessage">
-      <!-- STAT CARDS -->
       <div class="stats-grid">
         <div class="stat-card" *ngFor="let stat of stats" [ngClass]="stat.color">
           <div class="stat-icon">
@@ -37,7 +47,6 @@
         </div>
       </div>
 
-      <!-- CHART: tips per category -->
       <div class="chart-card">
         <h3 class="chart-title">Tips per category</h3>
 
@@ -50,11 +59,117 @@
             <span class="bar-value">{{ item.count }}</span>
           </div>
         </div>
+        
 
         <ng-template #noData>
           <p class="no-results">No data to display.</p>
         </ng-template>
       </div>
+
+      <div class="chart-card">
+        <h3 class="chart-title">Plants per type</h3>
+
+        <div class="bar-chart" *ngIf="plantTypeBreakdown.length; else noPlantData">
+          <div class="bar-row" *ngFor="let item of plantTypeBreakdown">
+            <span class="bar-label">{{ item.label }}</span>
+            <div class="bar-track">
+              <div class="bar-fill" [style.width.%]="plantTypeBarWidth(item.count)"></div>
+            </div>
+            <span class="bar-value">{{ item.count }}</span>
+          </div>
+        </div>
+
+        <ng-template #noPlantData>
+          <p class="no-results">No data to display.</p>
+        </ng-template>
+      </div>
+
+      <div class="chart-card" *ngIf="topActiveUsers.length">
+        <h3 class="chart-title">Most active members</h3>
+        <p class="chart-subtitle">Based on tips posted and comments given in the last 30 days</p>
+
+        <div class="active-users-list">
+          <div class="active-user-row" *ngFor="let user of topActiveUsers; let i = index">
+            <div
+              class="rank-badge"
+              [ngClass]="{
+                'rank-1': i === 0,
+                'rank-2': i === 1,
+                'rank-3': i === 2,
+              }"
+            >
+              {{ i + 1 }}
+            </div>
+
+            <div class="user-info">
+              <span class="user-name">{{ user.username }}</span>
+              <span class="user-breakdown">
+                {{ user.tipsLastMonth }} tips &middot; {{ user.commentsLastMonth }} comments
+              </span>
+            </div>
+
+            <div class="activity-total">{{ user.totalActivity }}</div>
+          </div>
+        </div>
+      </div>
     </ng-container>
+
+    <section class="reports-page">
+      <div class="reports-header">
+        <div>
+          <h1>Contact reports</h1>
+          <p>Questions submitted through Microsoft Forms.</p>
+        </div>
+        
+      </div>
+
+      <p *ngIf="loading">Loading reports...</p>
+
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <ng-container *ngIf="!loading && !errorMessage">
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span>Total reports</span>
+            <strong>{{ reports.length }}</strong>
+          </article>
+
+          <article class="summary-card" *ngFor="let topic of topics.slice(1)">
+            <span>{{ topic }}</span>
+            <strong>{{ getTopicCount(topic) }}</strong>
+          </article>
+        </div>
+
+        <div class="filter-row">
+          <label for="topic-filter">Filter by topic</label>
+
+          <select id="topic-filter" [(ngModel)]="selectedTopic">
+            <option *ngFor="let topic of topics" [value]="topic">
+              {{ topic }}
+            </option>
+          </select>
+        </div>
+
+        <div class="reports-grid">
+          <article class="report-card" *ngFor="let report of filteredReports">
+            <div class="report-card-header">
+              <span class="topic-badge">
+                {{ report.topic || 'No topic' }}
+              </span>
+            </div>
+
+            <h2>{{ report.question }}</h2>
+
+            <a class="email-link" [href]="'mailto:' + report.emailAddress">
+              {{ report.emailAddress }}
+            </a>
+          </article>
+        </div>
+
+        <p *ngIf="filteredReports.length === 0">No reports were found.</p>
+      </ng-container>
+    </section>
   </main>
 </div>

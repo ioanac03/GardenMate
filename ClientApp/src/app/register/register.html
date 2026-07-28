@@ -27,34 +27,41 @@
       <img [src]="pic" [alt]="'Profile picture option'">
     </button>
   </div>
+  <span class="field-error" *ngIf="fieldErrors['profilePicture']">{{ fieldErrors['profilePicture'] }}</span>
 </div>
-      <div class="field">
-        <label for="reg-email">Email address</label>
-        <input type="email" id="reg-email" placeholder="ada@email.com" [(ngModel)]="email">
-      </div>
-      <div class="field">
-        <label for="reg-username">Username</label>
-        <input type="text" id="reg-username" placeholder="user_name" [(ngModel)]="username">
-      </div>
-      <div class="field">
-        <label for="reg-password">Password</label>
-        <div class="input-wrap">
-          <input [type]="showPassword ? 'text' : 'password'" id="reg-password" placeholder="8+ characters" [(ngModel)]="password">
-          <button type="button" class="toggle-eye" (click)="showPassword = !showPassword" aria-label="Show password">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="field">
-        <label for="reg-confirm">Confirm password</label>
-        <div class="input-wrap">
-          <input [type]="showConfirm ? 'text' : 'password'" id="reg-confirm" placeholder="Repeat password" [(ngModel)]="confirmPassword">
-          <button type="button" class="toggle-eye" (click)="showConfirm = !showConfirm" aria-label="Show password">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="err">{{ errorMessage }}</div>
+<div class="field">
+  <label for="reg-email">Email address</label>
+  <input type="email" id="reg-email" placeholder="ada@email.com" [(ngModel)]="email" (blur)="validateEmail()">
+  <span class="field-error" *ngIf="fieldErrors['email']">{{ fieldErrors['email'] }}</span>
+</div>
+
+<div class="field">
+  <label for="reg-username">Username</label>
+  <input type="text" id="reg-username" placeholder="user_name" [(ngModel)]="username" (blur)="validateUsername()">
+  <span class="field-error" *ngIf="fieldErrors['username']">{{ fieldErrors['username'] }}</span>
+</div>
+
+<div class="field">
+  <label for="reg-password">Password</label>
+  <div class="input-wrap">
+    <input [type]="showPassword ? 'text' : 'password'" id="reg-password" placeholder="8+ characters" [(ngModel)]="password" (blur)="validatePassword()">
+    <button type="button" class="toggle-eye" (click)="showPassword = !showPassword" aria-label="Show password">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </div>
+  <span class="field-error" *ngIf="fieldErrors['password']">{{ fieldErrors['password'] }}</span>
+</div>
+
+<div class="field">
+  <label for="reg-confirm">Confirm password</label>
+  <div class="input-wrap">
+    <input [type]="showConfirm ? 'text' : 'password'" id="reg-confirm" placeholder="Repeat password" [(ngModel)]="confirmPassword" (blur)="validateConfirmPassword()">
+    <button type="button" class="toggle-eye" (click)="showConfirm = !showConfirm" aria-label="Show password">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </div>
+  <span class="field-error" *ngIf="fieldErrors['confirmPassword']">{{ fieldErrors['confirmPassword'] }}</span>
+</div>
 
       <div class="checkbox-row">
         <input type="checkbox" [(ngModel)]="subscribeNews">

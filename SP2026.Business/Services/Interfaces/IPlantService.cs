@@ -14,8 +14,8 @@ namespace SP2026.Business.Services.Interfaces
 
         Task Create(PlantCreateModel model);
 
-        Task Update(Guid id, PlantCreateModel model);
+        Task Update(Guid id, PlantCreateModel model, Guid userId);
 
-        Task Delete(Guid id);
+        Task Delete(Guid id, Guid userId);
     }
 }

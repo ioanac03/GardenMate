@@ -44,8 +44,6 @@ public class UserService : IUserService
     {
         var entity = await _repository.GetByIdWithDetailsAsync(id);
 
-        // Aici ar trebui sa verific entity == null nu model, pentru ca altfel nu intra pe if
-        // Plus trebuia verificat inainte de popularea modelului
         if (entity == null)
         {
             throw new KeyNotFoundException("Entity not found");
@@ -65,7 +63,7 @@ public class UserService : IUserService
 
         var entity = model.Adapt<UserEntity>();
         entity.Id = Guid.NewGuid();
-        entity.ProfilePicture = model.Picture;
+        entity.ProfilePicture = model.ProfilePicture;
         entity.Plants = new List<PlantEntity>();
         entity.Images = new List<ImageEntity>();
         entity.Tips = new List<TipEntity>();
@@ -73,7 +71,7 @@ public class UserService : IUserService
         _repository.Add(entity);
         await _repository.SaveChangesAsync();
     }
-
+     
     // Modificarie pe care le vom scrie in JSON pentru Plants ( din Swagger ) nu se vor face, poti sa le stergi
     // Modificarile pentru plante se fac din CRUD-ul de la Plants
     public async Task Update(Guid id, UserCreateModel model)
@@ -93,7 +91,7 @@ public class UserService : IUserService
 
         //entity.Email = model.Email;
         entity.Username = model.Username;
-        entity.ProfilePicture = model.Picture;
+        entity.ProfilePicture = model.ProfilePicture;
         //var password = GetHash(model.PasswordHash);
         //entity.PasswordHash = password;
 
@@ -116,13 +114,13 @@ public class UserService : IUserService
         var tips = _tipRepository.Find(t => t.User.Id == id);
         foreach (var tip in tips)
         {
-            await _tipService.Delete(tip.Id);
+            await _tipService.Delete(tip.Id, id);
         }
 
         var plants = _plantRepository.Find(p => p.User.Id == id);
         foreach (var plant in plants)
         {
-            await _plantService.Delete(plant.Id);
+            await _plantService.Delete(plant.Id, id);
         }
 
         _repository.Remove(entity);

@@ -75,6 +75,7 @@ public class Program
         builder.Services.AddScoped<IValidator<PlantCreateModel>, PlantCreateModelValidator>();
         builder.Services.AddScoped<IValidator<RegisterRequestModel>, RegisterRequestValidator>();
         builder.Services.AddScoped<IValidator<IFormFile>, ImageFileValidator>();
+        builder.Services.AddHttpClient< IContactReportService,ContactReportService>();
 
         // Pentru a putea face ca utilizatorul sa aleaga doar din elementele din Enum.
         builder.Services.AddSwaggerGen(options =>
@@ -124,10 +125,12 @@ public class Program
 
         var app = builder.Build();
 
+        app.UseSwagger();
+        app.UseSwaggerUI();
+
         if (app.Environment.IsDevelopment())
         {
-            app.UseSwagger();
-            app.UseSwaggerUI();
+            
         }
 
         app.UseMiddleware<ErrorHandler>();

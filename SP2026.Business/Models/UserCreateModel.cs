@@ -13,7 +13,7 @@ namespace SP2026.Business.Models
         public required string Email { get; set; }
         public required string PasswordHash { get; set; }
 
-        public required ProfilePictures Picture { get; set; }
+        public required ProfilePictures ProfilePicture { get; set; }
 
         public required string Username { get; set; }
     }

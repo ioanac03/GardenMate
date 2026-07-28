@@ -46,6 +46,9 @@ export class CreateTip {
   selectedImageId: string | null = null;
   errorMessage: string | null = null;
   tipForm!: FormGroup;
+  
+  readonly allowedTextRegex = /^[a-zA-Z0-9\s.,!?'""()\-]+$/;
+
   previewUrl: string | null = null;
   photoErrorMessage = '';
 
@@ -82,6 +85,7 @@ export class CreateTip {
     });
   }
 
+  
   private loadUserInfo(): void {
     const userId = this.authService.getUserId();
     if (!userId) {
@@ -216,55 +220,108 @@ export class CreateTip {
   private buildForm(): void {
     this.tipForm = this.fb.group({
       plantId: ['', Validators.required],
-      title: ['', [Validators.required, Validators.maxLength(100)]],
+      title: [
+        '',
+        [
+          Validators.required,
+          Validators.maxLength(100),
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
       category: ['', Validators.required],
       season: ['', Validators.required],
-      instructions: ['', [Validators.required, Validators.maxLength(5000)]],
-      tools: ['', Validators.maxLength(1000)],
-      bestTiming: ['', Validators.maxLength(500)],
-      commonMistakes: ['', Validators.maxLength(2000)],
+      instructions: [
+        '',
+        [
+          Validators.required,
+          Validators.maxLength(1000), 
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
+      tools: [
+        '',
+        [
+          Validators.maxLength(500), 
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
+      bestTiming: [
+        '',
+        [
+          Validators.maxLength(200),
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
+      commonMistakes: [
+        '',
+        [
+          Validators.maxLength(1000), 
+          Validators.pattern(this.allowedTextRegex)
+        ]
+      ],
     });
   }
 
-  onSubmit(): void {
-    this.errorMessage = null;
-    if (this.tipForm.invalid) {
-      this.tipForm.markAllAsTouched();
-      this.errorMessage = 'Please complete all required fields.';
-      this.cdr.markForCheck();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+  getErrorMessage(controlName: string): string | null {
+    const control = this.tipForm.get(controlName);
+    if (!control || !control.touched || !control.errors) {
+      return null;
     }
 
-    const userId = this.authService.getUserId();
-    if (!userId) {
-      console.error('No user ID found.');
-      return;
+    if (control.errors['required']) return 'This field is required.';
+    if (control.errors['maxlength']) {
+      const max = control.errors['maxlength'].requiredLength;
+      return `Cannot exceed ${max} characters.`;
+    }
+    if (control.errors['pattern']) return 'Contains forbidden characters.';
+
+    return null;
+  }
+
+onSubmit(): void {
+  this.errorMessage = null;
+  if (this.tipForm.invalid) {
+    this.tipForm.markAllAsTouched();
+    console.error('Form is invalid.');
+    this.errorMessage = 'Please complete all required fields.';
+    this.cdr.markForCheck();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  const userId = this.authService.getUserId();
+
+  if (!userId) {
+    console.error('No user ID found.');
+    return;
+  }
+
+  if (!this.selectedImageId) {
+    console.error('No image selected.');
+    this.errorMessage = 'Please select an image for your tip.';
+    this.cdr.markForCheck();
+    return;
     }
 
-    if (!this.selectedImageId) {
-      console.error('No image selected.');
-      return;
-    }
+  const formValue = this.tipForm.value;
 
-    const formValue = this.tipForm.value;
-
-    const payload = {
-      idUser: userId,
-      idImage: this.selectedImageId,
-      idPlant: formValue.plantId,
-      title: formValue.title,
-      category: formValue.category,
-      date: new Date().toISOString().split('T')[0],
-      season: formValue.season,
-      instructions: formValue.instructions,
-      tools: formValue.tools,
-      bestTiming: formValue.bestTiming,
-      commonMistakes: formValue.commonMistakes,
-    };
+  const payload = {
+    idUser: userId,
+    idImage: this.selectedImageId,
+    idPlant: formValue.plantId,
+    title: formValue.title,
+    category: formValue.category,
+    date: new Date().toISOString().split('T')[0],
+    season: formValue.season,
+    instructions: formValue.instructions,
+    tools: formValue.tools,
+    bestTiming: formValue.bestTiming,
+    commonMistakes: formValue.commonMistakes,
+  };
 
     this.tipsService.createTip(payload).subscribe({
       next: () => {
+        console.log('Tip created successfully!');
         this.tipForm.reset();
         this.selectedImageId = null;
         this.imagePreviewUrl = null;
@@ -274,7 +331,8 @@ export class CreateTip {
         console.error('Error creating tip:', err);
         this.errorMessage = 'Please try again.';
         this.cdr.markForCheck();
-      },
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   }
 }
