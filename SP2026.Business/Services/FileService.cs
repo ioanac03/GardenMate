@@ -28,18 +28,6 @@ namespace SP2026.Business.Services
             Directory.CreateDirectory(_uploadsPath);
         }
 
-        //public FileDownloadResult? GetFile(string fileName)
-        //{
-        //    var filePath = Path.Combine(_uploadsPath, fileName);
-
-        //    if (!File.Exists(filePath))
-        //        return null;
-
-        //    var contentType = contentTypesByExtension.TryGetValue(Path.GetExtension(fileName).ToLowerInvariant(), out var value) ? value : "application/octet-stream";
-
-        //    return new FileDownloadResult(filePath, contentType, fileName);
-        //}
-
         public FileDownloadResult? GetFile(string fileName)
         {
             var filePath = Path.Combine(_uploadsPath, fileName);

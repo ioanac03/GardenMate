@@ -2,11 +2,22 @@
   <app-header></app-header>
 
   <svg class="vine" viewBox="0 0 1200 90" preserveAspectRatio="none">
-    <path d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path
+      d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+    />
   </svg>
-  <svg class="leaf-deco leaf-1" viewBox="0 0 90 108"><path d="M45 0 C90 20 90 88 45 108 C0 88 0 20 45 0 Z" fill="currentColor"/></svg>
-  <svg class="leaf-deco leaf-2" viewBox="0 0 110 132"><path d="M55 0 C110 24 110 108 55 132 C0 108 0 24 55 0 Z" fill="currentColor"/></svg>
-  <svg class="leaf-deco leaf-3" viewBox="0 0 70 84"><path d="M35 0 C70 16 70 68 35 84 C0 68 0 16 35 0 Z" fill="currentColor"/></svg>
+  <svg class="leaf-deco leaf-1" viewBox="0 0 90 108">
+    <path d="M45 0 C90 20 90 88 45 108 C0 88 0 20 45 0 Z" fill="currentColor" />
+  </svg>
+  <svg class="leaf-deco leaf-2" viewBox="0 0 110 132">
+    <path d="M55 0 C110 24 110 108 55 132 C0 108 0 24 55 0 Z" fill="currentColor" />
+  </svg>
+  <svg class="leaf-deco leaf-3" viewBox="0 0 70 84">
+    <path d="M35 0 C70 16 70 68 35 84 C0 68 0 16 35 0 Z" fill="currentColor" />
+  </svg>
 
   <main class="main">
     <div class="community-head">
@@ -50,7 +61,6 @@
             <span class="bar-value">{{ item.count }}</span>
           </div>
         </div>
-        
 
         <ng-template #noData>
           <p class="no-results">No data to display.</p>
@@ -81,11 +91,16 @@
 
         <div class="active-users-list">
           <div class="active-user-row" *ngFor="let user of topActiveUsers; let i = index">
-            <div class="rank-badge" [ngClass]="{
-              'rank-1': i === 0,
-              'rank-2': i === 1,
-              'rank-3': i === 2
-            }">{{ i + 1 }}</div>
+            <div
+              class="rank-badge"
+              [ngClass]="{
+                'rank-1': i === 0,
+                'rank-2': i === 1,
+                'rank-3': i === 2,
+              }"
+            >
+              {{ i + 1 }}
+            </div>
 
             <div class="user-info">
               <span class="user-name">{{ user.username }}</span>
