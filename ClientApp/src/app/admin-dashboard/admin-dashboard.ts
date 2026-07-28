@@ -190,24 +190,7 @@ export class AdminDashboardComponent implements OnInit {
     ).length;
   }
 
-  loadReports(): void {
-  this.loading = true;
-  this.errorMessage = '';
-
-  this.reportsService.getReports().subscribe({
-    next: (reports) => {
-      this.reports = reports;
-      this.loading = false;
-      this.cdr.detectChanges();
-    },
-    error: (err) => {
-      console.error('Error loading reports:', err);
-      this.errorMessage = 'Unable to load contact reports.';
-      this.loading = false;
-      this.cdr.detectChanges();
-    }
-  });
-}
+  
   plantTypeBarWidth(count: number): number {
     return Math.round((count / this.maxPlantTypeCount) * 100);
   }

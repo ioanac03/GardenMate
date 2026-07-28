@@ -35,7 +35,7 @@
     </div>
 
     <ng-container *ngIf="!loading && !errorMessage">
-      <!-- STAT CARDS -->
+
       <div class="stats-grid">
         <div class="stat-card" *ngFor="let stat of stats" [ngClass]="stat.color">
           <div class="stat-icon">
@@ -48,7 +48,6 @@
         </div>
       </div>
 
-      <!-- CHART: tips per category -->
       <div class="chart-card">
         <h3 class="chart-title">Tips per category</h3>
 
@@ -67,7 +66,7 @@
           <p class="no-results">No data to display.</p>
         </ng-template>
       </div>
-      <!-- CHART: plants per plant type -->
+
       <div class="chart-card">
         <h3 class="chart-title">Plants per type</h3>
 
@@ -85,7 +84,7 @@
           <p class="no-results">No data to display.</p>
         </ng-template>
       </div>
-      <!-- MOST ACTIVE USERS -->
+
       <div class="chart-card" *ngIf="topActiveUsers.length">
         <h3 class="chart-title">Most active members</h3>
         <p class="chart-subtitle">Based on tips posted and comments given in the last 30 days</p>
@@ -122,8 +121,7 @@
           <h1>Contact reports</h1>
           <p>Questions submitted through Microsoft Forms.</p>
         </div>
-
-        <button type="button" class="refresh-button" (click)="loadReports()">Refresh</button>
+        
       </div>
 
       <p *ngIf="loading">Loading reports...</p>
