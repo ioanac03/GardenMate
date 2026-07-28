@@ -64,7 +64,12 @@
             [(ngModel)]="email"
             (blur)="validateEmail()"
           />
-          <span class="field-error" *ngIf="fieldErrors['email']">{{ fieldErrors['email'] }}</span>
+          <span
+            class="field-error"
+            *ngIf="fieldErrors['email']"
+            style="color: #a24a3f !important"
+            >{{ fieldErrors['email'] }}</span
+          >
         </div>
 
         <div class="field">
@@ -78,9 +83,18 @@
             />
             <button type="button" class="eye-btn" (click)="togglePassword()">&#128065;</button>
           </div>
+          <<<<<<< HEAD
           <span class="field-error" *ngIf="fieldErrors['password']">{{
             fieldErrors['password']
           }}</span>
+          =======
+          <span
+            class="field-error"
+            *ngIf="fieldErrors['password']"
+            style="color: #a24a3f !important"
+            >{{ fieldErrors['password'] }}</span
+          >
+          >>>>>>> origin/Denisa
         </div>
         <!-- </div> 
         @if (errorMessage) {
@@ -90,12 +104,12 @@
           </div>
       } -->
 
-        <button 
-          class="login-submit" 
+        <button
+          class="login-submit"
           (click)="onLoginSubmit()"
           [disabled]="isLoading"
-          [class.is-loading]="isLoading">
-          
+          [class.is-loading]="isLoading"
+        >
           <!-- Textul butonului dispare sau rămâne, în funcție de preferință -->
           <span class="btn-text" *ngIf="!isLoading">Log In</span>
 
@@ -103,7 +117,7 @@
           <app-loading-spinner *ngIf="isLoading" [size]="18"></app-loading-spinner>
         </button>
         <div class="login-links">
-          <a routerLink="/register" class="link-create">Create Account</a>      
+          <a routerLink="/register" class="link-create">Create Account</a>
         </div>
       </div>
     </section>

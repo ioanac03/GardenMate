@@ -127,6 +127,11 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   onLoginSubmit(): void {
+
+    if (!this.validateForm()) {
+      return;
+    }
+
     this.isLoading = true;
     this.errorMessage = null;
 
@@ -145,6 +150,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         this.router.navigate(['/dashboard']);
       },
       error: (err) => {
+        this.isLoading = false;
         console.error('Invalid email or password!', err);
 
         if (err.status === 0) {
