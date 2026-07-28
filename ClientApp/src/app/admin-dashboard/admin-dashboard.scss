@@ -1,5 +1,4 @@
-@use './../community/community' as *; 
-// dacă nu ai un fișier partajat cu variabilele, înlocuiește linia de mai sus cu blocul de variabile de mai jos:
+
 
 $sage: #6b7d57;
 $sage-dark: #566647;
@@ -124,7 +123,8 @@ $ink: #2f3a2c;
 
   &.sage .stat-icon { background: rgba(107, 125, 87, 0.14); color: $sage-dark; }
   &.rose .stat-icon { background: rgba(165, 117, 124, 0.14); color: $rose-dark; }
-  &.ink .stat-icon  { background: rgba(47, 58, 44, 0.10); color: $ink; }
+  &.ink .stat-icon  { background: rgba(126, 105, 148, 0.14); color: #6a5a7d; }
+ 
 
   .stat-info {
     display: flex;
@@ -276,4 +276,232 @@ $ink: #2f3a2c;
   font-weight: 700;
   color: $sage-dark;
   flex-shrink: 0;
+}
+.reports-page {
+  width: 100%; 
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+}
+
+
+.reports-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: $ink;
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 15px;
+    color: #6a705f;
+    margin: 0;
+  }
+}
+
+.refresh-button {
+  background: $sage;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background: $sage-dark;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 20px;
+}
+
+.summary-card {
+  background: $card;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  span {
+    font-size: 13px;
+    color: #6a705f;
+    font-weight: 600;
+  }
+
+  strong {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: $sage-dark;
+    line-height: 1.1;
+  }
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    color: $ink;
+  }
+
+  select {
+    appearance: none;
+    background: $card;
+    border: 1px solid rgba(107, 125, 87, 0.25);
+    border-radius: 10px;
+    padding: 9px 34px 9px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: $ink;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236b7d57'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 18px;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $sage;
+    }
+  }
+}
+
+// ============================================
+// Report cards
+// ============================================
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  gap: 30px;
+  
+}
+
+.report-card {
+  background: $card;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.report-card-header {
+  display: flex;
+}
+
+.topic-badge {
+  display: inline-block;
+  background-color: rgba(126, 105, 148, 0.14);
+  color: #6a5a7d;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.report-card h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: $ink;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.email-link {
+  font-size: 13.5px;
+  color: $sage-dark;
+  text-decoration: none;
+  font-weight: 600;
+  word-break: break-all;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ============================================
+// Empty state
+// ============================================
+.reports-grid + p {
+  text-align: center;
+  color: #6a705f;
+  font-size: 14px;
+  padding: 30px 0;
+}
+
+@media (max-width: 900px) {
+  .summary-grid,
+  .reports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .refresh-button {
+    align-self: flex-start;
+  }
 }
