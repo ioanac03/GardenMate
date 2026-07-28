@@ -1,7 +1,10 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { WateringReminderService, WateringReminder } from '../../../../services/watering-reminder.service';
+import {
+  WateringReminderService,
+  WateringReminder,
+} from '../../../../services/watering-reminder.service';
 import { UsersService } from '../../../../services/users.service';
 import { AuthService } from '../../../../services/auth.service';
 
@@ -27,7 +30,7 @@ export class WateringToastsComponent implements OnInit {
     // reverifică din oră în oră cât timp aplicația e deschisă
 
     setInterval(() => this.checkReminders(), 10 * 1000);
-    // aici 60*60*1000 ca sa verofice din ora in ora 
+    // aici 60*60*1000 ca sa verofice din ora in ora
   }
 
   private checkReminders(): void {
@@ -38,10 +41,13 @@ export class WateringToastsComponent implements OnInit {
     this.usersService.getUserById(userId).subscribe({
       next: (user) => {
         const plants = user.plants ?? [];
-        console.log('TOAST plants:', plants.map(p => p.id));
-        
+        console.log(
+          'TOAST plants:',
+          plants.map((p) => p.id),
+        );
+
         this.reminders = this.reminderService.getDueReminders(plants);
-        console.log('TOAST due reminders:', this.reminders)
+        console.log('TOAST due reminders:', this.reminders);
         this.cdr.detectChanges();
       },
     });
@@ -49,11 +55,11 @@ export class WateringToastsComponent implements OnInit {
 
   watered(reminder: WateringReminder): void {
     this.reminderService.markWatered(reminder.plantId);
-    this.reminders = this.reminders.filter(r => r.plantId !== reminder.plantId);
+    this.reminders = this.reminders.filter((r) => r.plantId !== reminder.plantId);
   }
 
   dismiss(reminder: WateringReminder): void {
     // ascunde doar pentru sesiunea asta (nu resetează cronometrul)
-    this.reminders = this.reminders.filter(r => r.plantId !== reminder.plantId);
+    this.reminders = this.reminders.filter((r) => r.plantId !== reminder.plantId);
   }
 }

@@ -61,10 +61,58 @@
             <span class="bar-value">{{ item.count }}</span>
           </div>
         </div>
+        
 
         <ng-template #noData>
           <p class="no-results">No data to display.</p>
         </ng-template>
+      </div>
+      <!-- CHART: plants per plant type -->
+      <div class="chart-card">
+        <h3 class="chart-title">Plants per type</h3>
+
+        <div class="bar-chart" *ngIf="plantTypeBreakdown.length; else noPlantData">
+          <div class="bar-row" *ngFor="let item of plantTypeBreakdown">
+            <span class="bar-label">{{ item.label }}</span>
+            <div class="bar-track">
+              <div class="bar-fill" [style.width.%]="plantTypeBarWidth(item.count)"></div>
+            </div>
+            <span class="bar-value">{{ item.count }}</span>
+          </div>
+        </div>
+
+        <ng-template #noPlantData>
+          <p class="no-results">No data to display.</p>
+        </ng-template>
+      </div>
+      <!-- MOST ACTIVE USERS -->
+      <div class="chart-card" *ngIf="topActiveUsers.length">
+        <h3 class="chart-title">Most active members</h3>
+        <p class="chart-subtitle">Based on tips posted and comments given in the last 30 days</p>
+
+        <div class="active-users-list">
+          <div class="active-user-row" *ngFor="let user of topActiveUsers; let i = index">
+            <div
+              class="rank-badge"
+              [ngClass]="{
+                'rank-1': i === 0,
+                'rank-2': i === 1,
+                'rank-3': i === 2,
+              }"
+            >
+              {{ i + 1 }}
+            </div>
+
+            <div class="user-info">
+              <span class="user-name">{{ user.username }}</span>
+              <span class="user-breakdown">
+                {{ user.tipsLastMonth }} tips &middot; {{ user.commentsLastMonth }} comments
+              </span>
+            </div>
+
+            <div class="activity-total">{{ user.totalActivity }}</div>
+          </div>
+        </div>
       </div>
     </ng-container>
 

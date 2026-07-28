@@ -16,7 +16,6 @@ export class AuthService {
 
   // Key used to persist the JWT access token in localStorage.
   private readonly tokenKey = 'access_token';
-  private readonly profilePictureKey = 'profilePicture';
 
   // Internal writable signal holding the current username (null when logged out).
   private readonly _username = signal<string | null>(this.parseUsernameFromToken());
@@ -38,6 +37,7 @@ export class AuthService {
   ) {
     if (this.getUserId()) {
       this.refreshProfilePicture();
+      setTimeout(() => this.refreshProfilePicture());
     }
   }
   // Returns the autenticated user's username from the JWT token stored in localStorage, or null if not logged in.
