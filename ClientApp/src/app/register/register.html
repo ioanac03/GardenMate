@@ -68,7 +68,15 @@
         <p>Send me seasonal planting guides, harvest tips, and garden inspiration.</p>
       </div>
 
-      <button class="btn-primary" (click)="onRegister()">Next</button>
+     
+      <button 
+        class="btn-primary" 
+        (click)="onRegister()"
+        [disabled]="isLoading"
+        [class.is-loading]="isLoading">
+        <span class="btn-text" *ngIf="!isLoading">Next</span>
+        <app-loading-spinner *ngIf="isLoading" [size]="18"></app-loading-spinner>
+      </button>
       <div class="switch-line">Already growing with us? <a routerLink="/login">Sign in</a></div>
     </div>
     <div class="legal">By registering you agree to our <a href="#">Terms of Growth</a> &amp; <a href="#">Privacy Policy</a>.</div>
