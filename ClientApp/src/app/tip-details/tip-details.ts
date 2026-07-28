@@ -171,7 +171,7 @@ export class TipDetailsComponent {
 
   addComment(): void {
     const text = this.newComment.trim();
-    if (!text || !this.tip?.id || ) {
+    if (!text || !this.tip?.id  ) {
       return;
     }
 
