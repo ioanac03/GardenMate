@@ -12,6 +12,7 @@
       <div class="preview-actions">
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> Maria
         <button type="button" (click)="removePhoto()" style="color: #8a5a62;">
@@ -19,6 +20,11 @@
         </button>
 =======
         <button type="button" (click)="removePhoto()"><mat-icon>close</mat-icon> Remove</button>
+>>>>>>> Denisa
+=======
+        <button type="button" (click)="removePhoto()" style="color: #8a5a62;">
+          <mat-icon>close</mat-icon> Remove
+        </button>
 >>>>>>> Denisa
         <button type="button" (click)="replacePhoto(fileInput)">
           <mat-icon>refresh</mat-icon> Replace
@@ -262,155 +268,5 @@
             </button>
           </div>
 
-          <div class="image-upload-container">
-            <div
-              class="image-preview"
-              [style.background-image]="imagePreviewUrl ? 'url(' + imagePreviewUrl + ')' : null"
-            >
-              @if (!imagePreviewUrl) {
-                <div class="placeholder">
-                  <mat-icon style="color: #6b7d57">image</mat-icon>
-                  <span>Add an image</span>
-                </div>
-              }
 
-              <input
-                type="file"
-                #fileInput
-                hidden
-                accept="image/jpeg,image/png"
-                (change)="onFileSelected($event)"
-              />
-
-              <div class="image-actions">
-                <button mat-mini-fab color="primary" type="button" (click)="fileInput.click()">
-                  <mat-icon>add</mat-icon>
-                </button>
-
-                <button mat-mini-fab type="button" (click)="openGalleryModal()">
-                  <mat-icon>photo_library</mat-icon>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Plant -->
-          <div class="field">
-            <mat-form-field appearance="outline" class="form-field" *ngIf="plants.length > 0">
-              <mat-label>Plant</mat-label>
-              <mat-select
-                formControlName="plantId"
-                (selectionChange)="onPlantSelected($event.value)"
-              >
-                <mat-option *ngFor="let plant of plants" [value]="plant.id">
-                  {{ plant.name }}
-                </mat-option>
-              </mat-select>
-              <mat-error *ngIf="tipForm.get('plantId')?.hasError('required')">
-                Please select a plant.
-              </mat-error>
-            </mat-form-field>
-
-            <mat-form-field appearance="outline" class="form-field" *ngIf="plants.length === 0">
-              <mat-label>Plant</mat-label>
-            </mat-form-field>
-          </div>
-
-          <!-- Season -->
-          <div class="field">
-            <mat-form-field appearance="outline" class="form-field">
-              <mat-label>Season</mat-label>
-              <mat-select formControlName="season">
-                <mat-option value="Spring">Spring</mat-option>
-                <mat-option value="Summer">Summer</mat-option>
-                <mat-option value="Autumn">Autumn</mat-option>
-                <mat-option value="Winter">Winter</mat-option>
-              </mat-select>
-              <mat-error *ngIf="tipForm.get('season')?.hasError('required')">
-                Please select a season.
-              </mat-error>
-            </mat-form-field>
-          </div>
-
-          <!-- Instructions -->
-          <div class="field">
-            <mat-form-field appearance="outline" class="form-field">
-              <mat-label>Instructions</mat-label>
-              <textarea
-                matInput
-                rows="5"
-                formControlName="instructions"
-                placeholder="Describe the steps..."
-              ></textarea>
-              <mat-error *ngIf="tipForm.get('instructions')?.hasError('required')">
-                Instructions are required.
-              </mat-error>
-              <mat-error *ngIf="tipForm.get('instructions')?.hasError('maxlength')">
-                Instructions can be at most 1000 characters.
-              </mat-error>
-              <mat-error *ngIf="tipForm.get('instructions')?.hasError('pattern')">
-                Instructions contain forbidden characters.
-              </mat-error>
-            </mat-form-field>
-          </div>
-
-          <!-- Tools -->
-          <div class="field">
-            <mat-form-field appearance="outline" class="form-field">
-              <mat-label>Tools Needed</mat-label>
-              <textarea
-                matInput
-                rows="3"
-                formControlName="tools"
-                placeholder="Example: watering can, pruning shears..."
-              ></textarea>
-              <mat-error *ngIf="tipForm.get('tools')?.hasError('maxlength')">
-                Maximum 500 characters.
-              </mat-error>
-              <mat-error *ngIf="tipForm.get('tools')?.hasError('pattern')">
-                Tools Needed contains forbidden characters.
-              </mat-error>
-            </mat-form-field>
-          </div>
-
-          <!-- Best Timing -->
-          <div class="field">
-            <mat-form-field appearance="outline" class="form-field">
-              <mat-label>Best Timing</mat-label>
-              <input
-                matInput
-                formControlName="bestTiming"
-                placeholder="Example: Early morning or late afternoon"
-              />
-            </mat-form-field>
-          </div>
-
-          <!-- Common Mistakes -->
-          <div class="field">
-            <mat-form-field appearance="outline" class="form-field">
-              <mat-label>Common Mistakes</mat-label>
-              <textarea
-                matInput
-                rows="3"
-                formControlName="commonMistakes"
-                placeholder="Describe mistakes to avoid..."
-              ></textarea>
-              <mat-error *ngIf="tipForm.get('commonMistakes')?.hasError('maxlength')">
-                Maximum 1000 characters.
-              </mat-error>
-              <mat-error *ngIf="tipForm.get('commonMistakes')?.hasError('pattern')">
-                Common Mistakes contain forbidden characters.
-              </mat-error>
-            </mat-form-field>
-          </div>
-
-          <div class="actions">
-            <button type="reset" class="cancel-btn">Cancel</button>
-
-            <button type="submit" class="save-btn">Publish Tip</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </main>
-</div>
+    
