@@ -193,9 +193,13 @@
             [(ngModel)]="newComment"
             (keyup.enter)="addComment()"
           />
-        <div *ngIf="commentError" class="comment-error-message" style="color: #f44336; font-size: 13px; margin-top: 4px;">
+          <div
+            *ngIf="commentError"
+            class="comment-error-message"
+            style="color: #f44336; font-size: 13px; margin-top: 4px"
+          >
             {{ commentError }}
-        </div>
+          </div>
 
           <button class="send-btn" (click)="addComment()" aria-label="Trimite">
             <mat-icon>send</mat-icon>
