@@ -1,5 +1,8 @@
 :host {
   display: block;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 $sage: #7d9169;
@@ -229,12 +232,13 @@ $ink: #2f3a2c;
   transition: all 0.2s ease;
 
   &:hover {
-    color: $sage-dark;
+    color: $rose;
   }
 
   &.active {
-    color: $sage-dark;
+    color: $rose-dark;
     font-weight: 700;
+    padding: 2px;
   }
 
   &.disabled {

@@ -5,11 +5,11 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ProfilePictures } from '../../shared/enums/profile-picture.enum';
 import { RegisterRequestModel } from '../../models/register-request.interface'; 
-
+import { LoadingSpinnerComponent } from '../shared/components/loading-spinner/loading-spinner';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, LoadingSpinnerComponent],
   templateUrl: './register.html',
   styleUrl: './register.scss',
 })
@@ -109,6 +109,7 @@ export class Register {
   }
 
   onRegister(): void {
+    this.isLoading = true;
     this.errorMessage = '';
 
     if (!this.validateForm()) {

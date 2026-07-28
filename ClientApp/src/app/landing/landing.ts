@@ -5,6 +5,7 @@ import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from '../shared/components/header/header';
 import { MatIconModule } from '@angular/material/icon';
+import { LoadingSpinnerComponent } from '../shared/components/loading-spinner/loading-spinner';
 
 interface Slide {
   image: string;
@@ -13,7 +14,7 @@ interface Slide {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, HeaderComponent], 
+  imports: [CommonModule, FormsModule, RouterLink, HeaderComponent, LoadingSpinnerComponent], 
   // imports: [CommonModule, RouterLink, HeaderComponent,MatIconModule],
   templateUrl: './landing.html',
   styleUrls: ['./landing.scss'],
@@ -36,6 +37,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   currentIndex = 0;
   isAuthenticated = false;
   showPassword = false;
+  isLoading = false;
   protected readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private intervalId?: ReturnType<typeof setInterval>;
@@ -125,6 +127,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   onLoginSubmit(): void {
+    this.isLoading = true;
     this.errorMessage = null;
 
     if (!this.validateForm()) {
