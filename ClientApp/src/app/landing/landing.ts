@@ -5,6 +5,7 @@ import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from '../shared/components/header/header';
 import { MatIconModule } from '@angular/material/icon';
+import { LoadingSpinnerComponent } from '../shared/components/loading-spinner/loading-spinner';
 
 interface Slide {
   image: string;
@@ -13,8 +14,7 @@ interface Slide {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, HeaderComponent], 
-  // imports: [CommonModule, RouterLink, HeaderComponent,MatIconModule],
+  imports: [CommonModule, FormsModule, RouterLink, HeaderComponent, LoadingSpinnerComponent],
   templateUrl: './landing.html',
   styleUrls: ['./landing.scss'],
 })
@@ -30,12 +30,16 @@ export class LandingComponent implements OnInit, OnDestroy {
     { image: 'https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=1600&q=80' },
     { image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600&q=80' },
     { image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600&q=80' },
-    { image: 'https://images.unsplash.com/photo-1567428051128-5f09a0200655?q=80&w=1170&auto=format&fit=crop' }
+    {
+      image:
+        'https://images.unsplash.com/photo-1567428051128-5f09a0200655?q=80&w=1170&auto=format&fit=crop',
+    },
   ];
 
   currentIndex = 0;
   isAuthenticated = false;
   showPassword = false;
+  isLoading = false;
   protected readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private intervalId?: ReturnType<typeof setInterval>;
@@ -75,7 +79,7 @@ export class LandingComponent implements OnInit, OnDestroy {
 
   next(): void {
     this.stopAutoSlide();
-    this.moveNext();      
+    this.moveNext();
     this.startAutoSlide();
   }
 
@@ -90,7 +94,7 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   goTo(index: number): void {
-    this.stopAutoSlide();  
+    this.stopAutoSlide();
     this.currentIndex = index;
     this.startAutoSlide();
   }
@@ -125,15 +129,20 @@ export class LandingComponent implements OnInit, OnDestroy {
   }
 
   onLoginSubmit(): void {
+    if (!this.validateForm()) {
+      return;
+    }
+
+    this.isLoading = true;
     this.errorMessage = null;
 
     if (!this.validateForm()) {
       return;
     }
 
-    const credentials = { 
-      email: this.email, 
-      password: this.password 
+    const credentials = {
+      email: this.email,
+      password: this.password,
     };
 
     this.authService.login(credentials).subscribe({
@@ -142,6 +151,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         this.router.navigate(['/dashboard']);
       },
       error: (err) => {
+        this.isLoading = false;
         console.error('Invalid email or password!', err);
 
         if (err.status === 0) {
@@ -151,10 +161,11 @@ export class LandingComponent implements OnInit, OnDestroy {
         } else if (err.error?.errors) {
           this.errorMessage = Object.values(err.error.errors).flat().join(' ');
         } else {
-          this.errorMessage = err.error?.message || 'The email or password you entered is incorrect.';
+          this.errorMessage =
+            err.error?.message || 'The email or password you entered is incorrect.';
         }
         this.cdr.markForCheck();
-      }
+      },
     });
   }
 }

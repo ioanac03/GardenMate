@@ -24,11 +24,11 @@ interface Tip extends TipWithPlantModel {
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, HeaderComponent],
   templateUrl: './community.html',
-  styleUrls: ['./community.scss']
+  styleUrls: ['./community.scss'],
 })
 export class Community implements OnInit {
-
-  placeholderImage = 'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60';
+  placeholderImage =
+    'https://plus.unsplash.com/premium_vector-1754386399250-e1add8d169e1?w=600&auto=format&fit=crop&q=60';
 
   private readonly apiBaseUrl = 'https://localhost:7294';
   tipsPerPage = 6;
@@ -45,9 +45,29 @@ export class Community implements OnInit {
   filterPlantName = '';
   sortOrder: 'newest' | 'oldest' = 'newest';
 
-  categories = ['Watering', 'Pruning', 'Fertilizing', 'Planting', 'Harvesting', 'Repotting','PestControl', 'GeneralCare'];
+  categories = [
+    'Watering',
+    'Pruning',
+    'Fertilizing',
+    'Planting',
+    'Harvesting',
+    'Repotting',
+    'PestControl',
+    'GeneralCare',
+  ];
   seasons = ['Spring', 'Summer', 'Autumn', 'Winter'];
-  plantTypes = ['Succulent', 'Cactus', 'Flower', 'Vegetable', 'Herb', 'Tree', 'Shrub', 'Fern', 'Vine', 'Other'];
+  plantTypes = [
+    'Succulent',
+    'Cactus',
+    'Flower',
+    'Vegetable',
+    'Herb',
+    'Tree',
+    'Shrub',
+    'Fern',
+    'Vine',
+    'Other',
+  ];
   plantNames: string[] = [];
 
   constructor(
@@ -55,7 +75,7 @@ export class Community implements OnInit {
     private cdr: ChangeDetectorRef,
     private imageService: ImageService,
     private userService: UsersService,
-    private plantService: PlantService
+    private plantService: PlantService,
   ) {}
 
   ngOnInit(): void {
@@ -68,7 +88,7 @@ export class Community implements OnInit {
       next: (plants) => {
         this.plantNames = [...new Set(plants.map((p: any) => p.name))].sort();
         this.cdr.detectChanges();
-      }
+      },
     });
   }
 
@@ -108,7 +128,7 @@ export class Community implements OnInit {
             const formattedPath = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
             tip.imageUrl = `${this.apiBaseUrl}${formattedPath}`;
 
-            const allTip = this.allUserTips.find(t => t.id === tip.id);
+            const allTip = this.allUserTips.find((t) => t.id === tip.id);
             if (allTip) allTip.imageUrl = tip.imageUrl;
           }
 
@@ -123,10 +143,10 @@ export class Community implements OnInit {
                 tip.username = 'Anonymous';
                 tip.profilePicture = '/profile-pictures/1.png';
                 this.cdr.detectChanges();
-              }
+              },
             });
           }
-        }
+        },
       });
     }
 
@@ -136,7 +156,7 @@ export class Community implements OnInit {
         next: (username) => {
           tip.username = username;
 
-          const allTip = this.allUserTips.find(t => t.id === tip.id);
+          const allTip = this.allUserTips.find((t) => t.id === tip.id);
           if (allTip) allTip.username = username;
 
           this.cdr.detectChanges();
@@ -150,57 +170,54 @@ export class Community implements OnInit {
   }
 
   applyFilters(): void {
-  // daca filtrul de plant name e activ, ia din backend
-  if (this.filterPlantName) {
-    this.tipService.getByPlantName(this.filterPlantName).subscribe({
-      next: (tips) => {
-        this.enrichAndSetTips(tips);
-        // aplica restul filtrelor local pe rezultatul de la backend
-        this.applyLocalFilters();
-      },
-      error: () => {
-        this.userTips = [];
-        this.cdr.detectChanges();
+    if (this.filterPlantName) {
+      this.tipService.getByPlantName(this.filterPlantName).subscribe({
+        next: (tips) => {
+          this.enrichAndSetTips(tips);
+
+          this.applyLocalFilters();
+        },
+        error: () => {
+          this.userTips = [];
+          this.cdr.detectChanges();
+        },
+      });
+    } else {
+      this.userTips = [...this.allUserTips];
+      this.applyLocalFilters();
+    }
+  }
+
+  private applyLocalFilters(): void {
+    let filtered = this.userTips.filter((tip) => {
+      if (this.filterCategory && String(tip.category) !== this.filterCategory) return false;
+      if (this.filterSeason && String(tip.season) !== this.filterSeason) return false;
+      if (this.filterPlantType && String(tip.plantType) !== this.filterPlantType) return false;
+      return true;
+    });
+
+    filtered.sort((a, b) => {
+      if (this.sortOrder === 'newest') {
+        return b.date.localeCompare(a.date);
+      } else {
+        return a.date.localeCompare(b.date);
       }
     });
-  } else {
-    // fara plant name, filtreaza local din allUserTips
-    this.userTips = [...this.allUserTips];
-    this.applyLocalFilters();
+
+    this.userTips = filtered;
+    this.currentPage = 0;
+    this.cdr.detectChanges();
   }
-}
-
-private applyLocalFilters(): void {
-  let filtered = this.userTips.filter(tip => {
-    // tip fields may be numbers while filters are strings; compare as strings to avoid type mismatch
-    if (this.filterCategory && String(tip.category) !== this.filterCategory) return false;
-    if (this.filterSeason && String(tip.season) !== this.filterSeason) return false;
-    if (this.filterPlantType && String(tip.plantType) !== this.filterPlantType) return false;
-    return true;
-  });
-
-  filtered.sort((a, b) => {
-    if (this.sortOrder === 'newest') {
-      return b.date.localeCompare(a.date);
-    } else {
-      return a.date.localeCompare(b.date);
-    }
-  });
-
-  this.userTips = filtered;
-  this.currentPage = 0;
-  this.cdr.detectChanges();
-}
 
   clearFilters(): void {
-  this.filterCategory = '';
-  this.filterSeason = '';
-  this.filterPlantType = '';
-  this.filterPlantName = '';
-  this.sortOrder = 'newest';
-  this.searchTerm = '';
-  this.loadAllTips();
-}
+    this.filterCategory = '';
+    this.filterSeason = '';
+    this.filterPlantType = '';
+    this.filterPlantName = '';
+    this.sortOrder = 'newest';
+    this.searchTerm = '';
+    this.loadAllTips();
+  }
 
   onSearch(): void {
     const keyword = this.searchTerm.trim();
@@ -215,7 +232,7 @@ private applyLocalFilters(): void {
       next: (tips) => {
         this.enrichAndSetTips(tips);
         this.currentPage = 0;
-      }
+      },
     });
   }
 

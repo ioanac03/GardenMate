@@ -1,6 +1,10 @@
 :host {
   display: block;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   color: #3a4038;
 }
 
@@ -16,7 +20,6 @@ $ink: #2f3a2c;
   min-height: 100vh;
   background: $bg;
 }
-
 
 .main {
   max-width: 1240px;
@@ -40,7 +43,6 @@ $ink: #2f3a2c;
 }
 
 .page-sub {
-
   font-size: 18px;
   color: #5a6152;
   max-width: 560px;
