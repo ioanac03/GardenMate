@@ -46,7 +46,7 @@ export interface ExtendedCommentModel extends CommentModel {
 export class TipDetailsComponent {
   newComment = '';
   commentError: string | null = null;
-  readonly allowedTextRegex = /^[a-zA-Z0-9_ -]+$/;
+  readonly allowedTextRegex = /^[a-zA-Z0-9_ -?"'.!,]+$/;
   readonly maxCommentLength = 500;
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage =
@@ -229,6 +229,7 @@ export class TipDetailsComponent {
       error: (err) => {
         console.error('Error adding comment', err);
         this.commentError = 'An error occurred while submitting the comment.';
+        this.cdr.detectChanges();
       },
     });
   }

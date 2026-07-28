@@ -74,7 +74,6 @@ export class TipsComponent implements OnInit {
     'Fertilizing',
     'Planting',
     'Harvesting',
-    ,
     'Repotting',
     'PestControl',
     'GeneralCare',
