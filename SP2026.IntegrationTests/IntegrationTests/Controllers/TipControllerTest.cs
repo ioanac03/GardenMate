@@ -1,16 +1,20 @@
 ﻿using FluentAssertions;
+using Microsoft.AspNetCore.Identity;
 using SP2026.Business.Models;
 using SP2026.Infrastructure;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Enums;
 using System.Net;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace SP2026.UnitTests.IntegrationTests.Controllers
 {
     [Collection("IntegrationTests")]
     public class TipControllerTest(IntegrationTestFactory factory) : BaseIntegrationTest(factory)
     {
+        private static readonly Guid TestUserId = Guid.Parse("12345678-1234-1234-1234-123456789012");
         [Fact]
         public async Task GetAll_ShouldReturnAllTipsFromDatabase()
         {
@@ -172,9 +176,10 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
 
         private (UserEntity user, PlantEntity plant, ImageEntity image, TipEntity tip) SetupDataToAddTip(MyDbContext dbContext)
         {
+
             var user = new UserEntity
             {
-                Id = Guid.NewGuid(),
+                Id = TestUserId,
                 Username = "Castamere",
                 PasswordHash = "Lanister",
                 Email = "gold@gmail.com",
@@ -234,7 +239,7 @@ namespace SP2026.UnitTests.IntegrationTests.Controllers
         {
             var user = new UserEntity
             {
-                Id = Guid.NewGuid(),
+                Id = TestUserId,
                 Username = "Castamere",
                 PasswordHash = "Lanister",
                 Email = "gold@gmail.com",
