@@ -172,7 +172,7 @@ export class Register {
       username: this.username,
       password: this.password,
       profilePicture: pictureEnumValue as ProfilePictures,
-      confirmPassword: this.confirmPassword,
+      confirmPassword: this.confirmPassword
     };
 
     this.authService.register(registerData).subscribe({

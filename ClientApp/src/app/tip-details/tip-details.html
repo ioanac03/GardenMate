@@ -15,7 +15,7 @@
           class="dots-btn"
           [matMenuTriggerFor]="menu"
           aria-label="Opțiuni"
-          *ngIf="canManageTip"
+          *ngIf="isOwnTip"
         >
           <mat-icon>more_vert</mat-icon>
         </button>
@@ -51,7 +51,7 @@
       <div
         class="details-toggle-btn"
         (click)="toggleDetails()"
-        *ngIf=" tip.tools || tip.bestTiming || tip.commonMistakes"
+        *ngIf="tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes"
       >
         <span>{{ isExpanded ? 'Hide' : 'See more' }}</span>
         <mat-icon class="arrow-icon">

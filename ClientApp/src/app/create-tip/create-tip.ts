@@ -85,6 +85,7 @@ export class CreateTip {
     });
   }
 
+  
   private loadUserInfo(): void {
     const userId = this.authService.getUserId();
     if (!userId) {
@@ -306,7 +307,7 @@ export class CreateTip {
         this.errorMessage = 'Please try again.';
         this.cdr.markForCheck();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      },
+      }
     });
   }
 }

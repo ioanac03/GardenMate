@@ -15,7 +15,6 @@ interface Slide {
   selector: 'app-landing',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, HeaderComponent, LoadingSpinnerComponent],
-  // imports: [CommonModule, RouterLink, HeaderComponent,MatIconModule],
   templateUrl: './landing.html',
   styleUrls: ['./landing.scss'],
 })
@@ -156,8 +155,7 @@ export class LandingComponent implements OnInit, OnDestroy {
         console.error('Invalid email or password!', err);
 
         if (err.status === 0) {
-          this.errorMessage =
-            'We couldn’t connect to the server. Please try again in a few moments.';
+          this.errorMessage = 'We couldn’t connect to the server. Please try again in a few moments.';
         } else if (err.error && typeof err.error === 'string') {
           this.errorMessage = err.error;
         } else if (err.error?.errors) {
