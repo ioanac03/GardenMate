@@ -19,60 +19,61 @@ namespace SP2026.Business.Services
             _configuration = configuration;
         }
 
-        public async Task<List<ContactReportModel>> GetReportsAsync()
+        public Task<List<ContactReportModel>> GetReportsAsync()
         {
-            var excelUrl = _configuration["MicrosoftForms:ExcelUrl"];
+            var filePath = _configuration["MicrosoftForms:ExcelPath"];
 
-            if (string.IsNullOrWhiteSpace(excelUrl))
+            if (string.IsNullOrWhiteSpace(filePath))
             {
-                throw new InvalidOperationException("The Microsoft Forms Excel URL is not configured.");
+                throw new InvalidOperationException("The Microsoft Forms Excel path is not configured.");
             }
 
-            using var response = await _httpClient.GetAsync(excelUrl);
+            if (!File.Exists(filePath))
+            {
+                throw new FileNotFoundException( "The Microsoft Forms Excel file was not found.", filePath);
+            }
 
-            var contentType = response.Content.Headers.ContentType?.MediaType;
-            var finalUrl = response.RequestMessage?.RequestUri;
+            using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
 
-            Console.WriteLine($"Status: {response.StatusCode}");
-            Console.WriteLine($"Content-Type: {contentType}");
-            Console.WriteLine($"Final URL: {finalUrl}");
+            using var memoryStream = new MemoryStream();
 
-            response.EnsureSuccessStatusCode();
+            stream.CopyTo(memoryStream);
+            memoryStream.Position = 0;
 
-            await using var excelStream = await response.Content.ReadAsStreamAsync();
-
-            using var workbook = new XLWorkbook(excelStream);
+            using var workbook = new XLWorkbook(memoryStream);
 
             var worksheet = workbook.Worksheets.FirstOrDefault();
 
             if (worksheet is null)
             {
-                return [];
+                return Task.FromResult(new List<ContactReportModel>());
             }
 
             var headerRow = worksheet.FirstRowUsed();
 
             if (headerRow is null)
             {
-                return [];
+                return Task.FromResult( new List<ContactReportModel>());
             }
 
-            var emailColumn = FindColumn( headerRow, "Email Adress");
+            var emailColumn = FindColumn( headerRow, "Email adress");
 
-            var topicColumn = FindColumn(headerRow,"What's this about?");
+            var topicColumn = FindColumn( headerRow, "What is this about?");
 
-            var questionColumn = FindColumn(headerRow,"Your Question");
+            var questionColumn = FindColumn( headerRow, "What is your question");
 
-            if (emailColumn is null || topicColumn is null ||questionColumn is null )
+            if (emailColumn is null || topicColumn is null || questionColumn is null)
             {
-                throw new InvalidOperationException( "One or more required Excel columns could not be found.");
+                throw new InvalidOperationException(
+                    "One or more required Excel columns could not be found."
+                );
             }
 
             var reports = new List<ContactReportModel>();
 
             var lastRowNumber = worksheet.LastRowUsed()?.RowNumber() ?? headerRow.RowNumber();
 
-            for (var rowNumber = headerRow.RowNumber() + 1;rowNumber <= lastRowNumber; rowNumber++)
+            for (var rowNumber = headerRow.RowNumber() + 1; rowNumber <= lastRowNumber; rowNumber++)
             {
                 var row = worksheet.Row(rowNumber);
 
@@ -82,8 +83,7 @@ namespace SP2026.Business.Services
 
                 var question = row.Cell(questionColumn.Value).GetString().Trim();
 
-                if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(topic) && string.IsNullOrWhiteSpace(question)
-                )
+                if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(topic) && string.IsNullOrWhiteSpace(question))
                 {
                     continue;
                 }
@@ -96,7 +96,7 @@ namespace SP2026.Business.Services
                 });
             }
 
-            return reports;
+            return Task.FromResult(reports);
         }
 
         private static int? FindColumn(IXLRow headerRow, params string[] possibleNames)
@@ -106,8 +106,7 @@ namespace SP2026.Business.Services
                 var header = cell.GetString().Trim();
 
                 var matches = possibleNames.Any(name =>
-                    string.Equals(
-                        header,
+                    string.Equals(header,
                         name,
                         StringComparison.OrdinalIgnoreCase)
                 );
