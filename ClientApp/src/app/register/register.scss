@@ -260,11 +260,12 @@ input[type="text"], input[type="email"], input[type="password"] {
   }
 
   .field-error {
-  display: block;
-  color: #c0392b;
-  font-size: 0.85rem;
-  margin-top: 4px;
-}
+    display: block !important;
+    color: #a24a3f !important;
+    font-size: 11.5px !important;
+    margin-top: 5px !important;
+    margin-bottom: 2px !important;
+  }
 
   &:hover {
     transform: scale(1.05);
