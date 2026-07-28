@@ -368,6 +368,21 @@ $ink: #2f3a2c;
   margin-left: auto;
   color: rgba(0, 0, 0, 0.6);
 }
+.comment-error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0px 10px ;
+
+  .error-icon {
+    color: #721c24;
+    flex-shrink: 0;
+  }
+}
 
 ::ng-deep {
   .mat-mdc-menu-panel {

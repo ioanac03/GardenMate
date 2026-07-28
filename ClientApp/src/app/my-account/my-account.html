@@ -66,9 +66,10 @@
           *ngFor="let flower of flowers"
           [routerLink]="['/plant', flower.id]"
         >
-          <div class="flower-image" [style.backgroundImage]="'url(' + getPlantImage(flower) + ')'">
-            <button class="heart-btn">&#10084;</button>
-          </div>
+          <div
+            class="flower-image"
+            [style.backgroundImage]="'url(' + getPlantImage(flower) + ')'"
+          ></div>
           <div class="flower-body">
             <h3 class="flower-name">{{ flower.name }}</h3>
 
@@ -177,7 +178,7 @@
             #plantTypeField="ngModel"
             name="plantType"
             required
-            [ngClass]="{ invalid: formErrors['plantType'] }"
+            [ngClass]="{ invalid: formErrors['plantType'] && plantTypeField.touched }"
             (change)="validateNewFlower()"
             [class.invalid]="plantTypeField.touched && plantTypeField.invalid"
           >
@@ -195,10 +196,19 @@
               placeholder="Specify plant type"
               [ngClass]="{ invalid: formErrors['plantType'] }"
               (input)="validateNewFlower()"
-              [class.invalid]="customTypeField.touched && customTypeField.invalid"
+              [class.invalid]="
+                formErrors['customPlantTypeFormat'] ||
+                (formErrors['customPlantTypeRequired'] && customTypeField.touched)
+              "
             />
-            <span class="field-error" *ngIf="formErrors['plantType']">
-              {{ formErrors['plantType'] }}
+            <span class="field-error" *ngIf="formErrors['customPlantTypeFormat']">
+              {{ formErrors['customPlantTypeFormat'] }}
+            </span>
+            <span
+              class="field-error"
+              *ngIf="formErrors['customPlantTypeRequired'] && customTypeField.touched"
+            >
+              {{ formErrors['customPlantTypeRequired'] }}
             </span>
           </ng-container>
 

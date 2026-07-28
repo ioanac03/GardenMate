@@ -51,7 +51,7 @@
       <div
         class="details-toggle-btn"
         (click)="toggleDetails()"
-        *ngIf="tip.plant || tip.tools || tip.bestTiming || tip.commonMistakes"
+        *ngIf=" tip.tools || tip.bestTiming || tip.commonMistakes"
       >
         <span>{{ isExpanded ? 'Hide' : 'See more' }}</span>
         <mat-icon class="arrow-icon">
@@ -169,7 +169,7 @@
             class="comment-menu-btn"
             mat-icon-button
             [matMenuTriggerFor]="commentMenu"
-            *ngIf="comment.isOwn"
+            *ngIf="comment.isOwn || canManageTip"
             aria-label="Comment options"
           >
             <mat-icon>more_vert</mat-icon>
@@ -186,6 +186,7 @@
           <input
             type="text"
             placeholder="Add comment ..."
+            (input)="onCommentInput()"
             [(ngModel)]="newComment"
             (keyup.enter)="addComment()"
           />
@@ -201,6 +202,14 @@
             <mat-icon style="font-size: 18px; width: 18px; height: 18px">send</mat-icon>
           </button>
         </div>
+        <div
+            *ngIf="commentError"
+            class="comment-error-message"
+            style="color: #721c24; font-size: 13px; margin-top: 4px"
+          >
+            <mat-icon class="error-icon">error_outline</mat-icon>
+            <span>{{ commentError }}</span>
+          </div>
       </div>
     </div>
   </main>

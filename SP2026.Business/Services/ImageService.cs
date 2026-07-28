@@ -133,13 +133,13 @@ namespace SP2026.Business.Services
                 throw new UnauthorizedAccessException("You are not allowed to delete this image.");
             }
 
-            string wwwRootPath = _webHostEnvironment.WebRootPath;
-            string filePath = Path.Combine(wwwRootPath, entity.FilePath.TrimStart('/', '\\'));
+            //string wwwRootPath = _webHostEnvironment.WebRootPath;
+            //string filePath = Path.Combine(wwwRootPath, entity.FilePath.TrimStart('/', '\\'));
 
-            if (File.Exists(filePath))
-            {
-                File.Delete(filePath);
-            }
+            //if (File.Exists(filePath))
+            //{
+            //    File.Delete(filePath);
+            //}
 
             _imageRepository.Remove(entity);
             await _imageRepository.SaveChangesAsync();

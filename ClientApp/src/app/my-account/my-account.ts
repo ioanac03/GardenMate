@@ -266,7 +266,7 @@ export class MyAccountComponent implements OnInit {
       this.formErrors['plantType'] = 'Category is required.';
     } else if (this.newFlower.plantType === 'Other') {
       if (!this.customPlantType.trim()) {
-        this.formErrors['plantType'] = 'Please specify the plant type.';
+        this.formErrors['customPlantTypeRequired'] = 'Please specify the plant type.';
       } else {
         const customTypeRegex = /^[a-zA-Z0-9_ -]+$/;
         if (!customTypeRegex.test(this.customPlantType)) {
