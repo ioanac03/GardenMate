@@ -252,28 +252,27 @@ export class MyAccountComponent implements OnInit {
     // Nume obligatoriu
     if (!this.newFlower.name || !this.newFlower.name.trim()) {
       this.formErrors['name'] = 'Name is required.';
-    }
-    else
-    {
+    } else {
       const nameRegex = /^[a-zA-Z0-9_ -]+$/;
       if (!nameRegex.test(this.newFlower.name)) {
-        this.formErrors['name'] = 'Plants can only contain letters, numbers, spaces, underscore and dash.';
+        this.formErrors['name'] =
+          'Plants can only contain letters, numbers, spaces, underscore and dash.';
       } else if (this.newFlower.name.length > 50) {
         this.formErrors['name'] = 'Name cannot exceed 50 characters.';
       }
-
     }
 
     // Categorie (plantType) obligatorie
     if (!this.newFlower.plantType) {
       this.formErrors['plantType'] = 'Category is required.';
-    } else if (this.newFlower.plantType === 'Other' ) { 
+    } else if (this.newFlower.plantType === 'Other') {
       if (!this.customPlantType.trim()) {
-        this.formErrors['plantType'] = 'Please specify the plant type.';
+        this.formErrors['customPlantTypeRequired'] = 'Please specify the plant type.';
       } else {
         const customTypeRegex = /^[a-zA-Z0-9_ -]+$/;
         if (!customTypeRegex.test(this.customPlantType)) {
-          this.formErrors['plantType'] = 'Plant type can only contain letters, numbers, spaces, underscore and dash.';
+          this.formErrors['customPlantTypeFormat'] =
+            'Plant type can only contain letters, numbers, spaces, underscore and dash.';
         }
       }
     }
