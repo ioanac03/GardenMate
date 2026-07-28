@@ -173,7 +173,7 @@
             class="comment-menu-btn"
             mat-icon-button
             [matMenuTriggerFor]="commentMenu"
-            *ngIf="comment.isOwn"
+            *ngIf="comment.isOwn || canManageTip"
             aria-label="Comment options"
           >
             <mat-icon>more_vert</mat-icon>
