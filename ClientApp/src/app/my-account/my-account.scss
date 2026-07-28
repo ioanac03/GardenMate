@@ -551,6 +551,32 @@ $accent: #c97b3a;
   flex-shrink: 0;
 }
 
+.modal-title-btn,
+.link-action-btn  {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: auto;
+  padding: 8px 14px;
+  background-color: var(--primary, #3b5238);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+
+  &:hover {
+    background-color: var(--primary-hover, #2e412c);
+    opacity: 0.95;
+  }
+}
+
+
+
 .modal-title {
   font-family: 'Fraunces', serif;
   font-size: 24px;
@@ -754,7 +780,7 @@ $accent: #c97b3a;
 }
 
 .image-upload.invalid {
-  border: none;
+  border: 1px solid #d32f2f !important;
   border-radius: 8px;
 }
 

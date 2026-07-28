@@ -57,7 +57,9 @@
           <h2 class="section-title">My Garden</h2>
           <p class="section-sub">{{ flowers.length }} plants saved in collection</p>
         </div>
-        <button class="link-action" (click)="openAddModal()">Add plant &#8250;</button>
+        <button type="button" class="modal-title-btn" (click)="openAddModal()">
+           Add a plant
+        </button>
       </div>
 
       <div class="grid">
@@ -92,7 +94,9 @@
           <h2 class="section-title">My Tips</h2>
           <p class="section-sub">{{ tips.length }} tips published</p>
         </div>
-        <button class="link-action" (click)="writeTip()">Write a Tip &#8250;</button>
+        <button type="button" class="link-action-btn" (click)="writeTip()">
+           Write a Tip 
+         </button>
       </div>
 
       <div class="grid">
