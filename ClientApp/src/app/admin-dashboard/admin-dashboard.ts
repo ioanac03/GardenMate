@@ -4,6 +4,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { HeaderComponent } from '../shared/components/header/header';
 import { TipService } from '../../services/tips.service';
 import { UsersService } from '../../services/users.service';
+import { PlantService } from '../../services/plants.service';
+import { CommentService } from '../../services/comments.service';
 import { forkJoin } from 'rxjs';
 
 interface AdminStat {
@@ -12,6 +14,16 @@ interface AdminStat {
   icon: string;
   color: 'sage' | 'rose' | 'ink';
 }
+
+interface ActiveUser {
+  username: string;
+  profilePicture: string;
+  tipsLastMonth: number;
+  commentsLastMonth: number;
+  totalActivity: number;
+}
+
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -26,13 +38,19 @@ export class AdminDashboardComponent implements OnInit {
 
   stats: AdminStat[] = [];
 
-  // Tips breakdown by category, used for the bar chart
   categoryBreakdown: { label: string; count: number }[] = [];
   maxCategoryCount = 0;
+
+  plantTypeBreakdown: { label: string; count: number }[] = [];
+  maxPlantTypeCount = 0;
+
+  topActiveUsers: ActiveUser[] = [];
 
   constructor(
     private readonly tipService: TipService,
     private readonly usersService: UsersService,
+    private readonly plantsService: PlantService,
+    private readonly commentService: CommentService,
     private readonly cdr: ChangeDetectorRef
   ) {}
 
@@ -40,8 +58,10 @@ export class AdminDashboardComponent implements OnInit {
     forkJoin({
       tips: this.tipService.getAll(),
       users: this.usersService.getAllUsers(),
+      plants: this.plantsService.getAllPlants(),
+      comments: this.commentService.getAllComments(),
     }).subscribe({
-      next: ({ tips, users }) => {
+      next: ({ tips, users, plants, comments }) => {
         const uniquePlants = new Set(
           tips
             .map((t: any) => t.plant?.id ?? t.idPlant)
@@ -55,6 +75,9 @@ export class AdminDashboardComponent implements OnInit {
         ];
 
         this.buildCategoryBreakdown(tips);
+        this.buildPlantTypeBreakdown(plants);
+        this.buildTopActiveUsers(users, tips, comments);
+
         this.loading = false;
         this.cdr.detectChanges();
       },
@@ -73,15 +96,64 @@ export class AdminDashboardComponent implements OnInit {
       const category = tip.category || 'Uncategorized';
       counts.set(category, (counts.get(category) ?? 0) + 1);
     }
-
     this.categoryBreakdown = Array.from(counts.entries())
       .map(([label, count]) => ({ label, count }))
       .sort((a, b) => b.count - a.count);
-
     this.maxCategoryCount = Math.max(...this.categoryBreakdown.map((c) => c.count), 1);
+  }
+
+  private buildPlantTypeBreakdown(plants: any[]): void {
+    const counts = new Map<string, number>();
+    for (const plant of plants) {
+      const type = plant.plantType || 'Unknown';
+      counts.set(type, (counts.get(type) ?? 0) + 1);
+    }
+    this.plantTypeBreakdown = Array.from(counts.entries())
+      .map(([label, count]) => ({ label, count }))
+      .sort((a, b) => b.count - a.count);
+    this.maxPlantTypeCount = Math.max(...this.plantTypeBreakdown.map((c) => c.count), 1);
+  }
+
+  private buildTopActiveUsers(users: any[], tips: any[], comments: any[]): void {
+    const cutoff = Date.now() - THIRTY_DAYS_MS;
+
+    const tipsByUser = this.countByUserInLastMonth(tips, cutoff);
+    const commentsByUser = this.countByUserInLastMonth(comments, cutoff);
+
+    this.topActiveUsers = users
+      .map((u: any) => {
+        const tipsLastMonth = tipsByUser.get(u.id) ?? 0;
+        const commentsLastMonth = commentsByUser.get(u.id) ?? 0;
+
+        return {
+          username: u.username,
+          profilePicture: u.profilePicture,
+          tipsLastMonth,
+          commentsLastMonth,
+          totalActivity: tipsLastMonth + commentsLastMonth,
+        };
+      })
+      .filter((u) => u.totalActivity > 0)
+      .sort((a, b) => b.totalActivity - a.totalActivity)
+      .slice(0, 3);
+  }
+
+  private countByUserInLastMonth(items: any[], cutoff: number): Map<string, number> {
+    const counts = new Map<string, number>();
+    for (const item of items) {
+      const itemDate = new Date(item.date).getTime();
+      if (itemDate >= cutoff) {
+        counts.set(item.idUser, (counts.get(item.idUser) ?? 0) + 1);
+      }
+    }
+    return counts;
   }
 
   barWidth(count: number): number {
     return Math.round((count / this.maxCategoryCount) * 100);
+  }
+
+  plantTypeBarWidth(count: number): number {
+    return Math.round((count / this.maxPlantTypeCount) * 100);
   }
 }

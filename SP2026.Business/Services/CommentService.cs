@@ -115,7 +115,16 @@ namespace SP2026.Business.Services
             {
                 throw new KeyNotFoundException("Entity not found");
             }
-            if (entity.User.Id != userId)
+            var currentUser = await _userRepository.GetByIdAsync(userId);
+            var isAdmin = string.Equals(
+                    currentUser.Username?.Trim(),
+                    "admin",
+                    StringComparison.OrdinalIgnoreCase
+                );
+
+            var isOwner = entity.User.Id == userId;
+
+            if (!isAdmin && !isOwner)
             {
                 throw new UnauthorizedAccessException("You are not allowed to delete this comment.");
             }
