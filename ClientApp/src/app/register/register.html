@@ -16,8 +16,8 @@
 
     <div class="card">
         <div class="avatar-picker">
-  <span class="avatar-label">Choose a profile picture</span>
-  <div class="avatar-grid">
+        <span class="avatar-label">Choose a profile picture</span>
+        <div class="avatar-grid">
     <button
       type="button"
       *ngFor="let pic of profilePictures"
@@ -27,18 +27,35 @@
       <img [src]="pic" [alt]="'Profile picture option'">
     </button>
   </div>
-  <span class="field-error" *ngIf="fieldErrors['profilePicture']">{{ fieldErrors['profilePicture'] }}</span>
-</div>
-<div class="field">
-  <label for="reg-email">Email address</label>
-  <input type="email" id="reg-email" placeholder="ada@email.com" [(ngModel)]="email" (blur)="validateEmail()">
-  <span class="field-error" *ngIf="fieldErrors['email']">{{ fieldErrors['email'] }}</span>
-</div>
+  <span class="field-error" *ngIf="fieldErrors['profilePicture']" style="color: #a24a3f !important;">{{ fieldErrors['profilePicture'] }}</span>
+  </div>
+  <div class="field">
+    <label for="reg-email">Email address</label>
+    <input 
+    type="email" 
+    id="reg-email" 
+    placeholder="ada@email.com" 
+    [(ngModel)]="email" 
+    (blur)="validateEmail()"
+    [ngClass] = "{'invalid': fieldErrors['email']}"
+    >
+    <div *ngIf="fieldErrors['email']" class="field-error" style="color: #a24a3f !important;">
+        {{ fieldErrors['email'] }}
+      </div>
+  </div>
 
 <div class="field">
   <label for="reg-username">Username</label>
-  <input type="text" id="reg-username" placeholder="user_name" [(ngModel)]="username" (blur)="validateUsername()">
-  <span class="field-error" *ngIf="fieldErrors['username']">{{ fieldErrors['username'] }}</span>
+  <input 
+  type="text" 
+  id="reg-username" 
+  placeholder="Enter username: " 
+  [(ngModel)]="username" 
+  (blur)="validateUsername()"
+  [ngClass]="{'invalid': fieldErrors['username']}">
+  <div *ngIf="fieldErrors['username']" class="field-error" style="color: #a24a3f !important;">
+        {{ fieldErrors['username'] }}
+  </div>
 </div>
 
 <div class="field">
@@ -49,7 +66,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
     </button>
   </div>
-  <span class="field-error" *ngIf="fieldErrors['password']">{{ fieldErrors['password'] }}</span>
+  <span class="field-error" *ngIf="fieldErrors['password']" style="color: #a24a3f !important;">{{ fieldErrors['password'] }}</span>
 </div>
 
 <div class="field">
@@ -60,13 +77,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
     </button>
   </div>
-  <span class="field-error" *ngIf="fieldErrors['confirmPassword']">{{ fieldErrors['confirmPassword'] }}</span>
+  <span class="field-error" *ngIf="fieldErrors['confirmPassword']" style="color: #a24a3f !important;">{{ fieldErrors['confirmPassword'] }}</span>
 </div>
 
-      <div class="checkbox-row">
-        <input type="checkbox" [(ngModel)]="subscribeNews">
-        <p>Send me seasonal planting guides, harvest tips, and garden inspiration.</p>
-      </div>
+      
 
      
       <button 
