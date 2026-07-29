@@ -12,7 +12,7 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260729103644_Seed data")]
+    [Migration("20260729113811_Seed data")]
     partial class Seeddata
     {
         /// <inheritdoc />
@@ -125,7 +125,7 @@ namespace SP2026.Infrastructure.Migrations
                             ContentType = "image/jpeg",
                             FileName = "zucchini.jpeg",
                             FilePath = "/uploads/images/zucchini.jpeg",
-                            IdPlant = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
+                            IdPlant = new Guid("11111111-1111-1111-1111-111111111111"),
                             IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             UploadedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -135,7 +135,7 @@ namespace SP2026.Infrastructure.Migrations
                             ContentType = "image/jpeg",
                             FileName = "cuccumber.jpeg",
                             FilePath = "/uploads/images/cuccumber.jpeg",
-                            IdPlant = new Guid("b1b2c3d4-e5f6-47ae-a8b1-1234567890bb"),
+                            IdPlant = new Guid("22222222-2222-2222-2222-222222222222"),
                             IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             UploadedAt = new DateTime(2025, 5, 10, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -145,7 +145,7 @@ namespace SP2026.Infrastructure.Migrations
                             ContentType = "image/jpeg",
                             FileName = "appletree2.jpeg",
                             FilePath = "/uploads/images/appletree2.jpeg",
-                            IdPlant = new Guid("c1b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
+                            IdPlant = new Guid("44444444-4444-4444-4444-444444444444"),
                             IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Utc)
                         },

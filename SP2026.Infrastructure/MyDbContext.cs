@@ -225,7 +225,7 @@ public class MyDbContext : DbContext
             {
                 Id = image4Id,
                 IdUser = userId,
-                IdPlant = plant1Id,
+                IdPlant = plant4Id,
                 FilePath = "/uploads/images/zucchini.jpeg",
                 ContentType = "image/jpeg",
                 FileName = "zucchini.jpeg",
@@ -235,7 +235,7 @@ public class MyDbContext : DbContext
             {
                 Id = image5Id,
                 IdUser = userId,
-                IdPlant = plant2Id,
+                IdPlant = plant5Id,
                 FilePath = "/uploads/images/cuccumber.jpeg",
                 ContentType = "image/jpeg",
                 FileName = "cuccumber.jpeg",
@@ -245,7 +245,7 @@ public class MyDbContext : DbContext
             {
                 Id = image6Id,
                 IdUser = userId,
-                IdPlant = plant3Id,
+                IdPlant = plant6Id,
                 FilePath = "/uploads/images/appletree2.jpeg",
                 ContentType = "image/jpeg",
                 FileName = "appletree2.jpeg",

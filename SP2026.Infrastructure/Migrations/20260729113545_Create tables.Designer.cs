@@ -12,7 +12,7 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260729103600_Create tables")]
+    [Migration("20260729113545_Create tables")]
     partial class Createtables
     {
         /// <inheritdoc />
