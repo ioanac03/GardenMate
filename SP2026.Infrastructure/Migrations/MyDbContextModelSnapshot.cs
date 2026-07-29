@@ -118,6 +118,36 @@ namespace SP2026.Infrastructure.Migrations
                         },
                         new
                         {
+                            Id = new Guid("33333333-3333-3333-3333-333333333337"),
+                            ContentType = "image/jpeg",
+                            FileName = "zucchini.jpeg",
+                            FilePath = "/uploads/images/zucchini.jpeg",
+                            IdPlant = new Guid("a1b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            UploadedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333338"),
+                            ContentType = "image/jpeg",
+                            FileName = "cuccumber.jpeg",
+                            FilePath = "/uploads/images/cuccumber.jpeg",
+                            IdPlant = new Guid("b1b2c3d4-e5f6-47ae-a8b1-1234567890bb"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            UploadedAt = new DateTime(2025, 5, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333339"),
+                            ContentType = "image/jpeg",
+                            FileName = "appletree2.jpeg",
+                            FilePath = "/uploads/images/appletree2.jpeg",
+                            IdPlant = new Guid("c1b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
                             Id = new Guid("33333333-3333-3333-3333-333333333334"),
                             ContentType = "image/jpeg",
                             FileName = "cactus.jpg",
@@ -143,6 +173,26 @@ namespace SP2026.Infrastructure.Migrations
                             FileName = "peachtree.jpg",
                             FilePath = "/uploads/images/peachtree.jpg",
                             IdPlant = new Guid("c2b2c3d4-e5f6-47ae-a8b1-1234567890cc"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            UploadedAt = new DateTime(2026, 7, 25, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333316"),
+                            ContentType = "image/jpeg",
+                            FileName = "lily.jpeg",
+                            FilePath = "/uploads/images/lily.jpeg",
+                            IdPlant = new Guid("11111111-1111-1111-1111-111111111112"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            UploadedAt = new DateTime(2026, 7, 26, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333317"),
+                            ContentType = "image/jpeg",
+                            FileName = "cuccumber2.jpeg",
+                            FilePath = "/uploads/images/cuccumber2.jpeg",
+                            IdPlant = new Guid("22222222-2222-2222-2222-222222222223"),
                             IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             UploadedAt = new DateTime(2026, 7, 25, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
@@ -230,6 +280,45 @@ namespace SP2026.Infrastructure.Migrations
                         },
                         new
                         {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Difficulty = 1,
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Location = 1,
+                            Name = "Zucchini",
+                            PlantType = 3,
+                            PlantingDate = new DateOnly(2026, 1, 1),
+                            SoilType = 0,
+                            TempMax = 25.0,
+                            WaterFrequency = 2
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Difficulty = 0,
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Location = 1,
+                            Name = "Cuccumber",
+                            PlantType = 3,
+                            PlantingDate = new DateOnly(2025, 5, 10),
+                            SoilType = 2,
+                            TempMax = 25.0,
+                            WaterFrequency = 2
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Difficulty = 0,
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Location = 1,
+                            Name = "Apple Tree",
+                            PlantType = 5,
+                            PlantingDate = new DateOnly(2026, 4, 10),
+                            SoilType = 2,
+                            TempMax = 25.0,
+                            WaterFrequency = 2
+                        },
+                        new
+                        {
                             Id = new Guid("a2b2c3d4-e5f6-47ae-a8b1-1234567890aa"),
                             Difficulty = 0,
                             IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
@@ -266,6 +355,32 @@ namespace SP2026.Infrastructure.Migrations
                             SoilType = 0,
                             TempMax = 25.0,
                             WaterFrequency = 2
+                        },
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111112"),
+                            Difficulty = 0,
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Location = 1,
+                            Name = "Lily",
+                            PlantType = 2,
+                            PlantingDate = new DateOnly(2026, 6, 16),
+                            SoilType = 0,
+                            TempMax = 28.0,
+                            WaterFrequency = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222223"),
+                            Difficulty = 1,
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Location = 1,
+                            Name = "Cuccumber",
+                            PlantType = 3,
+                            PlantingDate = new DateOnly(2026, 5, 21),
+                            SoilType = 0,
+                            TempMax = 25.0,
+                            WaterFrequency = 2
                         });
                 });
 
@@ -292,7 +407,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("RefreshHashTokenEntity");
+                    b.ToTable("RefreshHashTokens");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
@@ -394,6 +509,51 @@ namespace SP2026.Infrastructure.Migrations
                         },
                         new
                         {
+                            Id = new Guid("d1b2c3d4-e5f6-47ae-a8b1-1234567890d1"),
+                            BestTiming = "-",
+                            Category = 1,
+                            CommonMistakes = "Not watering deeply enough, you risk fertilizer burn",
+                            Date = new DateOnly(2026, 3, 22),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333337"),
+                            IdPlant = new Guid("11111111-1111-1111-1111-111111111111"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Instructions = "Fertilize zucchini regularly by side-dressing with a balanced organic vegetable fertilizer or compost every 3 to 4 weeks starting when flowers begin to appear, using a hand trowel to gently work the nutrients into the soil.",
+                            Season = 1,
+                            Title = "Fertilizing Zucchini",
+                            Tools = "-"
+                        },
+                        new
+                        {
+                            Id = new Guid("d2b2c3d4-e5f6-47ae-a8b1-1234567890d2"),
+                            BestTiming = "Morning",
+                            Category = 5,
+                            CommonMistakes = "Inconsistent Watering",
+                            Date = new DateOnly(2026, 3, 2),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333338"),
+                            IdPlant = new Guid("22222222-2222-2222-2222-222222222222"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Instructions = "Water cucumbers consistently with about one inch of water per week—ideally using a soaker hose in the early morning—and provide a sturdy trellis for vertical support. To ensure a bountiful harvest, start seeds indoors 3 to 4 weeks before the last spring frost or direct sow them outdoors once soil temperatures reliably reach 70°F (21°C).",
+                            Season = 1,
+                            Title = "How to love your cuccumber",
+                            Tools = "Soaker hose"
+                        },
+                        new
+                        {
+                            Id = new Guid("d3b2c3d4-e5f6-47ae-a8b1-1234567890d3"),
+                            BestTiming = "Early spring",
+                            Category = 4,
+                            CommonMistakes = "-",
+                            Date = new DateOnly(2026, 7, 14),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333339"),
+                            IdPlant = new Guid("44444444-4444-4444-4444-444444444444"),
+                            IdUser = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            Instructions = "Protect apple trees from pests by applying dormant oil in the early spring before buds break to smother overwintering insects, and hang pheromone traps in the late spring to monitor and control codling moths.",
+                            Season = 0,
+                            Title = "Protect apple trees from pests",
+                            Tools = "-"
+                        },
+                        new
+                        {
                             Id = new Guid("d4b2c3d4-e5f6-47ae-a8b1-1234567890dd"),
                             BestTiming = "Morning",
                             Category = 0,
@@ -436,6 +596,36 @@ namespace SP2026.Infrastructure.Migrations
                             Season = 0,
                             Title = "Peach Tree is easy to mantain",
                             Tools = "water"
+                        },
+                        new
+                        {
+                            Id = new Guid("d5b2c3d4-e5f6-47ae-a8b1-1234567891de"),
+                            BestTiming = "Early morning",
+                            Category = 1,
+                            CommonMistakes = "-",
+                            Date = new DateOnly(2026, 2, 26),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333316"),
+                            IdPlant = new Guid("11111111-1111-1111-1111-111111111112"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Instructions = "Water lilies deeply once a week—allowing the top inch of soil to dry out between waterings—using a soaker hose or watering can with a long spout. To help retain moisture and suppress weeds around the root zone, apply a 2-to-3-inch layer of organic mulch using a garden towel.",
+                            Season = 0,
+                            Title = "The best advice for watering lillies",
+                            Tools = "-"
+                        },
+                        new
+                        {
+                            Id = new Guid("d6b2c3d4-e5f6-47ae-a8b1-1234567891df"),
+                            BestTiming = "Morning",
+                            Category = 2,
+                            CommonMistakes = "Forget to water it",
+                            Date = new DateOnly(2026, 7, 25),
+                            IdImage = new Guid("33333333-3333-3333-3333-333333333317"),
+                            IdPlant = new Guid("22222222-2222-2222-2222-222222222223"),
+                            IdUser = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            Instructions = "To protect your cucumbers from pests, practice crop rotation and install row covers early, removing them only when flowers appear for pollination. Additionally, handpick visible insects and apply organic neem oil in the evening to safeguard beneficial pollinators.",
+                            Season = 0,
+                            Title = "Advice for pest protection",
+                            Tools = "water"
                         });
                 });
 
@@ -468,18 +658,18 @@ namespace SP2026.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
-                            Email = "seeduser@gmail.com",
+                            Email = "tinysprout@gmail.com",
                             PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=",
                             ProfilePicture = 0,
-                            Username = "SeedUser"
+                            Username = "TinySprout"
                         },
                         new
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                            Email = "gardenMateManager@gmail.com",
+                            Email = "daisylover@gmail.com",
                             PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=",
                             ProfilePicture = 0,
-                            Username = "Manager"
+                            Username = "DaisyLover"
                         },
                         new
                         {

@@ -8,7 +8,7 @@ namespace SP2026.Infrastructure.Repositories.Interfaces
     public interface IRefreshHashTokenRepository : IRepository<RefreshHashTokenEntity>
     {
         public RefreshHashTokenEntity? GetByHashToken(string hashToken);
-        public RefreshHashTokenEntity Create(RefreshHashTokenEntity hashToken);
+        public RefreshHashTokenEntity Create(RefreshHashTokenEntity refreshToken);
         public bool DeleteByUserId(Guid userId);
     }
 }

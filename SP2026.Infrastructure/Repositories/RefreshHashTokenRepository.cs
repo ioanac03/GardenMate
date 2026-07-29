@@ -9,35 +9,42 @@ namespace SP2026.Infrastructure.Repositories
     public class RefreshHashTokenRepository : Repository<RefreshHashTokenEntity>, IRefreshHashTokenRepository
     {
 
-        private static IList<RefreshHashTokenEntity> _refreshHashTokens = new List<RefreshHashTokenEntity>();
+        private readonly MyDbContext _context;
 
         public RefreshHashTokenRepository(MyDbContext context) : base(context)
         {
+            _context = context;
         }
 
         //takes the last created hash token for the user and returns it
         public RefreshHashTokenEntity? GetByHashToken(string hashToken)
         {
-            return _refreshHashTokens.FirstOrDefault(t => t.HashToken == hashToken);
+            return _context .Set<RefreshHashTokenEntity>().FirstOrDefault(token =>token.HashToken == hashToken);
         }
 
         //creates a new hash token for the user and returns it
-        public RefreshHashTokenEntity Create(RefreshHashTokenEntity hashToken) {
-            hashToken.Id = new Guid();
-            _refreshHashTokens.Add(hashToken);
+        public RefreshHashTokenEntity Create(RefreshHashTokenEntity refreshToken) {
+            if (refreshToken.Id == Guid.Empty)
+            {
+                refreshToken.Id = Guid.NewGuid();
+            }
 
-            return hashToken;
+            _context.Set<RefreshHashTokenEntity>().Add(refreshToken);
+
+            return refreshToken;
         }
 
         //deletes the hash token for the user and returns true if successful, false if not found
         public bool DeleteByUserId(Guid userId)
         {
-            var refreshHashToken = _refreshHashTokens.FirstOrDefault(r => r.IdUser == userId);
-            if (refreshHashToken == null)
+            var tokens = _context.Set<RefreshHashTokenEntity>().Where(token => token.IdUser == userId).ToList();
+
+            if (tokens.Count == 0)
             {
                 return false;
             }
-            _refreshHashTokens.Remove(refreshHashToken);
+
+            _context.Set<RefreshHashTokenEntity>().RemoveRange(tokens);
 
             return true;
         }

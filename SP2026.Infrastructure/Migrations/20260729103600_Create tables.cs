@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace SP2026.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class Createdbandtables : Migration
+    public partial class Createtables : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -53,7 +53,7 @@ namespace SP2026.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "RefreshHashTokenEntity",
+                name: "RefreshHashTokens",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -64,9 +64,9 @@ namespace SP2026.Infrastructure.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_RefreshHashTokenEntity", x => x.Id);
+                    table.PrimaryKey("PK_RefreshHashTokens", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_RefreshHashTokenEntity_Users_IdUser",
+                        name: "FK_RefreshHashTokens_Users_IdUser",
                         column: x => x.IdUser,
                         principalTable: "Users",
                         principalColumn: "Id",
@@ -190,8 +190,8 @@ namespace SP2026.Infrastructure.Migrations
                 column: "IdUser");
 
             migrationBuilder.CreateIndex(
-                name: "IX_RefreshHashTokenEntity_IdUser",
-                table: "RefreshHashTokenEntity",
+                name: "IX_RefreshHashTokens_IdUser",
+                table: "RefreshHashTokens",
                 column: "IdUser");
 
             migrationBuilder.CreateIndex(
@@ -217,7 +217,7 @@ namespace SP2026.Infrastructure.Migrations
                 name: "Comments");
 
             migrationBuilder.DropTable(
-                name: "RefreshHashTokenEntity");
+                name: "RefreshHashTokens");
 
             migrationBuilder.DropTable(
                 name: "Tips");

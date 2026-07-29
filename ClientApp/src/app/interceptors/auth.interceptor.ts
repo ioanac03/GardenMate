@@ -2,7 +2,7 @@ import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/comm
 import { inject } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
-import { catchError, switchMap, throwError, Observable, shareReplay ,tap, finalize} from 'rxjs';
+import { catchError, switchMap, throwError, Observable, shareReplay, tap, finalize } from 'rxjs';
 import { AuthResponseModel } from '../../models/auth-response.interface';
 
 // Refresh call partajat între toate request-urile care primesc 401 în același timp.
@@ -21,7 +21,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   // verify if it is a login/register request, if so, we don't need to add the token to the request
   if (isRefreshRequest) {
     const refreshRequest = req.clone({
-      withCredentials: true
+      withCredentials: true,
     });
 
     return next(refreshRequest);
@@ -31,8 +31,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   if (isLoginRequest || isRegisterRequest) {
     return next(
       req.clone({
-        withCredentials: true
-      })
+        withCredentials: true,
+      }),
     );
   }
 
@@ -45,7 +45,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (error.status !== 401) {
         return throwError(() => error);
       }
-      
+
       if (isLogoutRequest) {
         authService.clearToken();
         router.navigate(['/landing']);
@@ -66,30 +66,36 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           }),
           shareReplay({
             bufferSize: 1,
-            refCount: false
-          })
+            refCount: false,
+          }),
         );
       }
 
       return refreshInProgress$.pipe(
-        switchMap((response) => {
+        switchMap(() => {
+          const newToken = authService.getToken();
+
+          if (!newToken) {
+            return throwError(() => new Error('Refresh completed without a new access token.'));
+          }
+
           const retryRequest = req.clone({
             setHeaders: {
-              Authorization: `Bearer ${response.accessToken}`
-            }
+              Authorization: `Bearer ${newToken}`,
+            },
           });
 
           return next(retryRequest);
-        })
+        }),
       );
-    })
+    }),
   );
 };
 
 function addAccessToken(
   request: HttpRequest<unknown>,
   token: string | null,
-  includeCredentials: boolean
+  includeCredentials: boolean,
 ): HttpRequest<unknown> {
   if (!token && !includeCredentials) {
     return request;
@@ -99,10 +105,10 @@ function addAccessToken(
     ...(token
       ? {
           setHeaders: {
-            Authorization: `Bearer ${token}`
-          }
+            Authorization: `Bearer ${token}`,
+          },
         }
       : {}),
-    withCredentials: includeCredentials
+    withCredentials: includeCredentials,
   });
 }

@@ -46,7 +46,7 @@ export interface ExtendedCommentModel extends CommentModel {
 export class TipDetailsComponent {
   newComment = '';
   commentError: string | null = null;
-  readonly allowedTextRegex = /^[a-zA-Z0-9_ -]+$/;
+  readonly allowedTextRegex = /^[a-zA-Z0-9_ -?]+$/;
   readonly maxCommentLength = 500;
   private readonly apiBaseUrl = 'https://localhost:7294';
   placeholderImage =
