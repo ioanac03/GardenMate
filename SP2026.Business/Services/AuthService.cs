@@ -93,7 +93,7 @@ namespace SP2026.Business.Services
             }
 
             var refreshTokenHash = GetHash(refreshTokenValue);
-            var refreshToken = _refreshHashTokenRepository.GetByHashToken(refreshTokenHash);
+            var refreshToken = _refreshHashTokenRepository.GetByHashToken(refreshTokenHash); 
             if (refreshToken == null || refreshToken.Expires < DateTime.UtcNow)
             {
                 return null;
@@ -124,7 +124,14 @@ namespace SP2026.Business.Services
 
         private void DeleteRefreshTokenCookie()
         {
-            _httpContextAccessor.HttpContext?.Response.Cookies.Delete(RefreshTokenCookieName);
+            _httpContextAccessor.HttpContext?.Response.Cookies.Delete( RefreshTokenCookieName,
+                                                                           new CookieOptions
+                                                                           {
+                                                                               Secure = true,
+                                                                               SameSite = SameSiteMode.None,
+                                                                               Path = "/"
+                                                                           }
+                                                                         );
         }
 
         private static string GetHash(string password)
@@ -187,8 +194,9 @@ namespace SP2026.Business.Services
                 {
                     HttpOnly = true,
                     Secure = true,
-                    SameSite = SameSiteMode.Strict,
-                    Expires = refreshTokenExpiry
+                    SameSite = SameSiteMode.None,
+                    Expires = refreshTokenExpiry,
+                    Path = "/"
                 });
         }
 

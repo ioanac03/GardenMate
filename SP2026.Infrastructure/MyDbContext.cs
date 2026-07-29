@@ -16,6 +16,8 @@ public class MyDbContext : DbContext
     public DbSet<TipEntity> Tips { get; set; }
     public DbSet<ImageEntity> Images { get; set; }
     public DbSet<PlantEntity> Plants { get; set; }
+    public DbSet<RefreshHashTokenEntity> RefreshHashTokens { get; set; }
+
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -80,20 +82,24 @@ public class MyDbContext : DbContext
             .OnDelete(DeleteBehavior.Cascade);
 
         // Seed data
-        var userId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
+       var userId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
 
         builder.Entity<UserEntity>().HasData(new UserEntity
         {
             Id = userId,
-            Email = "seeduser@gmail.com",
+            Email = "tinysprout@gmail.com",
             PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=", //the password is hash123
-            Username = "SeedUser",
+            Username = "TinySprout",
             ProfilePicture = ProfilePictures.Poza1
         });
 
         var plant1Id = Guid.Parse("a1b2c3d4-e5f6-47ae-a8b1-1234567890aa");
         var plant2Id = Guid.Parse("b1b2c3d4-e5f6-47ae-a8b1-1234567890bb");
         var plant3Id = Guid.Parse("c1b2c3d4-e5f6-47ae-a8b1-1234567890cc");
+        var plant4Id = Guid.Parse("11111111-1111-1111-1111-111111111111");
+        var plant5Id = Guid.Parse("22222222-2222-2222-2222-222222222222");
+        var plant6Id = Guid.Parse("44444444-4444-4444-4444-444444444444");
+
 
         builder.Entity<PlantEntity>().HasData(
             new
@@ -134,6 +140,45 @@ public class MyDbContext : DbContext
                 WaterFrequency = Water.TwiceAWeek,
                 Difficulty = Difficulty.Medium,
                 Location = PlantLocation.Outdoor
+            },
+            new
+            {
+                Id = plant4Id,
+                IdUser = userId,
+                Name = "Zucchini",
+                SoilType = SoilType.Clay,
+                PlantType = PlantType.Vegetable,
+                PlantingDate = new DateOnly(2026, 1, 1),
+                TempMax = 25.0,
+                WaterFrequency = Water.TwiceAWeek,
+                Difficulty = Difficulty.Medium,
+                Location = PlantLocation.Outdoor
+            },
+            new
+            {
+                Id = plant5Id,
+                IdUser = userId,
+                Name = "Cuccumber",
+                SoilType = SoilType.Peat,
+                PlantType = PlantType.Vegetable,
+                PlantingDate = new DateOnly(2025, 5, 10),
+                TempMax = 25.0,
+                WaterFrequency = Water.TwiceAWeek,
+                Difficulty = Difficulty.Easy,
+                Location = PlantLocation.Outdoor
+            },
+            new
+            {
+                Id = plant6Id,
+                IdUser = userId,
+                Name = "Apple Tree",
+                SoilType = SoilType.Peat,
+                PlantType = PlantType.Tree,
+                PlantingDate = new DateOnly(2026, 4, 10),
+                TempMax = 25.0,
+                WaterFrequency = Water.TwiceAWeek,
+                Difficulty = Difficulty.Easy,
+                Location = PlantLocation.Outdoor
             }
         );
 
@@ -141,6 +186,9 @@ public class MyDbContext : DbContext
         var image1Id = Guid.Parse("33333333-3333-3333-3333-333333333331");
         var image2Id = Guid.Parse("33333333-3333-3333-3333-333333333332");
         var image3Id = Guid.Parse("33333333-3333-3333-3333-333333333333");
+        var image4Id = Guid.Parse("33333333-3333-3333-3333-333333333337");
+        var image5Id = Guid.Parse("33333333-3333-3333-3333-333333333338");
+        var image6Id = Guid.Parse("33333333-3333-3333-3333-333333333339");
 
         builder.Entity<ImageEntity>().HasData(
             new
@@ -172,6 +220,36 @@ public class MyDbContext : DbContext
                 ContentType = "image/jpeg",
                 FileName = "rose.jpg",
                 UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
+            },
+            new
+            {
+                Id = image4Id,
+                IdUser = userId,
+                IdPlant = plant1Id,
+                FilePath = "/uploads/images/zucchini.jpeg",
+                ContentType = "image/jpeg",
+                FileName = "zucchini.jpeg",
+                UploadedAt = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+            },
+            new
+            {
+                Id = image5Id,
+                IdUser = userId,
+                IdPlant = plant2Id,
+                FilePath = "/uploads/images/cuccumber.jpeg",
+                ContentType = "image/jpeg",
+                FileName = "cuccumber.jpeg",
+                UploadedAt = new DateTime(2025, 5, 10, 0, 0, 0, DateTimeKind.Utc)
+            },
+            new
+            {
+                Id = image6Id,
+                IdUser = userId,
+                IdPlant = plant3Id,
+                FilePath = "/uploads/images/appletree2.jpeg",
+                ContentType = "image/jpeg",
+                FileName = "appletree2.jpeg",
+                UploadedAt = new DateTime(2026, 7, 4, 0, 0, 0, DateTimeKind.Utc)
             }
         );
 
@@ -179,9 +257,11 @@ public class MyDbContext : DbContext
         var tip1Id = Guid.Parse("d1b2c3d4-e5f6-47ae-a8b1-1234567890dd");
         var tip2Id = Guid.Parse("d2b2c3d4-e5f6-47ae-a8b1-1234567890de");
         var tip3Id = Guid.Parse("d3b2c3d4-e5f6-47ae-a8b1-1234567890df");
-
+        var tip4Id = Guid.Parse("d1b2c3d4-e5f6-47ae-a8b1-1234567890d1");
+        var tip5Id = Guid.Parse("d2b2c3d4-e5f6-47ae-a8b1-1234567890d2");
+        var tip6Id = Guid.Parse("d3b2c3d4-e5f6-47ae-a8b1-1234567890d3");
         builder.Entity<TipEntity>().HasData(
-            new
+            new//ok
             {
                 Id = tip1Id,
                 IdUser = userId,
@@ -196,7 +276,7 @@ public class MyDbContext : DbContext
                 BestTiming = "Morning",
                 CommonMistakes = "Overwatering"
             },
-            new
+            new//ok
             {
                 Id = tip2Id,
                 IdUser = userId,
@@ -211,7 +291,7 @@ public class MyDbContext : DbContext
                 BestTiming = "Evening",
                 CommonMistakes = "Underfeeding"
             },
-            new
+            new//ok
             {
                 Id = tip3Id,
                 IdUser = userId,
@@ -225,6 +305,51 @@ public class MyDbContext : DbContext
                 Tools = "Pruners",
                 BestTiming = "Morning",
                 CommonMistakes = "Cutting too much"
+            },
+            new
+            {//ok
+                Id = tip4Id,
+                IdUser = userId,
+                IdPlant = plant4Id,
+                IdImage = image4Id,
+                Title = "Fertilizing Zucchini",
+                Category = CategoryType.Fertilizing,
+                Date = new DateOnly(2026, 3, 22),
+                Season = SeasonType.Summer,
+                Instructions = "Fertilize zucchini regularly by side-dressing with a balanced organic vegetable fertilizer or compost every 3 to 4 weeks starting when flowers begin to appear, using a hand trowel to gently work the nutrients into the soil.",
+                Tools = "-",
+                BestTiming = "-",
+                CommonMistakes = "Not watering deeply enough, you risk fertilizer burn"
+            },
+            new//ok
+            {
+                Id = tip5Id,
+                IdUser = userId,
+                IdPlant = plant5Id,
+                IdImage = image5Id,
+                Title = "How to love your cuccumber",
+                Category = CategoryType.GeneralCare,
+                Date = new DateOnly(2026, 3, 2),
+                Season = SeasonType.Summer,
+                Instructions = "Water cucumbers consistently with about one inch of water per week—ideally using a soaker hose in the early morning—and provide a sturdy trellis for vertical support. To ensure a bountiful harvest, start seeds indoors 3 to 4 weeks before the last spring frost or direct sow them outdoors once soil temperatures reliably reach 70°F (21°C).",
+                Tools = "Soaker hose",
+                BestTiming = "Morning",
+                CommonMistakes = "Inconsistent Watering"
+            },
+            new
+            {
+                Id = tip6Id,
+                IdUser = userId,
+                IdPlant = plant6Id,
+                IdImage = image6Id,
+                Title = "Protect apple trees from pests",
+                Category = CategoryType.PestControl,
+                Date = new DateOnly(2026, 7, 14),
+                Season = SeasonType.Spring,
+                Instructions = "Protect apple trees from pests by applying dormant oil in the early spring before buds break to smother overwintering insects, and hang pheromone traps in the late spring to monitor and control codling moths.",
+                Tools = "-",
+                BestTiming = "Early spring",
+                CommonMistakes = "-"
             }
         );
 
@@ -234,15 +359,17 @@ public class MyDbContext : DbContext
         builder.Entity<UserEntity>().HasData(new UserEntity
         {
             Id = userId2,
-            Email = "gardenMateManager@gmail.com",
+            Email = "daisylover@gmail.com",
             PasswordHash = "Zz0ZC3WJZ2IdokPwbDUM5ovkJ2F03IhlYCOf6pI9Slo=", //the password is hash123
-            Username = "Manager",
+            Username = "DaisyLover",
             ProfilePicture = ProfilePictures.Poza1
         });
 
         var plant1Id2 = Guid.Parse("a2b2c3d4-e5f6-47ae-a8b1-1234567890aa");
         var plant2Id2 = Guid.Parse("b2b2c3d4-e5f6-47ae-a8b1-1234567890bb");
         var plant3Id2 = Guid.Parse("c2b2c3d4-e5f6-47ae-a8b1-1234567890cc");
+        var plant4Id2 = Guid.Parse("11111111-1111-1111-1111-111111111112");
+        var plant5Id2 = Guid.Parse("22222222-2222-2222-2222-222222222223");
 
         builder.Entity<PlantEntity>().HasData(
             new
@@ -283,6 +410,32 @@ public class MyDbContext : DbContext
                 WaterFrequency = Water.TwiceAWeek,
                 Difficulty = Difficulty.Medium,
                 Location = PlantLocation.Outdoor
+            },
+            new
+            {
+                Id = plant4Id2,
+                IdUser = userId2,
+                Name = "Lily",
+                SoilType = SoilType.Clay,
+                PlantType = PlantType.Flower,
+                PlantingDate = new DateOnly(2026, 6, 16),
+                TempMax = 28.0,
+                WaterFrequency = Water.FourTimesAWeek,
+                Difficulty = Difficulty.Easy,
+                Location = PlantLocation.Outdoor
+            },
+            new
+            {
+                Id = plant5Id2,
+                IdUser = userId2,
+                Name = "Cuccumber",
+                SoilType = SoilType.Clay,
+                PlantType = PlantType.Vegetable,
+                PlantingDate = new DateOnly(2026, 5, 21),
+                TempMax = 25.0,
+                WaterFrequency = Water.TwiceAWeek,
+                Difficulty = Difficulty.Medium,
+                Location = PlantLocation.Outdoor
             }
         );
 
@@ -290,6 +443,8 @@ public class MyDbContext : DbContext
         var image1Id2 = Guid.Parse("33333333-3333-3333-3333-333333333334");
         var image2Id2 = Guid.Parse("33333333-3333-3333-3333-333333333335");
         var image3Id2 = Guid.Parse("33333333-3333-3333-3333-333333333336");
+        var image4Id2 = Guid.Parse("33333333-3333-3333-3333-333333333316");
+        var image5Id2 = Guid.Parse("33333333-3333-3333-3333-333333333317");
 
         builder.Entity<ImageEntity>().HasData(
             new
@@ -321,6 +476,26 @@ public class MyDbContext : DbContext
                 ContentType = "image/jpeg",
                 FileName = "peachtree.jpg",
                 UploadedAt = new DateTime(2026, 7, 25, 0, 0, 0, DateTimeKind.Utc)
+            },
+            new
+            {
+                Id = image4Id2,
+                IdUser = userId2,
+                IdPlant = plant4Id2,
+                FilePath = "/uploads/images/lily.jpeg",
+                ContentType = "image/jpeg",
+                FileName = "lily.jpeg",
+                UploadedAt = new DateTime(2026, 7, 26, 0, 0, 0, DateTimeKind.Utc)
+            },
+            new
+            {
+                Id = image5Id2,
+                IdUser = userId2,
+                IdPlant = plant5Id2,
+                FilePath = "/uploads/images/cuccumber2.jpeg",
+                ContentType = "image/jpeg",
+                FileName = "cuccumber2.jpeg",
+                UploadedAt = new DateTime(2026, 7, 25, 0, 0, 0, DateTimeKind.Utc)
             }
         );
 
@@ -328,9 +503,10 @@ public class MyDbContext : DbContext
         var tip1Id2 = Guid.Parse("d4b2c3d4-e5f6-47ae-a8b1-1234567890dd");
         var tip2Id2 = Guid.Parse("d5b2c3d4-e5f6-47ae-a8b1-1234567890de");
         var tip3Id2 = Guid.Parse("d6b2c3d4-e5f6-47ae-a8b1-1234567890df");
-
+        var tip4Id2 = Guid.Parse("d5b2c3d4-e5f6-47ae-a8b1-1234567891de");
+        var tip5Id2 = Guid.Parse("d6b2c3d4-e5f6-47ae-a8b1-1234567891df");
         builder.Entity<TipEntity>().HasData(
-            new
+            new//asta e ok
             {
                 Id = tip1Id2,
                 IdUser = userId2,
@@ -345,7 +521,7 @@ public class MyDbContext : DbContext
                 BestTiming = "Morning",
                 CommonMistakes = "Overwatering"
             },
-            new
+            new//ok
             {
                 Id = tip2Id2,
                 IdUser = userId2,
@@ -360,7 +536,7 @@ public class MyDbContext : DbContext
                 BestTiming = "Evening",
                 CommonMistakes = "Underfeeding"
             },
-            new
+            new//ok
             {
                 Id = tip3Id2,
                 IdUser = userId2,
@@ -374,7 +550,38 @@ public class MyDbContext : DbContext
                 Tools = "water",
                 BestTiming = "Morning",
                 CommonMistakes = "Forget to water it"
+            },
+            new//ok
+            {
+                Id = tip4Id2,
+                IdUser = userId2,
+                IdPlant = plant4Id2,
+                IdImage = image4Id2,
+                Title = "The best advice for watering lillies",
+                Category = CategoryType.Fertilizing,
+                Date = new DateOnly(2026, 2, 26),
+                Season = SeasonType.Spring,
+                Instructions = "Water lilies deeply once a week—allowing the top inch of soil to dry out between waterings—using a soaker hose or watering can with a long spout. To help retain moisture and suppress weeds around the root zone, apply a 2-to-3-inch layer of organic mulch using a garden towel.",
+                Tools = "-",
+                BestTiming = "Early morning",
+                CommonMistakes = "-"
+            },
+            new//nu apare
+            {
+                Id = tip5Id2,
+                IdUser = userId2,
+                IdPlant = plant5Id2,
+                IdImage = image5Id2,
+                Title = "Advice for pest protection",
+                Category = CategoryType.Pruning,
+                Date = new DateOnly(2026, 7, 25),
+                Season = SeasonType.Spring,
+                Instructions = "To protect your cucumbers from pests, practice crop rotation and install row covers early, removing them only when flowers appear for pollination. Additionally, handpick visible insects and apply organic neem oil in the evening to safeguard beneficial pollinators.",
+                Tools = "water",
+                BestTiming = "Morning",
+                CommonMistakes = "Forget to water it"
             }
+
         );
 
         var userId3 = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccccc");

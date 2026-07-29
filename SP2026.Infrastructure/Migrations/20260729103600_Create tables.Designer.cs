@@ -12,8 +12,8 @@ using SP2026.Infrastructure;
 namespace SP2026.Infrastructure.Migrations
 {
     [DbContext(typeof(MyDbContext))]
-    [Migration("20260727084059_Create db and tables")]
-    partial class Createdbandtables
+    [Migration("20260729103600_Create tables")]
+    partial class Createtables
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -153,7 +153,7 @@ namespace SP2026.Infrastructure.Migrations
 
                     b.HasIndex("IdUser");
 
-                    b.ToTable("RefreshHashTokenEntity");
+                    b.ToTable("RefreshHashTokens");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.TipEntity", b =>
